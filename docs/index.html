@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nilam — Land Area Converter v2.0</title>
+  <title>Nilam — Land Area Converter v2.1</title>
   <style>
     :root {
       --primary: #1B4332;
@@ -225,6 +225,25 @@
       transition: opacity 0.2s, transform 0.2s; z-index: 60; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Visual Guide diagrams */
+    .viz-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .viz-box svg { width: 100%; height: auto; display: block; }
+    .viz-caption { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+    .viz-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 9px; }
+    .viz-pill {
+      border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; padding: 6px 4px; border-radius: 9px; cursor: pointer;
+    }
+    .viz-pill.active { background: #1B4332; border-color: #1B4332; color: #fff; }
+    body.dark .viz-pill.active { background: #2D6A4F; border-color: #52B788; }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1B4332" />
@@ -244,7 +263,7 @@
         </div>
         <div>
           <h1 data-i18n="appTitle">Nilam Land Converter</h1>
-          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.0</p>
+          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.1</p>
         </div>
       </div>
       <div class="top-actions">
@@ -607,6 +626,138 @@
         <div id="historyList"></div>
       </div>
 
+      
+      <div class="card">
+        <div class="card-title"><span data-i18n="vizTitle">Visual Land Size Guide</span></div>
+
+        <!-- Interactive Parcel Tiling Visualizer -->
+        <div class="viz-tabs" id="vizContainerTabs">
+          <button class="viz-pill active" data-viz="ground">Inside 1 Ground</button>
+          <button class="viz-pill" data-viz="acre">Inside 1 Acre</button>
+          <button class="viz-pill" data-viz="scale">Side-by-Side</button>
+        </div>
+        <div class="viz-box">
+          <svg id="guideParcelSvg" viewBox="0 0 360 190" role="img" aria-label="Visual land unit comparison"></svg>
+          <div class="viz-caption" id="guideParcelCaption"></div>
+        </div>
+
+        <!-- Real-World Everyday Scale -->
+        <div class="card-title" style="margin-top:12px;"><span>Everyday Size Comparison</span></div>
+        <div class="viz-box">
+          <svg viewBox="0 0 360 165" role="img" aria-label="Real world land size equivalents">
+            <!-- Car Parking ≈ 1 Kuzhi -->
+            <rect x="10" y="18" width="52" height="36" rx="5" fill="#E8F3EC" stroke="#1B4332" stroke-width="2"/>
+            <rect x="20" y="26" width="32" height="20" rx="4" fill="#2D6A4F"/>
+            <text x="36" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">1 Kuzhi</text>
+            <text x="36" y="83" text-anchor="middle" font-size="9.5" fill="#5C6F65">144 sq ft</text>
+            <text x="36" y="95" text-anchor="middle" font-size="9" fill="#5C6F65">≈ 1 Car Slot</text>
+
+            <!-- 1 Cent ≈ 3 Car Slots / 1 BHK Living Room -->
+            <rect x="78" y="14" width="76" height="44" rx="5" fill="#FDF6E3" stroke="#D4A338" stroke-width="2"/>
+            <line x1="103" y1="14" x2="103" y2="58" stroke="#D4A338" stroke-dasharray="3,2"/>
+            <line x1="129" y1="14" x2="129" y2="58" stroke="#D4A338" stroke-dasharray="3,2"/>
+            <text x="116" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#8B6508">3 Kuzhis</text>
+            <text x="116" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">1 Cent</text>
+            <text x="116" y="83" text-anchor="middle" font-size="9.5" fill="#5C6F65">435.6 sq ft</text>
+            <text x="116" y="95" text-anchor="middle" font-size="9" fill="#5C6F65">≈ 1 Small Room</text>
+
+            <!-- 2 Cents ≈ 1 Badminton Court -->
+            <rect x="170" y="14" width="84" height="44" rx="5" fill="#E8F3EC" stroke="#2D6A4F" stroke-width="2"/>
+            <line x1="212" y1="14" x2="212" y2="58" stroke="#2D6A4F" stroke-width="1.5"/>
+            <rect x="176" y="20" width="72" height="32" fill="none" stroke="#52B788" stroke-width="1"/>
+            <text x="212" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">2 Cents</text>
+            <text x="212" y="83" text-anchor="middle" font-size="9.5" fill="#5C6F65">871 sq ft</text>
+            <text x="212" y="95" text-anchor="middle" font-size="9" fill="#5C6F65">≈ Badminton Ct</text>
+
+            <!-- 1 Ground = 60 x 40 Chennai House Plot -->
+            <rect x="270" y="10" width="80" height="52" rx="5" fill="#1B4332" stroke="#E9C46A" stroke-width="2"/>
+            <rect x="282" y="20" width="44" height="32" rx="3" fill="#E9C46A" fill-opacity="0.28" stroke="#E9C46A" stroke-width="1.2"/>
+            <text x="310" y="39" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E9C46A">60×40 ft</text>
+            <text x="310" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor">1 Ground</text>
+            <text x="310" y="87" text-anchor="middle" font-size="9.5" fill="#5C6F65">2,400 sq ft</text>
+            <text x="310" y="99" text-anchor="middle" font-size="9" fill="#5C6F65">≈ Chennai Plot</text>
+
+            <!-- Bottom comparison strip: 1 Acre vs Football Field -->
+            <rect x="10" y="114" width="340" height="42" rx="8" fill="#E8F3EC" stroke="#B7C9BF" stroke-width="1.2"/>
+            <rect x="16" y="120" width="186" height="30" rx="5" fill="#1B4332"/>
+            <text x="109" y="139" text-anchor="middle" font-size="10.5" font-weight="700" fill="#E9C46A">1 Acre = 100 Cents (43,560 sq ft)</text>
+            <text x="274" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B4332">≈ 57% of a</text>
+            <text x="274" y="145" text-anchor="middle" font-size="9.5" fill="#5C6F65">Football Field</text>
+          </svg>
+        </div>
+
+        <!-- Tamil Nadu Unit Hierarchy Tree -->
+        <div class="card-title" style="margin-top:12px;"><span>Tamil Nadu &amp; Patta Unit Hierarchy</span></div>
+        <div class="viz-box">
+          <svg viewBox="0 0 360 154" role="img" aria-label="Tamil Nadu traditional and Patta metric hierarchy">
+            <!-- Row 1: Traditional TN Chain -->
+            <text x="10" y="14" font-size="10" font-weight="700" fill="#2D6A4F">TRADITIONAL TAMIL NADU CHAIN</text>
+            <rect x="10" y="22" width="76" height="40" rx="7" fill="#1B4332"/>
+            <text x="48" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#E9C46A">1 Veli</text>
+            <text x="48" y="53" text-anchor="middle" font-size="9" fill="#D7EAE0">6.61 Acres</text>
+
+            <text x="100" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#5C6F65">→×20</text>
+
+            <rect x="116" y="22" width="78" height="40" rx="7" fill="#2D6A4F"/>
+            <text x="155" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1 Maa</text>
+            <text x="155" y="53" text-anchor="middle" font-size="9" fill="#D7EAE0">33.06 Cents</text>
+
+            <text x="210" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#5C6F65">→×100</text>
+
+            <rect x="228" y="22" width="122" height="40" rx="7" fill="#FDF6E3" stroke="#D4A338" stroke-width="1.5"/>
+            <text x="289" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#8B6508">1 Kuzhi (குழி)</text>
+            <text x="289" y="53" text-anchor="middle" font-size="9" fill="#5C6F65">12×12 ft = 144 sq ft</text>
+
+            <!-- Row 2: Patta / Metric Chain -->
+            <text x="10" y="88" font-size="10" font-weight="700" fill="#2D6A4F">PATTA / CHITTA METRIC CHAIN</text>
+            <rect x="10" y="96" width="88" height="44" rx="7" fill="#1B4332"/>
+            <text x="54" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#E9C46A">1 Hectare</text>
+            <text x="54" y="129" text-anchor="middle" font-size="9" fill="#D7EAE0">2.471 Acres</text>
+
+            <text x="114" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#5C6F65">→×100</text>
+
+            <rect x="132" y="96" width="96" height="44" rx="7" fill="#2D6A4F"/>
+            <text x="180" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1 Are (ஏர்)</text>
+            <text x="180" y="129" text-anchor="middle" font-size="9" fill="#D7EAE0">2.471 Cents</text>
+
+            <text x="243" y="121" text-anchor="middle" font-size="10" font-weight="700" fill="#5C6F65">→×100</text>
+
+            <rect x="258" y="96" width="92" height="44" rx="7" fill="#E8F3EC" stroke="#2D6A4F" stroke-width="1.5"/>
+            <text x="304" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#1B4332">1 sq m</text>
+            <text x="304" y="129" text-anchor="middle" font-size="9" fill="#5C6F65">10.764 sq ft</text>
+          </svg>
+        </div>
+
+        <!-- How to Read a Patta & FMB Sketch -->
+        <div class="card-title" style="margin-top:12px;"><span>How to Read Patta Extent &amp; FMB Sketch</span></div>
+        <div class="viz-box">
+          <svg viewBox="0 0 360 132" role="img" aria-label="Patta extent and FMB G-Line diagram">
+            <!-- Left: Patta Box -->
+            <rect x="8" y="10" width="164" height="112" rx="8" fill="#FFFDF7" stroke="#D4A338" stroke-width="1.5"/>
+            <text x="90" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8B6508">PATTA EXTENT FORMAT</text>
+            <rect x="22" y="38" width="56" height="34" rx="5" fill="#1B4332"/>
+            <text x="50" y="59" text-anchor="middle" font-size="15" font-weight="800" fill="#E9C46A">0</text>
+            <text x="88" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#1B4332">-</text>
+            <rect x="98" y="38" width="60" height="34" rx="5" fill="#2D6A4F"/>
+            <text x="128" y="59" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">12.50</text>
+            <text x="50" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B4332">Hectares</text>
+            <text x="128" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2D6A4F">Ares (ஏர்)</text>
+            <text x="90" y="108" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5C6F65">= 30.89 Cents · 5.61 Grounds</text>
+
+            <!-- Right: FMB Sketch Box -->
+            <rect x="186" y="10" width="166" height="112" rx="8" fill="#E8F3EC" stroke="#2D6A4F" stroke-width="1.5"/>
+            <text x="269" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1B4332">FMB G-LINE &amp; OFFSETS</text>
+            <polygon points="202,74 268,38 336,74 268,108" fill="#FFFFFF" stroke="#1B4332" stroke-width="2"/>
+            <line x1="202" y1="74" x2="336" y2="74" stroke="#D4A338" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="268" y1="38" x2="268" y2="108" stroke="#52B788" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="298" y="70" font-size="9" font-weight="700" fill="#8B6508">G-Line (Base)</text>
+            <text x="272" y="55" font-size="8.5" font-weight="700" fill="#2D6A4F">L-Offset</text>
+            <text x="272" y="96" font-size="8.5" font-weight="700" fill="#2D6A4F">R-Offset</text>
+          </svg>
+          <div class="viz-caption">On TN Patta/Chitta, extent is shown as <strong>Hectare – Are</strong> (e.g. <code>0 - 12.50</code> = 12.5 Ares = 30.89 Cents). On FMB sketches, plot area is measured from the central <strong>G-Line</strong> baseline and perpendicular offsets (use the <strong>Plot → FMB Offset</strong> tab).</div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-title"><span data-i18n="refTitle">Tamil Nadu &amp; Indian Quick Reference</span></div>
         <table class="ref-table">
@@ -659,7 +810,7 @@
 <script>
   const I18N = {
     en: {
-      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.0',
+      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.1',
       singleMode: 'Single Converter', multiMode: 'Multi-Unit / Survey (+/−)',
       regTN: 'Tamil Nadu', regSouth: 'South India', regNorth: 'North India', regEast: 'East India', regAll: 'All Units',
       enterMeas: 'Enter Measurement', areaValue: 'Area Value', fromUnit: 'From Unit',
@@ -675,11 +826,11 @@
       rateBreak: 'Equivalent Rate Breakdown', cmpTitle: 'Plot A vs. Plot B Comparator', udsTitle: 'Apartment UDS & Carpet Area Checker',
       mapTitle: 'Map Plot Measurer (Online)', mapHint: 'Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds & Ares.',
       undo: 'Undo Point', myLoc: 'My Location', portalsTitle: 'Official Tamil Nadu Land Portals',
-      savedConv: 'Saved Conversions (Tap to Reload)', clearAll: 'Clear All', refTitle: 'Tamil Nadu & Indian Quick Reference',
+      savedConv: 'Saved Conversions (Tap to Reload)', clearAll: 'Clear All', vizTitle: 'Visual Land Size Guide', refTitle: 'Tamil Nadu & Indian Quick Reference',
       navConvert: 'Convert', navPlot: 'Plot', navRate: 'Rate ₹', navMap: 'Map', navGuide: 'Guide'
     },
     ta: {
-      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.0',
+      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.1',
       singleMode: 'ஒற்றை அளவு', multiMode: 'பல அளவு கூட்டல் (+/−)',
       regTN: 'தமிழ்நாடு', regSouth: 'தென்னிந்தியா', regNorth: 'வட இந்தியா', regEast: 'கிழக்கு இந்தியா', regAll: 'அனைத்தும்',
       enterMeas: 'நில அளவை உள்ளிடவும்', areaValue: 'பரப்பளவு மதிப்பு', fromUnit: 'அலகு தேர்வு',
@@ -695,7 +846,7 @@
       rateBreak: 'அலகு வாரியான விலை', cmpTitle: 'மனை A மற்றும் மனை B ஒப்பீடு', udsTitle: 'அபார்ட்மெண்ட் UDS & கார்பெட் அளவு',
       mapTitle: 'வரைபட நில அளவி (இணையம்)', mapHint: 'மனை மூலைகளை வரைபடத்தில் தொட்டு பரப்பளவை கணக்கிடவும்.',
       undo: 'பின்செல்', myLoc: 'என் இடம்', portalsTitle: 'தமிழ்நாடு அரசு நில இணையதளங்கள்',
-      savedConv: 'சேமித்தவை (மீண்டும் திறக்க தொடவும்)', clearAll: 'அனைத்தும் அழி', refTitle: 'தமிழ்நாடு நில அளவு அட்டவணை',
+      savedConv: 'சேமித்தவை (மீண்டும் திறக்க தொடவும்)', clearAll: 'அனைத்தும் அழி', vizTitle: 'நில அளவு காட்சி வழிகாட்டி', refTitle: 'தமிழ்நாடு நில அளவு அட்டவணை',
       navConvert: 'மாற்று', navPlot: 'மனை', navRate: 'விலை ₹', navMap: 'வரைபடம்', navGuide: 'வழிகாட்டி'
     }
   };
@@ -1354,6 +1505,81 @@
     if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
+
+  // Interactive Guide Visuals
+  let guideVizMode = 'ground';
+  function renderGuideVisual(mode) {
+    guideVizMode = mode || guideVizMode;
+    const svg = document.getElementById('guideParcelSvg');
+    const cap = document.getElementById('guideParcelCaption');
+    if (!svg || !cap) return;
+
+    if (guideVizMode === 'ground') {
+      // 1 Ground (60x40 ft = 2400 sq ft) tiled with 5.51 Cents
+      let cells = '';
+      for (let i = 0; i < 5; i++) {
+        const x = 18 + i * 56;
+        cells += `<rect x="${x}" y="30" width="52" height="118" rx="4" fill="#E8F3EC" stroke="#2D6A4F" stroke-width="1.5"/>
+                  <text x="${x + 26}" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#1B4332">1 Cent</text>
+                  <text x="${x + 26}" y="106" text-anchor="middle" font-size="9" fill="#5C6F65">435.6</text>`;
+      }
+      // Remaining 0.51 Cent slice
+      cells += `<rect x="298" y="30" width="44" height="118" rx="4" fill="#FDF6E3" stroke="#D4A338" stroke-width="1.5"/>
+                <text x="320" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8B6508">0.51</text>
+                <text x="320" y="102" text-anchor="middle" font-size="9" fill="#8B6508">Cent</text>`;
+      svg.innerHTML = `
+        <rect x="12" y="24" width="336" height="130" rx="8" fill="none" stroke="#1B4332" stroke-width="2.5"/>
+        ${cells}
+        <text x="180" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">1 Ground (60 × 40 ft = 2,400 sq ft)</text>
+        <text x="180" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F">= 5.51 Cents · 16.67 Kuzhis · 2.23 Ares · 223 sq m</text>`;
+      cap.innerHTML = '<strong>1 Ground</strong> holds <strong>5 full Cents + 0.51 Cent</strong> (2,400 sq ft). Most standard residential plots in Chennai are 1 Ground (60×40 ft) or ½ Ground (30×40 ft).';
+    } else if (guideVizMode === 'acre') {
+      // 1 Acre = 10x10 Grid of 100 Cents
+      let grid = '';
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const x = 68 + c * 22, y = 26 + r * 13;
+          const isGround = r < 2 && c < 9; // ~18 Cents highlight (approx 3.27 grounds)
+          const fill = (r === 0 && c === 0) ? '#D4A338' : (r < 2 && c < 3 ? '#2D6A4F' : '#E8F3EC');
+          grid += `<rect x="${x}" y="${y}" width="20" height="11" rx="1.5" fill="${fill}" stroke="#FFFFFF" stroke-width="0.6"/>`;
+        }
+      }
+      svg.innerHTML = `
+        <text x="180" y="16" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor">1 Acre = 10 × 10 Grid = 100 Cents (43,560 sq ft)</text>
+        <rect x="64" y="22" width="228" height="138" rx="6" fill="none" stroke="#1B4332" stroke-width="2"/>
+        ${grid}
+        <rect x="68" y="168" width="12" height="10" rx="2" fill="#D4A338"/><text x="84" y="177" font-size="9.5" fill="currentColor">1 Cent (1 box)</text>
+        <rect x="172" y="168" width="12" height="10" rx="2" fill="#2D6A4F"/><text x="188" y="177" font-size="9.5" fill="currentColor">≈ 1 Ground (5.5 boxes)</text>`;
+      cap.innerHTML = '<strong>1 Acre</strong> is exactly <strong>100 Cents</strong> (10×10 grid), equal to <strong>18.15 Grounds</strong>, <strong>40.47 Ares</strong>, or <strong>0.405 Hectares</strong>.';
+    } else {
+      // True Proportional Area Squares (scaled by sqrt(area))
+      // Maa (14400) -> side 120px, Ground (2400) -> 49px, Are (1076) -> 33px, Cent (435.6) -> 21px, Kuzhi (144) -> 12px
+      svg.innerHTML = `
+        <text x="180" y="15" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">True Proportional Area Comparison (To Scale)</text>
+        <rect x="16" y="28" width="120" height="120" rx="5" fill="#1B4332"/>
+        <text x="76" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#E9C46A">1 Maa</text>
+        <text x="76" y="100" text-anchor="middle" font-size="9.5" fill="#D7EAE0">14,400 sq ft</text>
+        <text x="76" y="114" text-anchor="middle" font-size="9" fill="#C7DFD1">(33.06 Cents)</text>
+
+        <rect x="152" y="99" width="49" height="49" rx="4" fill="#2D6A4F"/>
+        <text x="176" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Ground</text>
+        <text x="176" y="175" text-anchor="middle" font-size="8.5" fill="#5C6F65">2,400</text>
+
+        <rect x="218" y="115" width="33" height="33" rx="3" fill="#52B788"/>
+        <text x="234" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Are</text>
+        <text x="234" y="175" text-anchor="middle" font-size="8.5" fill="#5C6F65">1,076</text>
+
+        <rect x="268" y="127" width="21" height="21" rx="3" fill="#D4A338"/>
+        <text x="278" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Cent</text>
+        <text x="278" y="175" text-anchor="middle" font-size="8.5" fill="#5C6F65">435.6</text>
+
+        <rect x="308" y="136" width="12" height="12" rx="2" fill="#8B6508"/>
+        <text x="314" y="163" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">Kuzhi</text>
+        <text x="314" y="175" text-anchor="middle" font-size="8.5" fill="#5C6F65">144</text>`;
+      cap.innerHTML = 'Each square above is drawn to <strong>true area scale</strong>: 1 Maa (14,400 sq ft) is exactly <strong>6 Grounds</strong> or <strong>100 Kuzhis</strong>.';
+    }
+  }
+
   // Event wiring
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ta' : 'en'));
@@ -1547,7 +1773,13 @@
   } catch (e) {
     populateConverterDropdown();
   }
-  renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory();
+
+  document.querySelectorAll('[data-viz]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-viz]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderGuideVisual(btn.dataset.viz);
+  }));
+  renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory(); renderGuideVisual('ground');
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
