@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nilam — Land Area Converter v2.2</title>
+  <title>Nilam — Land Area Converter v2.3</title>
   <style>
     :root {
       --primary: #1B4332;
@@ -289,6 +289,36 @@
         border-left: 4px solid #D97706; font-size: 11px; color: #78350F;
       }
     }
+
+    /* Property Dossier & Checklist (v2.3) */
+    .chk-item {
+      display: flex; align-items: center; gap: 9px; padding: 8px 0;
+      border-bottom: 1px solid var(--border); font-size: 13px; cursor: pointer;
+    }
+    .chk-item:last-child { border-bottom: none; }
+    .chk-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #1B4332; flex-shrink: 0; }
+    .chk-done { text-decoration: line-through; color: var(--muted); }
+    .prog-bar { height: 8px; background: var(--primary-tint); border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
+    .prog-fill { height: 100%; background: #1D8F4E; transition: width 0.2s; }
+    .photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .photo-thumb { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 4/3; background: var(--input-bg); }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-del { position: absolute; top: 4px; right: 4px; background: rgba(0,0,0,0.65); color: #fff; border: none; border-radius: 999px; width: 22px; height: 22px; font-size: 11px; cursor: pointer; }
+    .profile-pill {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 11px;
+      background: var(--input-bg); margin-bottom: 7px; cursor: pointer;
+    }
+    .profile-pill.active { border-color: #1D8F4E; background: var(--primary-tint); }
+    textarea {
+      width: 100%; padding: 9px 11px; font-size: 14px; font-family: inherit;
+      color: var(--text); background: var(--input-bg);
+      border: 1.5px solid var(--border); border-radius: 11px; outline: none; resize: vertical;
+    }
+    @media print {
+      .pdf-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+      .pdf-photos img { width: 100%; height: 120px; object-fit: cover; border-radius: 6px; border: 1px solid #D1D5DB; }
+    }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1B4332" />
@@ -308,7 +338,7 @@
         </div>
         <div>
           <h1 data-i18n="appTitle">Nilam Land Converter</h1>
-          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.2</p>
+          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.3</p>
         </div>
       </div>
       <div class="top-actions">
@@ -691,6 +721,7 @@
         <div class="preset-row" style="margin-top:9px;">
           <button class="action-btn clear" id="mapUndo" data-i18n="undo">Undo Point</button>
           <button class="action-btn clear" id="mapClear" data-i18n="clear">Clear</button>
+          <button class="action-btn primary" id="mapKmlBtn">Export KML</button>
           <button class="action-btn ml-auto" id="mapLocate" data-i18n="myLoc">My Location</button>
         </div>
       </div>
@@ -699,6 +730,69 @@
 
     <!-- TAB 5: GUIDE, OFFICIAL TN PORTALS & HISTORY -->
     <section id="tab-guide" class="tab-panel">
+      <div class="segmented">
+        <button class="seg-btn active" data-gmode="dossier" data-i18n="dossierTab">Property Dossier</button>
+        <button class="seg-btn" data-gmode="ref" data-i18n="refTab">Visual Guide &amp; Portals</button>
+      </div>
+
+      <!-- PROPERTY DOSSIER WORKSPACE (FREE) -->
+      <div id="guideDossierPanel">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="savedProps">Saved Property Profiles (Offline)</span>
+            <button class="action-btn primary" id="newPropBtn" style="font-size:11px;padding:4px 9px;">+ New Property</button>
+          </div>
+          <div id="propProfileList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="propDetails">Property Details &amp; Estimate</span>
+            <button class="action-btn primary" id="exportDossierPdfBtn" style="font-size:11px;padding:5px 9px;">Export PDF Dossier</button>
+          </div>
+          <div class="unofficial-banner">FREE FULL DOSSIER · UNOFFICIAL ESTIMATE — Verify documents with TN e-Services &amp; TNREGINET.</div>
+          <div class="input-group">
+            <div class="field"><label for="dpName">Property Name / Survey No.</label><input type="text" id="dpName" placeholder="e.g. Tambaram S.No. 142/1A" /></div>
+            <div class="field"><label for="dpLoc">Locality / Village</label><input type="text" id="dpLoc" placeholder="e.g. East Tambaram, Chennai" /></div>
+          </div>
+          <div class="input-group three">
+            <div class="field"><label for="dpArea">Area</label><input type="number" id="dpArea" value="1200" min="0" step="any" /></div>
+            <div class="field"><label for="dpUnit">Unit</label><div class="select-wrap"><select id="dpUnit"></select></div></div>
+            <div class="field"><label for="dpPrice">Asking (₹)</label><input type="number" id="dpPrice" value="5400000" min="0" step="any" /></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="dpFacing">Facing &amp; Road</label><input type="text" id="dpFacing" placeholder="North · 30 ft Road" /></div>
+            <div class="field"><label for="dpContact">Broker / Owner Note</label><input type="text" id="dpContact" placeholder="Name / Phone" /></div>
+          </div>
+          <div class="field" style="margin-bottom:9px;">
+            <label for="dpNotes">Site Notes &amp; Observations</label>
+            <textarea id="dpNotes" rows="2" placeholder="Water table, EB line, corner plot, compound wall..."></textarea>
+          </div>
+
+          <div class="field" style="margin-bottom:10px;">
+            <label for="dpPhotoInput">Site Photos (Up to 3, saved offline)</label>
+            <input type="file" id="dpPhotoInput" accept="image/*" style="font-size:12.5px;padding:7px;background:var(--input-bg);border:1.5px solid var(--border);border-radius:10px;width:100%;" />
+            <div id="dpPhotoStrip" class="photo-strip"></div>
+          </div>
+
+          <div class="preset-row">
+            <button class="action-btn primary" id="savePropBtn">Save Property</button>
+            <button class="action-btn wa" id="shareDossierBtn">WhatsApp Summary</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="checklistTitle">Land Purchase Document Checklist</span>
+            <span id="chkProgText" style="font-size:11px;color:var(--primary-light);text-transform:none;">0 / 9 Verified</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="chkProgFill" style="width:0%;"></div></div>
+          <div id="dpChecklist"></div>
+        </div>
+      </div>
+
+      <!-- VISUAL GUIDE, PORTALS & HISTORY -->
+      <div id="guideRefPanel" style="display:none;">
       <div class="card">
         <div class="card-title"><span data-i18n="portalsTitle">Official Tamil Nadu Land Portals</span></div>
         <a class="portal-link" href="https://eservices.tn.gov.in/" target="_blank" rel="noopener">
@@ -875,6 +969,7 @@
           </tbody>
         </table>
       </div>
+      </div>
     </section>
   </main>
 
@@ -908,7 +1003,7 @@
 <script>
   const I18N = {
     en: {
-      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.2',
+      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.3',
       singleMode: 'Single Converter', multiMode: 'Multi-Unit / Survey (+/−)',
       regTN: 'Tamil Nadu', regSouth: 'South India', regNorth: 'North India', regEast: 'East India', regAll: 'All Units',
       enterMeas: 'Enter Measurement', areaValue: 'Area Value', fromUnit: 'From Unit',
@@ -923,12 +1018,12 @@
       estTotal: 'Estimated Grand Total (Land + Registration)', landVal: 'Land Value', emiTitle: 'Home / Plot Loan EMI Estimator',
       rateBreak: 'Equivalent Rate Breakdown', cmpTitle: 'Plot A vs. Plot B Comparator', udsTitle: 'Apartment UDS & Carpet Area Checker',
       mapTitle: 'Map Plot Measurer (Online)', mapHint: 'Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds & Ares.',
-      undo: 'Undo Point', myLoc: 'My Location', portalsTitle: 'Official Tamil Nadu Land Portals',
+      undo: 'Undo Point', myLoc: 'My Location', dossierTab: 'Property Dossier', refTab: 'Visual Guide & Portals', savedProps: 'Saved Property Profiles (Offline)', propDetails: 'Property Details & Estimate', checklistTitle: 'Land Purchase Document Checklist', portalsTitle: 'Official Tamil Nadu Land Portals',
       savedConv: 'Saved Conversions (Tap to Reload)', clearAll: 'Clear All', vizTitle: 'Visual Land Size Guide', refTitle: 'Tamil Nadu & Indian Quick Reference',
       navConvert: 'Convert', navPlot: 'Plot', navRate: 'Rate ₹', navMap: 'Map', navGuide: 'Guide'
     },
     ta: {
-      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.2',
+      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.3',
       singleMode: 'ஒற்றை அளவு', multiMode: 'பல அளவு கூட்டல் (+/−)',
       regTN: 'தமிழ்நாடு', regSouth: 'தென்னிந்தியா', regNorth: 'வட இந்தியா', regEast: 'கிழக்கு இந்தியா', regAll: 'அனைத்தும்',
       enterMeas: 'நில அளவை உள்ளிடவும்', areaValue: 'பரப்பளவு மதிப்பு', fromUnit: 'அலகு தேர்வு',
@@ -943,7 +1038,7 @@
       estTotal: 'மொத்த மதிப்பு (நிலம் + பத்திரப்பதிவு)', landVal: 'நில மதிப்பு', emiTitle: 'வீட்டு / நில கடன் EMI கணக்கீடு',
       rateBreak: 'அலகு வாரியான விலை', cmpTitle: 'மனை A மற்றும் மனை B ஒப்பீடு', udsTitle: 'அபார்ட்மெண்ட் UDS & கார்பெட் அளவு',
       mapTitle: 'வரைபட நில அளவி (இணையம்)', mapHint: 'மனை மூலைகளை வரைபடத்தில் தொட்டு பரப்பளவை கணக்கிடவும்.',
-      undo: 'பின்செல்', myLoc: 'என் இடம்', portalsTitle: 'தமிழ்நாடு அரசு நில இணையதளங்கள்',
+      undo: 'பின்செல்', myLoc: 'என் இடம்', dossierTab: 'சொத்து கோப்பு', refTab: 'வழிகாட்டி & இணையம்', savedProps: 'சேமித்த சொத்து விவரங்கள்', propDetails: 'சொத்து விவரம் & மதிப்பீடு', checklistTitle: 'நிலம் வாங்கும் ஆவண சரிபார்ப்பு', portalsTitle: 'தமிழ்நாடு அரசு நில இணையதளங்கள்',
       savedConv: 'சேமித்தவை (மீண்டும் திறக்க தொடவும்)', clearAll: 'அனைத்தும் அழி', vizTitle: 'நில அளவு காட்சி வழிகாட்டி', refTitle: 'தமிழ்நாடு நில அளவு அட்டவணை',
       navConvert: 'மாற்று', navPlot: 'மனை', navRate: 'விலை ₹', navMap: 'வரைபடம்', navGuide: 'வழிகாட்டி'
     }
@@ -1189,7 +1284,7 @@
 
   function populateRateDropdowns() {
     const html = getUnits().map(u => `<option value="${u.id}">${u.name} (${u.short})</option>`).join('');
-    ['rateAreaUnit', 'ratePriceUnit', 'cmpUnit'].forEach(id => {
+    ['rateAreaUnit', 'ratePriceUnit', 'cmpUnit', 'dpUnit'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = html;
     });
@@ -1901,6 +1996,235 @@
     return true;
   }
 
+
+  // Property Dossier, Checklist & KML Export (v2.3 Free)
+  const PROP_KEY = 'nilam_property_profiles_v23';
+  const CHECKLIST_ITEMS = [
+    'Patta / Chitta / TSLR verified (eservices.tn.gov.in)',
+    '30-Year Encumbrance Certificate (EC) verified (tnreginet.gov.in)',
+    'FMB Sketch & physical boundary markers matched on-site',
+    'Parent / Mother Title Deed unbroken chain verified',
+    'A-Register & land classification checked (not Poramboke)',
+    'CMDA / DTCP / RERA layout approval verified',
+    'TNREGINET Guideline Value checked for stamp duty',
+    'Written Legal Opinion obtained from property advocate',
+    'Property Tax, EB connection & NOC receipts verified'
+  ];
+
+  let activePropId = null;
+  let activePropPhotos = [];
+  let activePropChecks = new Array(CHECKLIST_ITEMS.length).fill(false);
+
+  function getProperties() {
+    try { return JSON.parse(localStorage.getItem(PROP_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function saveProperties(arr) {
+    localStorage.setItem(PROP_KEY, JSON.stringify(arr));
+  }
+
+  function buildKML(latlngs, name) {
+    if (!latlngs || latlngs.length < 3) return null;
+    const coords = [...latlngs, latlngs[0]].map(p => `${p.lng.toFixed(6)},${p.lat.toFixed(6)},0`).join(' ');
+    const safeName = String(name || 'Nilam Plot Boundary').replace(/[<>&]/g, '');
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${safeName}</name>
+    <Placemark>
+      <name>${safeName} (Unofficial)</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>${coords}</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>`;
+  }
+
+  function renderDossierChecklist() {
+    const wrap = document.getElementById('dpChecklist');
+    if (!wrap) return;
+    const doneCount = activePropChecks.filter(Boolean).length;
+    const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
+    document.getElementById('chkProgText').textContent = `${doneCount} / ${CHECKLIST_ITEMS.length} Verified (${pct}%)`;
+    document.getElementById('chkProgFill').style.width = pct + '%';
+    wrap.innerHTML = CHECKLIST_ITEMS.map((label, i) => `
+      <label class="chk-item">
+        <input type="checkbox" data-chk="${i}" ${activePropChecks[i] ? 'checked' : ''} />
+        <span class="${activePropChecks[i] ? 'chk-done' : ''}">${label}</span>
+      </label>`).join('');
+    wrap.querySelectorAll('[data-chk]').forEach(cb => cb.addEventListener('change', () => {
+      activePropChecks[Number(cb.dataset.chk)] = cb.checked;
+      renderDossierChecklist();
+    }));
+  }
+
+  function renderDossierPhotos() {
+    const strip = document.getElementById('dpPhotoStrip');
+    if (!strip) return;
+    strip.innerHTML = activePropPhotos.map((src, i) => `
+      <div class="photo-thumb">
+        <img src="${src}" alt="Site photo ${i + 1}" />
+        <button class="photo-del" data-pdel="${i}" title="Remove">✕</button>
+      </div>`).join('');
+    strip.querySelectorAll('[data-pdel]').forEach(b => b.addEventListener('click', () => {
+      activePropPhotos.splice(Number(b.dataset.pdel), 1);
+      renderDossierPhotos();
+    }));
+  }
+
+  function loadPropertyIntoForm(p) {
+    activePropId = p.id;
+    document.getElementById('dpName').value = p.name || '';
+    document.getElementById('dpLoc').value = p.loc || '';
+    document.getElementById('dpArea').value = p.area || 0;
+    document.getElementById('dpUnit').value = p.unit || 'sqft';
+    document.getElementById('dpPrice').value = p.price || 0;
+    document.getElementById('dpFacing').value = p.facing || '';
+    document.getElementById('dpContact').value = p.contact || '';
+    document.getElementById('dpNotes').value = p.notes || '';
+    activePropPhotos = Array.isArray(p.photos) ? [...p.photos] : [];
+    activePropChecks = Array.isArray(p.checks) && p.checks.length === CHECKLIST_ITEMS.length
+      ? [...p.checks] : new Array(CHECKLIST_ITEMS.length).fill(false);
+    renderDossierPhotos();
+    renderDossierChecklist();
+    renderPropertyList();
+  }
+
+  function saveCurrentProperty() {
+    const name = document.getElementById('dpName').value.trim() || `Property ${getProperties().length + 1}`;
+    const prop = {
+      id: activePropId || Date.now(),
+      name,
+      loc: document.getElementById('dpLoc').value.trim(),
+      area: parsePos(document.getElementById('dpArea').value),
+      unit: document.getElementById('dpUnit').value || 'sqft',
+      price: parsePos(document.getElementById('dpPrice').value),
+      facing: document.getElementById('dpFacing').value.trim(),
+      contact: document.getElementById('dpContact').value.trim(),
+      notes: document.getElementById('dpNotes').value.trim(),
+      photos: activePropPhotos.slice(0, 3),
+      checks: [...activePropChecks],
+      updated: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+    };
+    const arr = getProperties();
+    const idx = arr.findIndex(x => x.id === prop.id);
+    if (idx >= 0) arr[idx] = prop; else arr.unshift(prop);
+    saveProperties(arr);
+    activePropId = prop.id;
+    renderPropertyList();
+    showToast('Saved property: ' + prop.name);
+    return prop;
+  }
+
+  function renderPropertyList() {
+    const wrap = document.getElementById('propProfileList');
+    if (!wrap) return;
+    const arr = getProperties();
+    if (!arr.length) {
+      wrap.innerHTML = '<div class="empty-msg">No saved properties yet. Fill details below and tap <strong>Save Property</strong>.</div>';
+      return;
+    }
+    wrap.innerHTML = arr.map((p, i) => {
+      const done = (p.checks || []).filter(Boolean).length;
+      const u = unitById(p.unit) || getUnits()[0];
+      const sqft = (p.area || 0) * u.sqft;
+      return `
+        <div class="profile-pill ${p.id === activePropId ? 'active' : ''}" data-pload="${i}">
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:13.5px;">${p.name}</div>
+            <div style="font-size:11.5px;color:var(--muted);">${fmtNum(sqft)} sq ft · ${fmtINRShort(p.price)} · Checklist ${done}/${CHECKLIST_ITEMS.length}</div>
+          </div>
+          <button class="del-btn" data-propdel="${i}" title="Delete">✕</button>
+        </div>`;
+    }).join('');
+    wrap.querySelectorAll('[data-pload]').forEach(el => el.addEventListener('click', e => {
+      if (e.target.hasAttribute('data-propdel')) return;
+      const p = getProperties()[Number(el.dataset.pload)];
+      if (p) loadPropertyIntoForm(p);
+    }));
+    wrap.querySelectorAll('[data-propdel]').forEach(b => b.addEventListener('click', () => {
+      const arr = getProperties();
+      const removed = arr.splice(Number(b.dataset.propdel), 1)[0];
+      saveProperties(arr);
+      if (removed && removed.id === activePropId) activePropId = null;
+      renderPropertyList();
+    }));
+  }
+
+  function buildFullDossierPdfSheet() {
+    const p = saveCurrentProperty();
+    const u = unitById(p.unit) || getUnits()[0];
+    const sqft = p.area * u.sqft;
+    const stamp = p.price * 0.07;
+    const reg = p.price * 0.02;
+    const grand = p.price + stamp + reg;
+    const rateSqft = sqft > 0 ? p.price / sqft : 0;
+    const done = p.checks.filter(Boolean).length;
+
+    const photoHtml = p.photos.length
+      ? `<h3 style="font-size:13px;color:#1B4332;margin:14px 0 6px;">Site Photos (${p.photos.length})</h3>
+         <div class="pdf-photos">${p.photos.map(src => `<img src="${src}" alt="Site photo" />`).join('')}</div>`
+      : '';
+
+    const chkRows = CHECKLIST_ITEMS.map((lbl, i) =>
+      `<tr><td>${p.checks[i] ? '✅ Verified' : '⬜ Pending'}</td><td>${lbl}</td></tr>`
+    ).join('');
+
+    document.getElementById('pdfPrintSheet').innerHTML = `
+      <div class="pdf-header">
+        <div>
+          <h2>Nilam Property Dossier Report</h2>
+          <div style="font-size:13px;color:#374151;margin-top:3px;"><strong>${p.name}</strong>${p.loc ? ' · ' + p.loc : ''} · Updated: ${p.updated}</div>
+        </div>
+        <div class="pdf-badge">UNOFFICIAL DOSSIER</div>
+      </div>
+
+      <div class="pdf-grid">
+        <div>
+          <h3 style="font-size:13px;color:#1B4332;margin-bottom:6px;">Land Area &amp; Site Summary</h3>
+          <table class="pdf-table">
+            <tr><th>Attribute</th><th>Value</th></tr>
+            <tr><td>Entered Extent</td><td><strong>${fmtNum(p.area)} ${u.name}</strong></td></tr>
+            <tr><td>Square Feet / Cent</td><td>${fmtNum(sqft)} sq ft · ${fmtNum(sqft/435.6)} Cents</td></tr>
+            <tr><td>Ground / Patta Are</td><td>${fmtNum(sqft/2400)} Grounds · ${fmtNum(sqft/1076.39104167)} Ares</td></tr>
+            <tr><td>Facing &amp; Road</td><td>${p.facing || '—'}</td></tr>
+            <tr><td>Contact / Broker</td><td>${p.contact || '—'}</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:#1B4332;margin-bottom:6px;">Cost &amp; TN Registration Estimate</h3>
+          <table class="pdf-table">
+            <tr><th>Component</th><th>Estimated Amount</th></tr>
+            <tr><td>Asking Land Price</td><td><strong>${fmtINR(p.price)} (${fmtINRShort(p.price)})</strong></td></tr>
+            <tr><td>Effective Rate / sq ft</td><td>${fmtINR(rateSqft)} / sq ft</td></tr>
+            <tr><td>Stamp Duty (7% TN est.)</td><td>${fmtINR(stamp)}</td></tr>
+            <tr><td>Registration Fee (2% TN est.)</td><td>${fmtINR(reg)}</td></tr>
+            <tr><td><strong>Estimated All-In Total</strong></td><td><strong>${fmtINR(grand)} (${fmtINRShort(grand)})</strong></td></tr>
+          </table>
+        </div>
+      </div>
+
+      ${photoHtml}
+
+      <h3 style="font-size:13px;color:#1B4332;margin:14px 0 6px;">Document Verification Checklist (${done} / ${CHECKLIST_ITEMS.length} Verified)</h3>
+      <table class="pdf-table">
+        <tr><th style="width:110px;">Status</th><th>Document / Due-Diligence Item</th></tr>
+        ${chkRows}
+      </table>
+
+      ${p.notes ? `<div style="margin-top:10px;font-size:12px;"><strong>Site Notes:</strong> ${p.notes}</div>` : ''}
+
+      <div class="pdf-disclaimer">
+        <strong>UNOFFICIAL PROPERTY DOSSIER DISCLAIMER:</strong> Compiled in Nilam Land Converter (Free Edition) from user-entered data for personal tracking and discussion only. Verify legal title, Patta/Chitta, FMB boundaries, Guideline Value, and 30-year EC via official Tamil Nadu portals (eservices.tn.gov.in, tnreginet.gov.in) and a qualified legal/survey professional before purchase.
+      </div>
+    `;
+    return true;
+  }
+
   // Event wiring
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ta' : 'en'));
@@ -2154,7 +2478,77 @@ Area: ${fmtNum(d.areaSqft)} sq ft | ${fmtNum(d.areaSqft/435.6)} Cents | ${fmtNum
 Note: Unofficial estimate — verify with licensed surveyor/FMB.`);
   });
 
-  renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory(); renderGuideVisual('ground');
+  renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory(); 
+  document.querySelectorAll('[data-gmode]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-gmode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const isDossier = btn.dataset.gmode === 'dossier';
+    document.getElementById('guideDossierPanel').style.display = isDossier ? 'block' : 'none';
+    document.getElementById('guideRefPanel').style.display = isDossier ? 'none' : 'block';
+  }));
+
+  document.getElementById('newPropBtn').addEventListener('click', () => {
+    activePropId = null; activePropPhotos = []; activePropChecks = new Array(CHECKLIST_ITEMS.length).fill(false);
+    ['dpName','dpLoc','dpFacing','dpContact','dpNotes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('dpArea').value = '1200'; document.getElementById('dpUnit').value = 'sqft'; document.getElementById('dpPrice').value = '5400000';
+    renderDossierPhotos(); renderDossierChecklist(); renderPropertyList(); showToast('Started new property profile');
+  });
+
+  document.getElementById('savePropBtn').addEventListener('click', saveCurrentProperty);
+
+  document.getElementById('exportDossierPdfBtn').addEventListener('click', () => {
+    if (!buildFullDossierPdfSheet()) return;
+    if (window.AndroidBridge && typeof window.AndroidBridge.printPage === 'function') {
+      window.AndroidBridge.printPage((document.getElementById('dpName').value || 'Nilam_Property_Dossier').replace(/[^A-Za-z0-9_-]/g, '_'));
+    } else if (typeof window.print === 'function') {
+      window.print();
+    } else showToast('Print/PDF not supported on this device');
+  });
+
+  document.getElementById('shareDossierBtn').addEventListener('click', () => {
+    const p = saveCurrentProperty();
+    const u = unitById(p.unit) || getUnits()[0], sqft = p.area * u.sqft;
+    const done = p.checks.filter(Boolean).length;
+    shareWhatsApp(`Nilam Property Dossier (Unofficial)
+${p.name}${p.loc ? ' · ' + p.loc : ''}
+Extent: ${fmtNum(sqft)} sq ft (${fmtNum(sqft/435.6)} Cents / ${fmtNum(sqft/2400)} Grounds)
+Asking: ${fmtINR(p.price)} (${fmtINRShort(p.price)}) | All-in +9% TN est: ${fmtINRShort(p.price * 1.09)}
+Checklist: ${done}/${CHECKLIST_ITEMS.length} verified`);
+  });
+
+  document.getElementById('dpPhotoInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (activePropPhotos.length >= 3) { showToast('Max 3 photos per property'); e.target.value = ''; return; }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 640 / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        activePropPhotos.push(c.toDataURL('image/jpeg', 0.72));
+        renderDossierPhotos();
+        e.target.value = '';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('mapKmlBtn').addEventListener('click', () => {
+    const kml = buildKML(mapPoints, 'Nilam_Plot_Boundary');
+    if (!kml) return showToast('Tap at least 3 corners on the map first');
+    const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nilam-plot-boundary.kml';
+    a.click();
+    showToast('Exported KML boundary file');
+  });
+
+  renderGuideVisual('ground'); renderDossierChecklist(); renderPropertyList();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
