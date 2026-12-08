@@ -7,6 +7,9 @@ import android.content.Context;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.print.PrintAttributes;
+import android.print.PrintDocumentAdapter;
+import android.print.PrintManager;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -45,7 +48,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
-        webView.addJavascriptInterface(new AndroidBridge(this), "AndroidBridge");
+        webView.addJavascriptInterface(new AndroidBridge(this, webView), "AndroidBridge");
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
 
@@ -63,20 +66,34 @@ public class MainActivity extends Activity {
     }
 
     private static class AndroidBridge {
-        private final Context context;
+        private final Activity activity;
+        private final WebView webView;
 
-        AndroidBridge(Context context) {
-            this.context = context;
+        AndroidBridge(Activity activity, WebView webView) {
+            this.activity = activity;
+            this.webView = webView;
         }
 
         @JavascriptInterface
         public void copyText(String text) {
-            ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
             if (clipboard != null) {
                 ClipData clip = ClipData.newPlainText("Land Conversion", text);
                 clipboard.setPrimaryClip(clip);
-                Toast.makeText(context, "Copied: " + text, Toast.LENGTH_SHORT).show();
+                activity.runOnUiThread(() -> Toast.makeText(activity, "Copied: " + text, Toast.LENGTH_SHORT).show());
             }
+        }
+
+        @JavascriptInterface
+        public void printPage(final String jobName) {
+            activity.runOnUiThread(() -> {
+                PrintManager printManager = (PrintManager) activity.getSystemService(Context.PRINT_SERVICE);
+                if (printManager != null) {
+                    String name = (jobName != null && !jobName.isEmpty()) ? jobName : "Nilam_Plot_Sketch_Report";
+                    PrintDocumentAdapter adapter = webView.createPrintDocumentAdapter(name);
+                    printManager.print(name, adapter, new PrintAttributes.Builder().build());
+                }
+            });
         }
     }
 }

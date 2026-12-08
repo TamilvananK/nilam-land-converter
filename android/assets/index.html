@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nilam — Land Area Converter v2.1</title>
+  <title>Nilam — Land Area Converter v2.2</title>
   <style>
     :root {
       --primary: #1B4332;
@@ -244,6 +244,51 @@
     }
     .viz-pill.active { background: #1B4332; border-color: #1B4332; color: #fff; }
     body.dark .viz-pill.active { background: #2D6A4F; border-color: #52B788; }
+
+    /* Sketch Builder & Print PDF */
+    .segmented.four { grid-template-columns: repeat(4, 1fr); }
+    .sketch-wrap {
+      background: #FFFFFF;
+      border: 1.5px solid #1B4332;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .sketch-wrap svg { width: 100%; height: auto; display: block; }
+    .unofficial-banner {
+      font-size: 11px; font-weight: 700; color: #92400E;
+      background: #FEF3C7; border: 1px solid #F59E0B;
+      border-radius: 8px; padding: 7px 10px; margin-bottom: 9px; text-align: center;
+    }
+    body.dark .unofficial-banner { background: #3B2806; color: #FDE68A; border-color: #B45309; }
+    #pdfPrintSheet { display: none; }
+    @media print {
+      body, html { background: #FFFFFF !important; color: #111827 !important; }
+      .app-shell, .toast { display: none !important; }
+      #pdfPrintSheet {
+        display: block !important;
+        padding: 16px;
+        font-family: Roboto, Arial, sans-serif;
+        color: #111827;
+      }
+      .pdf-header {
+        display: flex; justify-content: space-between; align-items: flex-end;
+        border-bottom: 2.5px solid #1B4332; padding-bottom: 10px; margin-bottom: 14px;
+      }
+      .pdf-header h2 { font-size: 20px; color: #1B4332; margin: 0; }
+      .pdf-badge {
+        background: #FEF3C7; color: #92400E; border: 1px solid #D97706;
+        font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px;
+      }
+      .pdf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+      .pdf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      .pdf-table th, .pdf-table td { border: 1px solid #D1D5DB; padding: 6px 8px; text-align: left; }
+      .pdf-table th { background: #E8F3EC; color: #1B4332; }
+      .pdf-disclaimer {
+        margin-top: 16px; padding: 10px 12px; background: #FEF3C7;
+        border-left: 4px solid #D97706; font-size: 11px; color: #78350F;
+      }
+    }
   </style>
 </head>
 <body>
@@ -258,7 +303,7 @@
         </div>
         <div>
           <h1 data-i18n="appTitle">Nilam Land Converter</h1>
-          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.1</p>
+          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.2</p>
         </div>
       </div>
       <div class="top-actions">
@@ -378,10 +423,11 @@
           <span data-i18n="plotCalcTitle">Plot &amp; FMB Area Calculator</span>
           <button class="action-btn wa" id="sharePlot" style="font-size:11px;padding:4px 9px;">WhatsApp</button>
         </div>
-        <div class="segmented three">
+        <div class="segmented four">
           <button class="seg-btn active" data-shape="rect" data-i18n="rectPlot">Rectangle</button>
           <button class="seg-btn" data-shape="quad" data-i18n="quadPlot">4-Sided</button>
-          <button class="seg-btn" data-shape="fmb" data-i18n="fmbPlot">FMB Offset</button>
+          <button class="seg-btn" data-shape="fmb" data-i18n="fmbPlot">FMB</button>
+          <button class="seg-btn" data-shape="sketch" data-i18n="sketchPlot">Sketch PDF</button>
         </div>
 
         <div class="field" style="margin-bottom:9px;">
@@ -423,6 +469,57 @@
             <div class="field"><label for="fmbLeft">Left Offset</label><input type="number" id="fmbLeft" inputmode="decimal" value="30" min="0" step="any" /></div>
             <div class="field"><label for="fmbRight">Right Offset</label><input type="number" id="fmbRight" inputmode="decimal" value="25" min="0" step="any" /></div>
           </div>
+        </div>
+
+        
+        <div id="sketchInputs" style="display:none;">
+          <div class="unofficial-banner">UNOFFICIAL ESTIMATE — For planning &amp; surveyor discussion only. Verify with certified FMB / Patta.</div>
+          <div class="input-group">
+            <div class="field"><label for="skTitle">Plot Title / Survey No.</label><input type="text" id="skTitle" value="S.No. 142/1A — Sample Plot" /></div>
+            <div class="field"><label for="skRoad">Road Facing &amp; Width</label>
+              <div class="select-wrap">
+                <select id="skRoad">
+                  <option value="N">North Facing Road</option>
+                  <option value="E">East Facing Road</option>
+                  <option value="S">South Facing Road</option>
+                  <option value="W">West Facing Road</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="skN">North Side</label><input type="number" id="skN" inputmode="decimal" value="60" min="0" step="any" /></div>
+            <div class="field"><label for="skE">East Side</label><input type="number" id="skE" inputmode="decimal" value="40" min="0" step="any" /></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="skS">South Side</label><input type="number" id="skS" inputmode="decimal" value="58" min="0" step="any" /></div>
+            <div class="field"><label for="skW">West Side</label><input type="number" id="skW" inputmode="decimal" value="42" min="0" step="any" /></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="skLockMode">Geometry Lock</label>
+              <div class="select-wrap">
+                <select id="skLockMode">
+                  <option value="angle">NW Corner Angle (°)</option>
+                  <option value="diag">Diagonal (NW → SE)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="skLockVal" id="skLockLbl">NW Angle (deg)</label>
+              <input type="number" id="skLockVal" inputmode="decimal" value="90" min="1" step="any" />
+            </div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="skRoadW">Road Width (ft)</label><input type="number" id="skRoadW" inputmode="decimal" value="30" min="0" step="1" /></div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button class="action-btn primary" id="exportPdfBtn" style="width:100%;height:41px;">Print / Save PDF</button>
+            </div>
+          </div>
+          <div class="preset-row" style="margin-top:2px;margin-bottom:8px;">
+            <button class="action-btn" id="dlSketchSvgBtn">Download SVG</button>
+            <button class="action-btn wa" id="shareSketchBtn">WhatsApp Summary</button>
+          </div>
+          <div class="sketch-wrap"><svg id="sketchBuilderSvg" viewBox="0 0 520 340" role="img" aria-label="Dimensioned Plot Sketch"></svg></div>
         </div>
 
         <div id="plotWarn" class="warn-box"></div>
@@ -800,18 +897,19 @@
   </nav>
 </div>
 
+<div id="pdfPrintSheet"></div>
 <div id="toast" class="toast"></div>
 
 <script>
   const I18N = {
     en: {
-      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.1',
+      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.2',
       singleMode: 'Single Converter', multiMode: 'Multi-Unit / Survey (+/−)',
       regTN: 'Tamil Nadu', regSouth: 'South India', regNorth: 'North India', regEast: 'East India', regAll: 'All Units',
       enterMeas: 'Enter Measurement', areaValue: 'Area Value', fromUnit: 'From Unit',
       clear: 'Clear', save: 'Save', kuzhiStd: 'Kuzhi Standard', bighaStd: 'Bigha State',
       pattaTitle: 'Patta / Chitta Decoder (Hectare · Are)', adderTitle: 'Combine Mixed Units / Survey Nos.',
-      plotCalcTitle: 'Plot & FMB Area Calculator', rectPlot: 'Rectangle', quadPlot: '4-Sided', fmbPlot: 'FMB Offset',
+      plotCalcTitle: 'Plot & FMB Area Calculator', rectPlot: 'Rectangle', quadPlot: '4-Sided', fmbPlot: 'FMB', sketchPlot: 'Sketch PDF',
       dimUnit: 'Dimension Unit', length: 'Length', width: 'Width',
       diagLabel: "Optional Diagonal (NW → SE) for Exact Heron's Formula", fenceTitle: 'Compound Wall & Fencing Estimator',
       rateCalcTab: 'Cost & EMI', compareTab: 'Compare Plots', udsTab: 'UDS / Flat',
@@ -825,13 +923,13 @@
       navConvert: 'Convert', navPlot: 'Plot', navRate: 'Rate ₹', navMap: 'Map', navGuide: 'Guide'
     },
     ta: {
-      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.1',
+      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.2',
       singleMode: 'ஒற்றை அளவு', multiMode: 'பல அளவு கூட்டல் (+/−)',
       regTN: 'தமிழ்நாடு', regSouth: 'தென்னிந்தியா', regNorth: 'வட இந்தியா', regEast: 'கிழக்கு இந்தியா', regAll: 'அனைத்தும்',
       enterMeas: 'நில அளவை உள்ளிடவும்', areaValue: 'பரப்பளவு மதிப்பு', fromUnit: 'அலகு தேர்வு',
       clear: 'அழி', save: 'சேமி', kuzhiStd: 'குழி அளவு', bighaStd: 'பிகா மாநிலம்',
       pattaTitle: 'பட்டா / சிட்டா மாற்றி (ஹெக்டேர் · ஏர்)', adderTitle: 'பல அலகு / சர்வே எண் கூட்டல்',
-      plotCalcTitle: 'மனை & FMB அளவு கணக்கிடுதல்', rectPlot: 'செவ்வகம்', quadPlot: '4-பக்கம்', fmbPlot: 'FMB அளவு',
+      plotCalcTitle: 'மனை & FMB அளவு கணக்கிடுதல்', rectPlot: 'செவ்வகம்', quadPlot: '4-பக்கம்', fmbPlot: 'FMB', sketchPlot: 'வரைபடம் PDF',
       dimUnit: 'நீள அலகு', length: 'நீளம்', width: 'அகலம்',
       diagLabel: 'மூலைவிட்டம் (விருப்பம் — துல்லிய பரப்பளவுக்கு)', fenceTitle: 'காம்பவுண்ட் சுவர் & வேலி மதிப்பீடு',
       rateCalcTab: 'விலை & EMI', compareTab: 'மனை ஒப்பீடு', udsTab: 'UDS / பிளாட்',
@@ -1220,6 +1318,11 @@
         <text x="38" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#1B4332">W:${w}</text>
         <text x="120" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">${fmtNum(areaSqft)} sq ft</text>
         <text x="120" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6F65">${modeNote}</text>`;
+    } else if (plotShape === 'sketch') {
+      const res = renderSketchBuilder();
+      areaSqft = res.areaSqft;
+      perimFt = res.perimFt;
+      svgHtml = '';
     } else {
       // FMB Chain & Offset
       const b = parsePos(document.getElementById('fmbBase').value) * toFt;
@@ -1575,6 +1678,224 @@
     }
   }
 
+
+  // Exact 4-sided Plot Sketch Geometry Solver (v2.2)
+  function solvePlotPolygon(n, e, s, w, lockMode, lockVal) {
+    if (n <= 0 || e <= 0 || s <= 0 || w <= 0) return { error: 'All four boundary lengths must be positive.' };
+
+    let A = { x: 0, y: 0 }, B, C, D, diagAC, diagBD;
+
+    if (lockMode === 'angle') {
+      if (lockVal <= 5 || lockVal >= 175) return { error: 'Corner angle must be between 5° and 175°.' };
+      const rad = lockVal * Math.PI / 180;
+      B = { x: n, y: 0 };
+      D = { x: w * Math.cos(rad), y: w * Math.sin(rad) };
+      diagBD = Math.hypot(B.x - D.x, B.y - D.y);
+      // Circle-circle intersection: center B (radius e), center D (radius s)
+      if (diagBD > e + s || diagBD < Math.abs(e - s) || diagBD === 0) {
+        return { error: 'Sides cannot close at this corner angle (triangle inequality failed).' };
+      }
+      const a = (e * e - s * s + diagBD * diagBD) / (2 * diagBD);
+      const hSq = Math.max(0, e * e - a * a);
+      const h = Math.sqrt(hSq);
+      const ux = (D.x - B.x) / diagBD, uy = (D.y - B.y) / diagBD;
+      const px = B.x + a * ux, py = B.y + a * uy;
+      // Pick the convex outer vertex (opposite side of BD from A)
+      const c1 = { x: px - h * uy, y: py + h * ux };
+      const c2 = { x: px + h * uy, y: py - h * ux };
+      const cross = (p, q, r) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+      const sA = cross(B, D, A);
+      C = (cross(B, D, c1) * sA < 0) ? c1 : c2;
+      diagAC = Math.hypot(C.x - A.x, C.y - A.y);
+    } else {
+      // Diagonal lock (NW=A to SE=C)
+      diagAC = lockVal;
+      if (diagAC <= 0) return { error: 'Enter a positive diagonal length.' };
+      if (n + e <= diagAC || n + diagAC <= e || e + diagAC <= n ||
+          s + w <= diagAC || s + diagAC <= w || w + diagAC <= s) {
+        return { error: 'Diagonal is geometrically impossible for those boundary lengths.' };
+      }
+      C = { x: diagAC, y: 0 };
+      const cosA1 = (n * n + diagAC * diagAC - e * e) / (2 * n * diagAC);
+      const sinA1 = Math.sqrt(Math.max(0, 1 - cosA1 * cosA1));
+      B = { x: n * cosA1, y: -n * sinA1 };
+      const cosA2 = (w * w + diagAC * diagAC - s * s) / (2 * w * diagAC);
+      const sinA2 = Math.sqrt(Math.max(0, 1 - cosA2 * cosA2));
+      D = { x: w * cosA2, y: w * sinA2 };
+      // Rotate so AB (North side) is horizontal along +X
+      const rot = -Math.atan2(B.y, B.x);
+      const rotPt = p => ({ x: p.x * Math.cos(rot) - p.y * Math.sin(rot), y: p.x * Math.sin(rot) + p.y * Math.cos(rot) });
+      B = rotPt(B); C = rotPt(C); D = rotPt(D);
+      diagBD = Math.hypot(B.x - D.x, B.y - D.y);
+    }
+
+    const pts = [A, B, C, D];
+    // Shoelace area
+    let sum = 0;
+    for (let i = 0; i < 4; i++) {
+      const p1 = pts[i], p2 = pts[(i + 1) % 4];
+      sum += p1.x * p2.y - p2.x * p1.y;
+    }
+    const area = Math.abs(sum) / 2;
+
+    // Internal angles at A, B, C, D
+    const angleAt = (prev, cur, next) => {
+      const v1x = prev.x - cur.x, v1y = prev.y - cur.y;
+      const v2x = next.x - cur.x, v2y = next.y - cur.y;
+      const dot = v1x * v2x + v1y * v2y;
+      const mag = Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y);
+      const c = Math.max(-1, Math.min(1, dot / (mag || 1)));
+      return Math.acos(c) * 180 / Math.PI;
+    };
+    const angles = [
+      angleAt(D, A, B),
+      angleAt(A, B, C),
+      angleAt(B, C, D),
+      angleAt(C, D, A)
+    ];
+
+    return { pts, area, perimeter: n + e + s + w, diagAC, diagBD, angles, error: null };
+  }
+
+  let lastSketchData = null;
+
+  function renderSketchBuilder() {
+    const unit = document.getElementById('dimUnit').value;
+    const toFt = { ft: 1, m: 3.280839895, yd: 3, link: 0.66 }[unit] || 1;
+    const uLbl = { ft: 'ft', m: 'm', yd: 'yd', link: 'lk' }[unit];
+    const title = document.getElementById('skTitle').value.trim() || 'Untitled Plot';
+    const roadDir = document.getElementById('skRoad').value;
+    const roadW = parsePos(document.getElementById('skRoadW').value);
+    const n = parsePos(document.getElementById('skN').value);
+    const e = parsePos(document.getElementById('skE').value);
+    const s = parsePos(document.getElementById('skS').value);
+    const w = parsePos(document.getElementById('skW').value);
+    const lockMode = document.getElementById('skLockMode').value;
+    const lockVal = parsePos(document.getElementById('skLockVal').value);
+
+    const warnEl = document.getElementById('plotWarn');
+    const svgEl = document.getElementById('sketchBuilderSvg');
+
+    const solved = solvePlotPolygon(n, e, s, w, lockMode, lockVal);
+    if (solved.error) {
+      warnEl.textContent = solved.error;
+      warnEl.style.display = 'block';
+      svgEl.innerHTML = `<text x="260" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#B91C1C">${solved.error}</text>`;
+      lastSketchData = null;
+      return { areaSqft: 0, perimFt: 0 };
+    }
+
+    warnEl.style.display = 'none';
+    const areaSqft = solved.area * toFt * toFt;
+    const perimFt = solved.perimeter * toFt;
+
+    // Fit polygon into SVG canvas (520 x 340, drawing box x:90..430, y:62..268)
+    const xs = solved.pts.map(p => p.x), ys = solved.pts.map(p => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const bw = Math.max(1e-6, maxX - minX), bh = Math.max(1e-6, maxY - minY);
+    const scale = Math.min(310 / bw, 185 / bh);
+    const offX = 260 - ((minX + maxX) / 2) * scale;
+    const offY = 166 - ((minY + maxY) / 2) * scale;
+    const P = solved.pts.map(p => ({ x: p.x * scale + offX, y: p.y * scale + offY }));
+
+    const polyStr = P.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const cx = (P[0].x + P[1].x + P[2].x + P[3].x) / 4;
+    const cy = (P[0].y + P[1].y + P[2].y + P[3].y) / 4;
+
+    // Road strip visual
+    let roadSvg = '';
+    if (roadDir === 'N') roadSvg = `<rect x="85" y="24" width="350" height="22" rx="4" fill="#E5E7EB" stroke="#9CA3AF" stroke-dasharray="6,4"/><text x="260" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">${roadW} ft NORTH ROAD</text>`;
+    if (roadDir === 'S') roadSvg = `<rect x="85" y="286" width="350" height="22" rx="4" fill="#E5E7EB" stroke="#9CA3AF" stroke-dasharray="6,4"/><text x="260" y="301" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">${roadW} ft SOUTH ROAD</text>`;
+    if (roadDir === 'W') roadSvg = `<rect x="18" y="60" width="24" height="212" rx="4" fill="#E5E7EB" stroke="#9CA3AF" stroke-dasharray="6,4"/><text x="30" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151" transform="rotate(-90 30 166)">${roadW} ft WEST ROAD</text>`;
+    if (roadDir === 'E') roadSvg = `<rect x="478" y="60" width="24" height="212" rx="4" fill="#E5E7EB" stroke="#9CA3AF" stroke-dasharray="6,4"/><text x="490" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151" transform="rotate(90 490 166)">${roadW} ft EAST ROAD</text>`;
+
+    const mid = (p, q) => ({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
+    const mN = mid(P[0], P[1]), mE = mid(P[1], P[2]), mS = mid(P[2], P[3]), mW = mid(P[3], P[0]);
+
+    const svgInner = `
+      <rect x="0" y="0" width="520" height="340" fill="#FFFFFF"/>
+      <!-- Compass Rose -->
+      <g transform="translate(474,30)">
+        <circle cx="0" cy="0" r="16" fill="#F4F7F5" stroke="#1B4332" stroke-width="1.5"/>
+        <polygon points="0,-12 4,0 0,-3 -4,0" fill="#1B4332"/>
+        <text x="0" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#1B4332">N</text>
+      </g>
+      ${roadSvg}
+      <!-- Scaled Plot Polygon -->
+      <polygon points="${polyStr}" fill="#E8F3EC" stroke="#1B4332" stroke-width="3"/>
+      <!-- Diagonal NW -> SE -->
+      <line x1="${P[0].x.toFixed(1)}" y1="${P[0].y.toFixed(1)}" x2="${P[2].x.toFixed(1)}" y2="${P[2].y.toFixed(1)}" stroke="#D4A338" stroke-width="1.8" stroke-dasharray="6,4"/>
+      <!-- Corner pins & angle labels -->
+      ${P.map((pt, i) => `
+        <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.5" fill="#1B4332"/>
+        <text x="${(pt.x + (i===1||i===2 ? 12 : -12)).toFixed(1)}" y="${(pt.y + (i>=2 ? 14 : -8)).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#5C6F65">${solved.angles[i].toFixed(1)}°</text>
+      `).join('')}
+      <!-- Side dimension labels -->
+      <text x="${mN.x.toFixed(1)}" y="${(mN.y - 9).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#1B4332">N: ${n} ${uLbl}</text>
+      <text x="${(mE.x + 12).toFixed(1)}" y="${mE.y.toFixed(1)}" text-anchor="start" font-size="12" font-weight="800" fill="#1B4332">E: ${e} ${uLbl}</text>
+      <text x="${mS.x.toFixed(1)}" y="${(mS.y + 18).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#1B4332">S: ${s} ${uLbl}</text>
+      <text x="${(mW.x - 12).toFixed(1)}" y="${mW.y.toFixed(1)}" text-anchor="end" font-size="12" font-weight="800" fill="#1B4332">W: ${w} ${uLbl}</text>
+      <!-- Center Area Callout -->
+      <rect x="${(cx - 88).toFixed(1)}" y="${(cy - 26).toFixed(1)}" width="176" height="52" rx="7" fill="#FFFFFF" fill-opacity="0.92" stroke="#2D6A4F" stroke-width="1.2"/>
+      <text x="${cx.toFixed(1)}" y="${(cy - 6).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1B4332">${fmtNum(areaSqft)} sq ft</text>
+      <text x="${cx.toFixed(1)}" y="${(cy + 10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2D6A4F">${fmtNum(areaSqft / 435.6)} Cents · ${fmtNum(areaSqft / 2400)} Grounds</text>
+      <text x="${cx.toFixed(1)}" y="${(cy + 22).toFixed(1)}" text-anchor="middle" font-size="9" fill="#5C6F65">Diag: ${fmtNum(solved.diagAC)} ${uLbl}</text>
+      <!-- Unofficial Watermark Footer -->
+      <text x="260" y="330" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">UNOFFICIAL ESTIMATE (NILAM LAND CONVERTER) — VERIFY WITH LICENSED SURVEYOR &amp; FMB</text>
+    `;
+    svgEl.innerHTML = svgInner;
+
+    lastSketchData = { title, roadDir, roadW, uLbl, n, e, s, w, solved, areaSqft, perimFt, svgInner };
+    return { areaSqft, perimFt };
+  }
+
+  function buildPdfPrintSheet() {
+    if (!lastSketchData) { showToast('Fix geometry errors first'); return false; }
+    const d = lastSketchData;
+    const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    document.getElementById('pdfPrintSheet').innerHTML = `
+      <div class="pdf-header">
+        <div>
+          <h2>Nilam Land Converter — Plot Sketch Report</h2>
+          <div style="font-size:13px;color:#374151;margin-top:3px;"><strong>${d.title}</strong> · Facing: ${d.roadDir} (${d.roadW} ft Road) · Generated: ${today}</div>
+        </div>
+        <div class="pdf-badge">UNOFFICIAL ESTIMATE</div>
+      </div>
+      <div style="border:1.5px solid #1B4332;border-radius:8px;padding:8px;">
+        <svg viewBox="0 0 520 340" style="width:100%;height:auto;display:block;">${d.svgInner}</svg>
+      </div>
+      <div class="pdf-grid">
+        <div>
+          <h3 style="font-size:13px;color:#1B4332;margin-bottom:6px;">Boundary &amp; Geometry Schedule</h3>
+          <table class="pdf-table">
+            <tr><th>Measurement</th><th>Value</th></tr>
+            <tr><td>North / South</td><td>${d.n} ${d.uLbl} / ${d.s} ${d.uLbl}</td></tr>
+            <tr><td>East / West</td><td>${d.e} ${d.uLbl} / ${d.w} ${d.uLbl}</td></tr>
+            <tr><td>Diagonal (NW → SE)</td><td>${fmtNum(d.solved.diagAC)} ${d.uLbl}</td></tr>
+            <tr><td>Total Perimeter</td><td>${fmtNum(d.perimFt)} ft (${fmtNum(d.solved.perimeter)} ${d.uLbl})</td></tr>
+            <tr><td>Corner Angles (NW, NE, SE, SW)</td><td>${d.solved.angles.map(a => a.toFixed(1) + '°').join(', ')}</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size:13px;color:#1B4332;margin-bottom:6px;">Calculated Land Area (Unofficial)</h3>
+          <table class="pdf-table">
+            <tr><th>Unit</th><th>Calculated Extent</th></tr>
+            <tr><td>Square Feet (ச.அடி)</td><td><strong>${fmtNum(d.areaSqft)} sq ft</strong></td></tr>
+            <tr><td>Cent (சென்ட்)</td><td><strong>${fmtNum(d.areaSqft / 435.6)} Cents</strong></td></tr>
+            <tr><td>Ground (கிரவுண்ட்)</td><td><strong>${fmtNum(d.areaSqft / 2400)} Grounds</strong></td></tr>
+            <tr><td>Kuzhi (குழி · ${kuzhiSqft} sq ft)</td><td>${fmtNum(d.areaSqft / kuzhiSqft)} Kuzhis</td></tr>
+            <tr><td>Are (Patta / ஏர்)</td><td>${fmtNum(d.areaSqft / 1076.39104167)} Ares</td></tr>
+            <tr><td>Acre / Sq. Meter</td><td>${fmtNum(d.areaSqft / 43560)} Ac · ${fmtNum(d.areaSqft / 10.7639104167)} m²</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pdf-disclaimer">
+        <strong>UNOFFICIAL ESTIMATE DISCLAIMER:</strong> This dimensioned plot sketch and area calculation is generated from user-entered measurements for preliminary planning, discussion, and comparison only. It is not a legal survey document. Always verify exact boundaries, survey subdivisions, and legal extent using a licensed surveyor, official Tamil Nadu FMB sketch, Patta/Chitta, and Encumbrance Certificate.
+      </div>
+    `;
+    return true;
+  }
+
   // Event wiring
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ta' : 'en'));
@@ -1669,6 +1990,8 @@
     document.getElementById('rectInputs').style.display = plotShape === 'rect' ? 'grid' : 'none';
     document.getElementById('quadInputs').style.display = plotShape === 'quad' ? 'block' : 'none';
     document.getElementById('fmbInputs').style.display = plotShape === 'fmb' ? 'block' : 'none';
+    document.getElementById('sketchInputs').style.display = plotShape === 'sketch' ? 'block' : 'none';
+    document.querySelector('.plot-preview').style.display = plotShape === 'sketch' ? 'none' : 'flex';
     renderPlot();
   }));
   ['dimUnit','dimL','dimW','dimN','dimS','dimE','dimW2','dimDiag','fmbBase','fmbLeft','fmbRight'].forEach(id => {
@@ -1774,6 +2097,58 @@
     btn.classList.add('active');
     renderGuideVisual(btn.dataset.viz);
   }));
+
+  ['skTitle','skRoad','skRoadW','skN','skE','skS','skW','skLockMode','skLockVal'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      if (id === 'skLockMode') {
+        const isAngle = document.getElementById('skLockMode').value === 'angle';
+        document.getElementById('skLockLbl').textContent = isAngle ? 'NW Angle (deg)' : 'Diagonal (NW → SE)';
+        document.getElementById('skLockVal').value = isAngle ? '90' : Math.hypot(parsePos(document.getElementById('skN').value), parsePos(document.getElementById('skE').value)).toFixed(2);
+      }
+      if (plotShape === 'sketch') renderPlot();
+    });
+    document.getElementById(id).addEventListener('change', () => {
+      if (id === 'skLockMode') {
+        const isAngle = document.getElementById('skLockMode').value === 'angle';
+        document.getElementById('skLockLbl').textContent = isAngle ? 'NW Angle (deg)' : 'Diagonal (NW → SE)';
+        document.getElementById('skLockVal').value = isAngle ? '90' : Math.hypot(parsePos(document.getElementById('skN').value), parsePos(document.getElementById('skE').value)).toFixed(2);
+      }
+      if (plotShape === 'sketch') renderPlot();
+    });
+  });
+
+  document.getElementById('exportPdfBtn').addEventListener('click', () => {
+    if (!buildPdfPrintSheet()) return;
+    if (window.AndroidBridge && typeof window.AndroidBridge.printPage === 'function') {
+      window.AndroidBridge.printPage((lastSketchData.title || 'Nilam_Plot_Sketch').replace(/[^A-Za-z0-9_-]/g, '_'));
+    } else if (typeof window.print === 'function') {
+      window.print();
+    } else {
+      showToast('Print/PDF not supported on this device');
+    }
+  });
+
+  document.getElementById('dlSketchSvgBtn').addEventListener('click', () => {
+    if (!lastSketchData) return showToast('Fix geometry errors first');
+    const svgFile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340">${lastSketchData.svgInner}</svg>`;
+    const blob = new Blob([svgFile], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'nilam-plot-sketch-unofficial.svg';
+    a.click();
+    showToast('Downloaded SVG Plot Sketch');
+  });
+
+  document.getElementById('shareSketchBtn').addEventListener('click', () => {
+    if (!lastSketchData) return showToast('Fix geometry errors first');
+    const d = lastSketchData;
+    shareWhatsApp(`Nilam Plot Sketch (Unofficial Estimate)
+${d.title} (${d.roadDir} ${d.roadW}ft Rd)
+Sides: N=${d.n}, E=${d.e}, S=${d.s}, W=${d.w} ${d.uLbl} | Diag=${fmtNum(d.solved.diagAC)} ${d.uLbl}
+Area: ${fmtNum(d.areaSqft)} sq ft | ${fmtNum(d.areaSqft/435.6)} Cents | ${fmtNum(d.areaSqft/2400)} Grounds
+Note: Unofficial estimate — verify with licensed surveyor/FMB.`);
+  });
+
   renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory(); renderGuideVisual('ground');
 </script>
 </body>

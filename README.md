@@ -1,11 +1,17 @@
-# Nilam Land Converter (v2.1.0)
+# Nilam Land Converter (v2.2.0)
 
 An open-source, offline-first Android app & Progressive Web App (PWA) for **Tamil Nadu & Indian land measurement, FMB plot calculation, registration cost estimation, and real-estate comparison**.
 
 - **Live Web App (PWA):** https://tamilvanank.github.io/nilam-land-converter/
-- **Android APK:** [Download v2.1.0 APK](https://github.com/TamilvananK/nilam-land-converter/raw/main/releases/NilamLandConverter-v2.1.0.apk) (Android 7.0+)
+- **Android APK:** [Download v2.2.0 APK](https://github.com/TamilvananK/nilam-land-converter/raw/main/releases/NilamLandConverter-v2.2.0.apk) (Android 7.0+)
 
-## What's New in v2.1.0
+## What's New in v2.2.0
+
+- **Plot Sketch Builder (Plot → Sketch PDF):** Enter four boundary lengths and constrain the plot using a NW corner angle or NW–SE diagonal. Add road facing, road width and survey number.
+- **Dimensioned SVG:** True-to-scale sketch with compass rose, road strip, four interior corner angles and an Unofficial Estimate footer.
+- **Printable A4 Report:** Print or save as PDF (including native Android print support), download SVG or share via WhatsApp. Estimates are not official surveys.
+
+## Features introduced in v2.1.0
 
 The Guide tab now includes four offline SVG diagrams with Tamil and English labels:
 
@@ -32,3 +38,4 @@ If Nilam helps you, please ⭐ star this repository and share it with others who
 ## License
 
 MIT License — Copyright (c) 2026 Tamilvanan K (`Tamilvanank`).
+
