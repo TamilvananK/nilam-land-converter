@@ -1,13 +1,13 @@
 {
   "name": "Nilam Land Converter",
   "short_name": "Nilam",
-  "description": "Offline Tamil Nadu & Indian local land area converter, plot calculator, and land rate estimator.",
+  "description": "Tamil Nadu & Indian local land area converter, plot calculator, stamp duty estimator, and map measurer.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F4F7F5",
   "theme_color": "#1B4332",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }

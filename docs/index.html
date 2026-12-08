@@ -13,18 +13,32 @@
       --accent-soft: #FDF6E3;
       --bg: #F4F7F5;
       --card: #FFFFFF;
+      --input-bg: #F8FAF9;
       --text: #16231C;
       --muted: #5C6F65;
       --border: #DCE5DF;
+      --highlight-bg: #FFFDF7;
+      --nav-bg: #FFFFFF;
       --radius: 16px;
       --shadow: 0 2px 10px rgba(27, 67, 50, 0.06);
     }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      margin: 0;
-      padding: 0;
+    body.dark {
+      --primary: #2D6A4F;
+      --primary-light: #52B788;
+      --primary-tint: #1B3328;
+      --accent: #E9C46A;
+      --accent-soft: #2B2516;
+      --bg: #0F1713;
+      --card: #18231D;
+      --input-bg: #111A15;
+      --text: #EAF2ED;
+      --muted: #98B0A3;
+      --border: #26382E;
+      --highlight-bg: #1D2922;
+      --nav-bg: #141E19;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
     }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
     html, body {
       height: 100%;
       background: var(--bg);
@@ -34,491 +48,202 @@
       line-height: 1.4;
       overflow-x: hidden;
     }
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding-bottom: 76px;
-    }
+    .app-shell { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 76px; }
     /* Header */
     .topbar {
-      background: var(--primary);
+      background: #1B4332;
       color: #fff;
-      padding: 16px 18px 14px;
+      padding: 14px 14px 12px;
       position: sticky;
       top: 0;
       z-index: 30;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
     }
-    .topbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 34px; height: 34px; border-radius: 9px;
       background: rgba(255,255,255,0.12);
       border: 1.5px solid rgba(233,196,106,0.7);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand h1 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.2px;
-      line-height: 1.15;
-    }
-    .brand p {
-      font-size: 11.5px;
-      color: #C7DFD1;
-      margin-top: 1px;
-    }
-    .offline-pill {
-      font-size: 11px;
-      font-weight: 600;
-      color: #E9C46A;
+    .brand h1 { font-size: 16.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 11px; color: #C7DFD1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .pill-btn {
+      font-size: 11.5px; font-weight: 700; color: #E9C46A;
       background: rgba(233,196,106,0.14);
-      border: 1px solid rgba(233,196,106,0.35);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      border: 1px solid rgba(233,196,106,0.38);
+      padding: 5px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
+    .pill-btn:active { transform: scale(0.95); }
 
-    /* Main content */
-    main {
-      padding: 14px 14px 24px;
-      max-width: 600px;
-      width: 100%;
-      margin: 0 auto;
-    }
+    /* Main */
+    main { padding: 14px 14px 24px; max-width: 620px; width: 100%; margin: 0 auto; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Region chips */
-    .chip-scroll {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 4px;
-      scrollbar-width: none;
-    }
+    /* Chips */
+    .chip-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 4px; scrollbar-width: none; }
     .chip-scroll::-webkit-scrollbar { display: none; }
     .region-chip {
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
+      white-space: nowrap; cursor: pointer;
     }
-    .region-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .region-chip.active { background: #1B4332; border-color: #1B4332; color: #fff; }
+    body.dark .region-chip.active { background: #2D6A4F; border-color: #52B788; }
 
     /* Cards */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px;
+      box-shadow: var(--shadow); margin-bottom: 13px;
     }
     .card-title {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary-light);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 12.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.55px; color: var(--primary-light);
+      margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    /* Input controls */
-    .input-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
+    /* Inputs */
+    .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     .input-group.single { grid-template-columns: 1fr; }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input[type="number"], select {
-      width: 100%;
-      padding: 12px 13px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      background: #F8FAF9;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      outline: none;
-      appearance: none;
-      -webkit-appearance: none;
+      width: 100%; padding: 11px 12px; font-size: 15.5px; font-weight: 600;
+      color: var(--text); background: var(--input-bg);
+      border: 1.5px solid var(--border); border-radius: 12px; outline: none;
+      appearance: none; -webkit-appearance: none;
     }
     input[type="number"]:focus, select:focus {
       border-color: var(--primary-light);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
+      box-shadow: 0 0 0 3px rgba(45,106,79,0.16);
     }
-    .big-input {
-      font-size: 24px !important;
-      font-weight: 700 !important;
-      padding: 12px 14px !important;
-    }
-    .select-wrap {
-      position: relative;
-    }
+    .big-input { font-size: 23px !important; font-weight: 700 !important; }
+    .select-wrap { position: relative; }
     .select-wrap::after {
-      content: "▾";
-      position: absolute;
-      right: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-      font-size: 14px;
+      content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none; font-size: 13px;
     }
-    .select-wrap select { padding-right: 32px; }
+    .select-wrap select { padding-right: 30px; }
 
-    /* Quick presets */
-    .preset-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      align-items: center;
-    }
+    /* Presets & Actions */
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .preset-btn {
-      background: var(--primary-tint);
-      color: var(--primary);
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--primary-tint); color: var(--primary-light);
+      border: none; border-radius: 8px; padding: 6px 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .preset-btn:active { transform: scale(0.96); }
     .action-btn {
-      margin-left: auto;
-      background: var(--accent-soft);
-      color: #8B6508;
-      border: 1px solid #ECD289;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--accent-soft); color: #9A6E0A; border: 1px solid #E2C574;
+      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .action-btn.clear {
-      margin-left: 0;
-      background: #F3F4F6;
-      color: #4B5563;
-      border-color: #E5E7EB;
-    }
+    body.dark .action-btn { color: #E9C46A; border-color: #6B5825; }
+    .action-btn.clear { background: var(--input-bg); color: var(--muted); border-color: var(--border); }
+    .action-btn.wa { background: #1D8F4E; color: #fff; border-color: #1D8F4E; }
+    .ml-auto { margin-left: auto; }
 
-    /* Results list */
-    .results-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
+    /* Settings strip */
+    .variant-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
     }
+    .variant-row select { font-size: 12.5px; padding: 8px 26px 8px 10px; }
+
+    /* Results */
+    .results-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .result-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; cursor: pointer;
     }
-    .result-row:active {
-      background: var(--primary-tint);
-      border-color: var(--primary-light);
-    }
-    .result-row.highlight {
-      border-left: 4px solid var(--accent);
-      background: #FFFDF7;
-    }
-    .unit-meta {
-      min-width: 0;
-    }
-    .unit-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .unit-local {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 1px;
-    }
-    .unit-val-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-    .unit-val {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-    .copy-hint {
-      font-size: 10.5px;
-      color: #7D9186;
-      margin-top: 1px;
-    }
+    .result-row:active { background: var(--primary-tint); border-color: var(--primary-light); }
+    .result-row.highlight { border-left: 4px solid var(--accent); background: var(--highlight-bg); }
+    .unit-meta { min-width: 0; }
+    .unit-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .unit-local { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+    .unit-val-box { text-align: right; flex-shrink: 0; }
+    .unit-val { font-size: 17px; font-weight: 800; color: var(--primary-light); font-variant-numeric: tabular-nums; }
+    .copy-hint { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
 
-    /* Patta quick bar */
-    .patta-card {
-      background: linear-gradient(135deg, #1B4332 0%, #265C45 100%);
-      color: #fff;
-      border: none;
-    }
+    /* Patta Card */
+    .patta-card { background: linear-gradient(135deg, #1B4332 0%, #265C45 100%); color: #fff; border: none; }
     .patta-card .card-title { color: #E9C46A; }
     .patta-card label { color: #CFE3D8; }
-    .patta-card input {
-      background: rgba(255,255,255,0.12);
-      border-color: rgba(255,255,255,0.25);
-      color: #fff;
-    }
-    .patta-card input:focus {
-      background: rgba(255,255,255,0.18);
-      border-color: #E9C46A;
-    }
+    .patta-card input { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); color: #fff; }
     .patta-out {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255,255,255,0.18);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      text-align: center;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
     }
-    .patta-stat strong {
-      display: block;
-      font-size: 15.5px;
-      color: #E9C46A;
-    }
-    .patta-stat span {
-      font-size: 11px;
-      color: #D7EAE0;
-    }
+    .patta-stat strong { display: block; font-size: 15px; color: #E9C46A; }
+    .patta-stat span { font-size: 11px; color: #D7EAE0; }
 
-    /* Segmented toggle */
-    .segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #EAF0EC;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      border-radius: 9px;
-      cursor: pointer;
-    }
-    .seg-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
+    /* Segmented */
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--primary-tint); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+    .seg-btn { border: none; background: transparent; padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); border-radius: 9px; cursor: pointer; }
+    .seg-btn.active { background: var(--card); color: var(--primary-light); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
-    /* Plot SVG box */
-    .plot-preview {
-      background: #F8FAF9;
-      border: 1px dashed #B7C9BF;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0 14px;
-      display: flex;
-      justify-content: center;
-    }
+    /* Plot preview & warning */
+    .plot-preview { background: var(--input-bg); border: 1px dashed var(--border); border-radius: 12px; padding: 10px; margin: 10px 0 12px; display: flex; justify-content: center; }
+    .warn-box { font-size: 12px; color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; display: none; }
+    body.dark .warn-box { background: #3A1616; color: #FCA5A5; border-color: #7F1D1D; }
 
-    /* Rate Hero */
+    /* Cost Hero */
     .cost-hero {
       background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
-      color: #fff;
-      border-radius: 14px;
-      padding: 18px 16px;
-      text-align: center;
-      margin-bottom: 14px;
+      color: #fff; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 13px;
     }
-    .cost-hero .label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #C7DFD1;
-    }
-    .cost-hero .big-amt {
-      font-size: 28px;
-      font-weight: 800;
-      color: #E9C46A;
-      margin: 4px 0 2px;
-    }
-    .cost-hero .sub-amt {
-      font-size: 13.5px;
-      color: #E8F3EC;
-    }
+    .cost-hero .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #C7DFD1; }
+    .cost-hero .big-amt { font-size: 27px; font-weight: 800; color: #E9C46A; margin: 4px 0 2px; }
+    .cost-hero .sub-amt { font-size: 13px; color: #E8F3EC; }
+    .duty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); }
+    .duty-cell strong { display: block; font-size: 13.5px; color: #fff; }
+    .duty-cell span { font-size: 10.5px; color: #CBE2D5; }
 
-    /* Reference Table */
-    table.ref-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    table.ref-table th {
-      text-align: left;
-      padding: 8px 6px;
-      color: var(--primary);
-      border-bottom: 2px solid var(--border);
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-    table.ref-table td {
-      padding: 9px 6px;
-      border-bottom: 1px solid #EEF3F0;
-      vertical-align: top;
-    }
-    table.ref-table td:last-child {
-      text-align: right;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .note-box {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-top: 12px;
-    }
+    /* Map container */
+    #mapCanvas { width: 100%; height: 290px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); position: relative; z-index: 1; }
+    .map-offline { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
 
-    /* History list */
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid #EEF3F0;
-      gap: 10px;
-    }
+    /* Table & History */
+    table.ref-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.ref-table th { text-align: left; padding: 8px 6px; color: var(--primary-light); border-bottom: 2px solid var(--border); font-size: 11.5px; text-transform: uppercase; }
+    table.ref-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.ref-table td:last-child { text-align: right; font-weight: 700; color: var(--primary-light); }
+    .note-box { font-size: 12px; color: var(--muted); background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
     .history-item:last-child { border-bottom: none; }
+    .history-click { flex: 1; cursor: pointer; min-width: 0; }
     .history-main { font-weight: 700; font-size: 14px; }
-    .history-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .empty-msg { text-align: center; color: var(--muted); font-size: 13.5px; padding: 14px 0; }
+    .history-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .del-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
+    .empty-msg { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 0; }
 
-    /* Bottom Navigation */
+    /* Bottom Nav (5 tabs) */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      background: #FFFFFF;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 40;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: var(--nav-bg); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; background: transparent; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px;
+      color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
     }
-    .nav-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .nav-btn.active {
-      color: var(--primary);
-      font-weight: 800;
-    }
-    .nav-btn.active .nav-pill {
-      background: var(--primary-tint);
-      padding: 3px 14px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-    }
-    .nav-pill {
-      padding: 3px 14px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-    }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn.active { color: var(--primary-light); font-weight: 800; }
+    .nav-pill { padding: 3px 10px; border-radius: 999px; display: grid; place-items: center; }
+    .nav-btn.active .nav-pill { background: var(--primary-tint); }
 
     /* Toast */
     .toast {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #16231C;
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, transform 0.2s;
-      z-index: 60;
-      white-space: nowrap;
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #16231C; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 60; white-space: nowrap;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1B4332" />
@@ -539,11 +264,14 @@
           </svg>
         </div>
         <div>
-          <h1>Nilam Land Converter</h1>
-          <p>Local Indian &amp; Tamil Nadu Land Units</p>
+          <h1 data-i18n="appTitle">Nilam Land Converter</h1>
+          <p data-i18n="appSub">Tamil Nadu &amp; Indian Land Units · v1.1</p>
         </div>
       </div>
-      <span class="offline-pill">100% Offline</span>
+      <div class="top-actions">
+        <button class="pill-btn" id="langToggle" title="Switch Tamil / English">தமிழ்</button>
+        <button class="pill-btn" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+      </div>
     </div>
   </header>
 
@@ -551,28 +279,26 @@
     <!-- TAB 1: CONVERTER -->
     <section id="tab-convert" class="tab-panel active">
       <div class="chip-scroll" id="regionChips">
-        <button class="region-chip active" data-region="tn">Tamil Nadu</button>
-        <button class="region-chip" data-region="south">South India</button>
-        <button class="region-chip" data-region="north">North India</button>
-        <button class="region-chip" data-region="east">East India</button>
-        <button class="region-chip" data-region="all">All Units</button>
+        <button class="region-chip active" data-region="tn" data-i18n="regTN">Tamil Nadu</button>
+        <button class="region-chip" data-region="south" data-i18n="regSouth">South India</button>
+        <button class="region-chip" data-region="north" data-i18n="regNorth">North India</button>
+        <button class="region-chip" data-region="east" data-i18n="regEast">East India</button>
+        <button class="region-chip" data-region="all" data-i18n="regAll">All Units</button>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>Enter Measurement</span>
+          <span data-i18n="enterMeas">Enter Measurement</span>
           <span id="activeRegionBadge" style="font-size:11px;color:var(--muted);text-transform:none;">Tamil Nadu</span>
         </div>
         <div class="input-group single">
           <div class="field">
-            <label for="convValue">Area Value</label>
+            <label for="convValue" data-i18n="areaValue">Area Value</label>
             <input type="number" id="convValue" class="big-input" inputmode="decimal" value="1" min="0" step="any" placeholder="Enter value" />
           </div>
           <div class="field">
-            <label for="convUnit">From Unit</label>
-            <div class="select-wrap">
-              <select id="convUnit"></select>
-            </div>
+            <label for="convUnit" data-i18n="fromUnit">From Unit</label>
+            <div class="select-wrap"><select id="convUnit"></select></div>
           </div>
         </div>
         <div class="preset-row">
@@ -582,18 +308,42 @@
           <button class="preset-btn" data-val="5">5</button>
           <button class="preset-btn" data-val="10">10</button>
           <button class="preset-btn" data-val="2400">2400</button>
-          <button class="action-btn clear" id="clearConv">Clear</button>
-          <button class="action-btn" id="saveConv">Save</button>
+          <button class="action-btn clear ml-auto" id="clearConv" data-i18n="clear">Clear</button>
+          <button class="action-btn" id="saveConv" data-i18n="save">Save</button>
+          <button class="action-btn wa" id="shareConv">WhatsApp</button>
+        </div>
+
+        <!-- District Kuzhi & State Bigha selectors -->
+        <div class="variant-row">
+          <div class="field">
+            <label for="kuzhiStd" data-i18n="kuzhiStd">Kuzhi Standard</label>
+            <div class="select-wrap">
+              <select id="kuzhiStd">
+                <option value="144">144 sq ft (TN Revenue)</option>
+                <option value="145.2">145.2 sq ft (1/3 Cent)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bighaStd" data-i18n="bighaStd">Bigha State</label>
+            <div class="select-wrap">
+              <select id="bighaStd">
+                <option value="27225">UP / RJ Pucca (27,225)</option>
+                <option value="14400">WB / Assam (14,400)</option>
+                <option value="27220">Bihar (27,220)</option>
+                <option value="17424">Gujarat (17,424)</option>
+                <option value="12000">Madhya Pradesh (12,000)</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
       <div id="resultsContainer" class="results-grid"></div>
 
-      <!-- Tamil Nadu Patta / Chitta Quick Decoder -->
-      <div class="card patta-card" id="pattaCard" style="margin-top:14px;">
-        <div class="card-title">
-          <span>Patta / Chitta Decoder (Hectare · Are)</span>
-        </div>
+      <!-- Patta / Chitta Quick Decoder -->
+      <div class="card patta-card" id="pattaCard" style="margin-top:13px;">
+        <div class="card-title"><span data-i18n="pattaTitle">Patta / Chitta Decoder (Hectare · Are)</span></div>
         <div class="input-group">
           <div class="field">
             <label for="pattaHa">Hectare (ஹெக்)</label>
@@ -615,14 +365,17 @@
     <!-- TAB 2: PLOT CALCULATOR -->
     <section id="tab-plot" class="tab-panel">
       <div class="card">
-        <div class="card-title"><span>Plot Dimensions Calculator</span></div>
+        <div class="card-title">
+          <span data-i18n="plotCalcTitle">Plot Dimensions Calculator</span>
+          <button class="action-btn wa" id="sharePlot" style="font-size:11px;padding:4px 9px;">WhatsApp</button>
+        </div>
         <div class="segmented">
-          <button class="seg-btn active" data-shape="rect">Rectangle (L × W)</button>
-          <button class="seg-btn" data-shape="quad">4-Sided Irregular</button>
+          <button class="seg-btn active" data-shape="rect" data-i18n="rectPlot">Rectangle (L × W)</button>
+          <button class="seg-btn" data-shape="quad" data-i18n="quadPlot">4-Sided / Diagonal</button>
         </div>
 
         <div class="field" style="margin-bottom:10px;">
-          <label for="dimUnit">Dimension Unit</label>
+          <label for="dimUnit" data-i18n="dimUnit">Dimension Unit</label>
           <div class="select-wrap">
             <select id="dimUnit">
               <option value="ft">Feet (ft)</option>
@@ -634,156 +387,151 @@
         </div>
 
         <div id="rectInputs" class="input-group">
-          <div class="field">
-            <label for="dimL">Length</label>
-            <input type="number" id="dimL" inputmode="decimal" value="60" min="0" step="any" />
-          </div>
-          <div class="field">
-            <label for="dimW">Width</label>
-            <input type="number" id="dimW" inputmode="decimal" value="40" min="0" step="any" />
-          </div>
+          <div class="field"><label for="dimL" data-i18n="length">Length</label><input type="number" id="dimL" inputmode="decimal" value="60" min="0" step="any" /></div>
+          <div class="field"><label for="dimW" data-i18n="width">Width</label><input type="number" id="dimW" inputmode="decimal" value="40" min="0" step="any" /></div>
         </div>
 
         <div id="quadInputs" style="display:none;">
           <div class="input-group">
-            <div class="field">
-              <label for="dimN">North Side</label>
-              <input type="number" id="dimN" inputmode="decimal" value="60" min="0" step="any" />
-            </div>
-            <div class="field">
-              <label for="dimS">South Side</label>
-              <input type="number" id="dimS" inputmode="decimal" value="58" min="0" step="any" />
-            </div>
+            <div class="field"><label for="dimN">North (வடக்கு)</label><input type="number" id="dimN" inputmode="decimal" value="60" min="0" step="any" /></div>
+            <div class="field"><label for="dimS">South (தெற்கு)</label><input type="number" id="dimS" inputmode="decimal" value="58" min="0" step="any" /></div>
           </div>
           <div class="input-group">
-            <div class="field">
-              <label for="dimE">East Side</label>
-              <input type="number" id="dimE" inputmode="decimal" value="40" min="0" step="any" />
-            </div>
-            <div class="field">
-              <label for="dimW2">West Side</label>
-              <input type="number" id="dimW2" inputmode="decimal" value="42" min="0" step="any" />
-            </div>
+            <div class="field"><label for="dimE">East (கிழக்கு)</label><input type="number" id="dimE" inputmode="decimal" value="40" min="0" step="any" /></div>
+            <div class="field"><label for="dimW2">West (மேற்கு)</label><input type="number" id="dimW2" inputmode="decimal" value="42" min="0" step="any" /></div>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="dimDiag" data-i18n="diagLabel">Optional Diagonal (NW → SE) for Exact Heron's Formula</label>
+            <input type="number" id="dimDiag" inputmode="decimal" value="" min="0" step="any" placeholder="Leave blank for surveyor avg" />
           </div>
         </div>
 
-        <div class="plot-preview">
-          <svg id="plotSvg" width="240" height="130" viewBox="0 0 240 130"></svg>
-        </div>
-
+        <div id="plotWarn" class="warn-box"></div>
+        <div class="plot-preview"><svg id="plotSvg" width="248" height="134" viewBox="0 0 248 134"></svg></div>
         <div id="plotResults" class="results-grid"></div>
       </div>
     </section>
 
-    <!-- TAB 3: RATE & COST -->
+    <!-- TAB 3: RATE & STAMP DUTY -->
     <section id="tab-rate" class="tab-panel">
       <div class="card">
-        <div class="card-title"><span>Land Price &amp; Rate Estimator</span></div>
-        <div class="input-group">
-          <div class="field">
-            <label for="rateArea">Total Area</label>
-            <input type="number" id="rateArea" inputmode="decimal" value="1" min="0" step="any" />
-          </div>
-          <div class="field">
-            <label for="rateAreaUnit">Area Unit</label>
-            <div class="select-wrap">
-              <select id="rateAreaUnit"></select>
-            </div>
-          </div>
+        <div class="card-title">
+          <span data-i18n="rateTitle">Land Price &amp; Registration Estimator</span>
+          <button class="action-btn wa" id="shareRate" style="font-size:11px;padding:4px 9px;">WhatsApp</button>
         </div>
         <div class="input-group">
-          <div class="field">
-            <label for="ratePrice">Price (₹)</label>
-            <input type="number" id="ratePrice" inputmode="decimal" value="4500" min="0" step="any" />
-          </div>
-          <div class="field">
-            <label for="ratePriceUnit">Per Unit</label>
-            <div class="select-wrap">
-              <select id="ratePriceUnit"></select>
-            </div>
-          </div>
+          <div class="field"><label for="rateArea" data-i18n="totalArea">Total Area</label><input type="number" id="rateArea" inputmode="decimal" value="1" min="0" step="any" /></div>
+          <div class="field"><label for="rateAreaUnit" data-i18n="areaUnit">Area Unit</label><div class="select-wrap"><select id="rateAreaUnit"></select></div></div>
+        </div>
+        <div class="input-group">
+          <div class="field"><label for="ratePrice" data-i18n="priceLabel">Price (₹)</label><input type="number" id="ratePrice" inputmode="decimal" value="4500" min="0" step="any" /></div>
+          <div class="field"><label for="ratePriceUnit" data-i18n="perUnit">Per Unit</label><div class="select-wrap"><select id="ratePriceUnit"></select></div></div>
+        </div>
+        <div class="input-group" style="margin-bottom:4px;">
+          <div class="field"><label for="stampPct" data-i18n="stampDuty">Stamp Duty (%)</label><input type="number" id="stampPct" inputmode="decimal" value="7" min="0" step="0.1" /></div>
+          <div class="field"><label for="regPct" data-i18n="regFee">Registration Fee (%)</label><input type="number" id="regPct" inputmode="decimal" value="2" min="0" step="0.1" /></div>
+        </div>
+        <div class="preset-row">
+          <button class="preset-btn duty-preset" data-s="7" data-r="2">TN (7%+2%)</button>
+          <button class="preset-btn duty-preset" data-s="5" data-r="1">KA / MH (5%+1%)</button>
+          <button class="preset-btn duty-preset" data-s="8" data-r="2">KL (8%+2%)</button>
+          <button class="preset-btn duty-preset" data-s="0" data-r="0">No Duty (0%)</button>
         </div>
       </div>
 
       <div class="cost-hero">
-        <div class="label">Estimated Total Land Value</div>
-        <div class="big-amt" id="totalCostShort">₹1.08 Crore</div>
-        <div class="sub-amt" id="totalCostExact">₹1,08,00,000</div>
+        <div class="label" data-i18n="estTotal">Estimated Grand Total (Land + Registration)</div>
+        <div class="big-amt" id="grandTotalShort">₹1.18 Crore</div>
+        <div class="sub-amt" id="grandTotalExact">₹1,17,72,000</div>
+        <div class="duty-grid">
+          <div class="duty-cell"><strong id="landOnlyExact">₹1,08,00,000</strong><span data-i18n="landVal">Land Value</span></div>
+          <div class="duty-cell"><strong id="stampAmt">₹7,56,000</strong><span id="stampLbl">Stamp (7%)</span></div>
+          <div class="duty-cell"><strong id="regAmt">₹2,16,000</strong><span id="regLbl">Reg (2%)</span></div>
+        </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Equivalent Rate Breakdown</span></div>
+        <div class="card-title"><span data-i18n="rateBreak">Equivalent Rate Breakdown</span></div>
         <div id="rateBreakdown" class="results-grid"></div>
       </div>
     </section>
 
-    <!-- TAB 4: GUIDE & HISTORY -->
+    <!-- TAB 4: MAP POLYGON MEASURER -->
+    <section id="tab-map" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="mapTitle">Map Plot Measurer (Online)</span>
+          <span style="font-size:11px;color:var(--muted);text-transform:none;" id="mapPointCount">0 points</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" data-i18n="mapHint">Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds &amp; Ares.</p>
+        <div id="mapCanvas">
+          <div class="map-offline" id="mapStatus">Loading OpenStreetMap... (Requires internet; all other tabs work 100% offline)</div>
+        </div>
+        <div class="preset-row" style="margin-top:10px;">
+          <button class="action-btn clear" id="mapUndo" data-i18n="undo">Undo Point</button>
+          <button class="action-btn clear" id="mapClear" data-i18n="clear">Clear</button>
+          <button class="action-btn ml-auto" id="mapLocate" data-i18n="myLoc">My Location</button>
+        </div>
+      </div>
+      <div id="mapResults" class="results-grid"></div>
+    </section>
+
+    <!-- TAB 5: GUIDE & HISTORY -->
     <section id="tab-guide" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span>Saved Conversions</span>
-          <button class="action-btn clear" id="clearHistory" style="font-size:11px;padding:4px 9px;">Clear All</button>
+          <span data-i18n="savedConv">Saved Conversions (Tap to Reload)</span>
+          <button class="action-btn clear" id="clearHistory" style="font-size:11px;padding:4px 9px;" data-i18n="clearAll">Clear All</button>
         </div>
         <div id="historyList"></div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>Tamil Nadu &amp; Indian Quick Reference</span></div>
+        <div class="card-title"><span data-i18n="refTitle">Tamil Nadu &amp; Indian Quick Reference</span></div>
         <table class="ref-table">
-          <thead>
-            <tr>
-              <th>Unit</th>
-              <th>Equivalent</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Unit</th><th>Equivalent</th></tr></thead>
           <tbody>
             <tr><td><strong>1 Ground</strong> (கிரவுண்ட்)</td><td>2,400 sq ft · 5.51 Cents</td></tr>
             <tr><td><strong>1 Cent</strong> (சென்ட்)</td><td>435.6 sq ft · 40.47 sq m</td></tr>
-            <tr><td><strong>1 Kuzhi</strong> (குழி)</td><td>144 sq ft (12 × 12 ft)</td></tr>
+            <tr><td><strong>1 Kuzhi</strong> (குழி)</td><td>144 sq ft (or 145.2 local)</td></tr>
             <tr><td><strong>1 Maa</strong> (மா)</td><td>100 Kuzhi · 14,400 sq ft</td></tr>
             <tr><td><strong>1 Veli</strong> (வேலி)</td><td>20 Maa · 6.61 Acres</td></tr>
             <tr><td><strong>1 Are</strong> (ஏர் — Patta)</td><td>100 sq m · 2.471 Cents</td></tr>
             <tr><td><strong>1 Acre</strong> (ஏக்கர்)</td><td>100 Cents · 43,560 sq ft</td></tr>
             <tr><td><strong>1 Hectare</strong> (ஹெக்டேர்)</td><td>100 Ares · 2.471 Acres</td></tr>
-            <tr><td><strong>1 Guntha</strong> (South/West)</td><td>1,089 sq ft · 2.5 Cents</td></tr>
+            <tr><td><strong>1 Guntha</strong> (KA/MH/TS)</td><td>1,089 sq ft · 2.5 Cents</td></tr>
             <tr><td><strong>1 Ankanam</strong> (AP)</td><td>72 sq ft</td></tr>
             <tr><td><strong>1 Kanal</strong> (North)</td><td>20 Marla · 5,445 sq ft</td></tr>
-            <tr><td><strong>1 Pucca Bigha</strong> (UP)</td><td>27,225 sq ft · 0.625 Acre</td></tr>
             <tr><td><strong>1 Katha</strong> (WB)</td><td>720 sq ft · 16 Chatak</td></tr>
           </tbody>
         </table>
         <div class="note-box">
-          <strong>Regional Note:</strong> Standard Tamil Nadu revenue Kuzhi is 144 sq ft (12 ft × 12 ft; 100 Kuzhi = 1 Maa). In some districts, 3 Kuzhi is colloquially treated as 1 Cent (145.2 sq ft). Bigha and Katha vary by state; Pucca Bigha (UP/Rajasthan) and West Bengal Katha/Bigha are shown above.
+          <strong>Note:</strong> Switch Kuzhi (144 vs 145.2 sq ft) and Bigha state variants directly inside the <strong>Convert</strong> tab. Stamp duty defaults to Tamil Nadu (7% + 2%) and can be adjusted for any Indian state.
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-btn active" data-tab="convert">
-      <span class="nav-pill">
-        <svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      </span>
-      <span>Convert</span>
+      <span class="nav-pill"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+      <span data-i18n="navConvert">Convert</span>
     </button>
     <button class="nav-btn" data-tab="plot">
-      <span class="nav-pill">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-      </span>
-      <span>Plot Area</span>
+      <span class="nav-pill"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
+      <span data-i18n="navPlot">Plot</span>
     </button>
     <button class="nav-btn" data-tab="rate">
-      <span class="nav-pill">
-        <svg viewBox="0 0 24 24"><line x1="6" y1="4" x2="18" y2="4"/><line x1="6" y1="9" x2="18" y2="9"/><path d="M9 4c3 0 5 1.8 5 5s-2 5-5 5H6l8 6"/></svg>
-      </span>
-      <span>Rate ₹</span>
+      <span class="nav-pill"><svg viewBox="0 0 24 24"><line x1="6" y1="4" x2="18" y2="4"/><line x1="6" y1="9" x2="18" y2="9"/><path d="M9 4c3 0 5 1.8 5 5s-2 5-5 5H6l8 6"/></svg></span>
+      <span data-i18n="navRate">Rate ₹</span>
+    </button>
+    <button class="nav-btn" data-tab="map">
+      <span class="nav-pill"><svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>
+      <span data-i18n="navMap">Map</span>
     </button>
     <button class="nav-btn" data-tab="guide">
-      <span class="nav-pill">
-        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      </span>
-      <span>Guide</span>
+      <span class="nav-pill"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span data-i18n="navGuide">Guide</span>
     </button>
   </nav>
 </div>
@@ -791,12 +539,54 @@
 <div id="toast" class="toast"></div>
 
 <script>
-  // All conversion factors are EXACT Square Feet per 1 unit
-  const UNITS = [
+  const I18N = {
+    en: {
+      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Land Units · v1.1',
+      regTN: 'Tamil Nadu', regSouth: 'South India', regNorth: 'North India', regEast: 'East India', regAll: 'All Units',
+      enterMeas: 'Enter Measurement', areaValue: 'Area Value', fromUnit: 'From Unit',
+      clear: 'Clear', save: 'Save', kuzhiStd: 'Kuzhi Standard', bighaStd: 'Bigha State',
+      pattaTitle: 'Patta / Chitta Decoder (Hectare · Are)',
+      plotCalcTitle: 'Plot Dimensions Calculator', rectPlot: 'Rectangle (L × W)', quadPlot: '4-Sided / Diagonal',
+      dimUnit: 'Dimension Unit', length: 'Length', width: 'Width',
+      diagLabel: "Optional Diagonal (NW → SE) for Exact Heron's Formula",
+      rateTitle: 'Land Price & Registration Estimator', totalArea: 'Total Area', areaUnit: 'Area Unit',
+      priceLabel: 'Price (₹)', perUnit: 'Per Unit', stampDuty: 'Stamp Duty (%)', regFee: 'Registration Fee (%)',
+      estTotal: 'Estimated Grand Total (Land + Registration)', landVal: 'Land Value', rateBreak: 'Equivalent Rate Breakdown',
+      mapTitle: 'Map Plot Measurer (Online)', mapHint: 'Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds & Ares.',
+      undo: 'Undo Point', myLoc: 'My Location',
+      savedConv: 'Saved Conversions (Tap to Reload)', clearAll: 'Clear All', refTitle: 'Tamil Nadu & Indian Quick Reference',
+      navConvert: 'Convert', navPlot: 'Plot', navRate: 'Rate ₹', navMap: 'Map', navGuide: 'Guide'
+    },
+    ta: {
+      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v1.1',
+      regTN: 'தமிழ்நாடு', regSouth: 'தென்னிந்தியா', regNorth: 'வட இந்தியா', regEast: 'கிழக்கு இந்தியா', regAll: 'அனைத்தும்',
+      enterMeas: 'நில அளவை உள்ளிடவும்', areaValue: 'பரப்பளவு மதிப்பு', fromUnit: 'அலகு தேர்வு',
+      clear: 'அழி', save: 'சேமி', kuzhiStd: 'குழி அளவு', bighaStd: 'பிகா மாநிலம்',
+      pattaTitle: 'பட்டா / சிட்டா மாற்றி (ஹெக்டேர் · ஏர்)',
+      plotCalcTitle: 'மனை அளவு கணக்கிடுதல்', rectPlot: 'செவ்வகம் (நீ × அ)', quadPlot: '4-பக்கம் / மூலைவிட்டம்',
+      dimUnit: 'நீள அலகு', length: 'நீளம்', width: 'அகலம்',
+      diagLabel: 'மூலைவிட்டம் (விருப்பம் — துல்லிய பரப்பளவுக்கு)',
+      rateTitle: 'நில மதிப்பு & பத்திரப்பதிவு கட்டணம்', totalArea: 'மொத்த பரப்பு', areaUnit: 'பரப்பு அலகு',
+      priceLabel: 'விலை (₹)', perUnit: 'ஒரு அலகுக்கு', stampDuty: 'முத்திரைத்தாள் (%)', regFee: 'பதிவு கட்டணம் (%)',
+      estTotal: 'மொத்த மதிப்பு (நிலம் + பத்திரப்பதிவு)', landVal: 'நில மதிப்பு', rateBreak: 'அலகு வாரியான விலை',
+      mapTitle: 'வரைபட நில அளவி (இணையம்)', mapHint: 'மனை மூலைகளை வரைபடத்தில் தொட்டு பரப்பளவை கணக்கிடவும்.',
+      undo: 'பின்செல்', myLoc: 'என் இடம்',
+      savedConv: 'சேமித்தவை (மீண்டும் திறக்க தொடவும்)', clearAll: 'அனைத்தும் அழி', refTitle: 'தமிழ்நாடு நில அளவு அட்டவணை',
+      navConvert: 'மாற்று', navPlot: 'மனை', navRate: 'விலை ₹', navMap: 'வரைபடம்', navGuide: 'வழிகாட்டி'
+    }
+  };
+
+  let currentLang = 'en';
+  let activeRegion = 'tn';
+  let plotShape = 'rect';
+  let kuzhiSqft = 144;
+  let bighaSqft = 27225;
+
+  const BASE_UNITS = [
     { id: 'sqft',    name: 'Square Feet',   short: 'sq ft',  local: 'சதுர அடி',          sqft: 1,                  regions: ['tn','south','north','east','all'], highlight: true },
     { id: 'cent',    name: 'Cent',          short: 'Cent',   local: 'சென்ட் (TN/KL/AP)', sqft: 435.6,              regions: ['tn','south','all'],                highlight: true },
     { id: 'ground',  name: 'Ground',        short: 'Ground', local: 'கிரவுண்ட் (Chennai)',sqft: 2400,              regions: ['tn','south','all'],                highlight: true },
-    { id: 'kuzhi',   name: 'Kuzhi',         short: 'Kuzhi',  local: 'குழி (144 sq ft)',  sqft: 144,                regions: ['tn','all'] },
+    { id: 'kuzhi',   name: 'Kuzhi',         short: 'Kuzhi',  local: 'குழி',              sqft: 144,                regions: ['tn','all'] },
     { id: 'maa',     name: 'Maa',           short: 'Maa',    local: 'மா (100 Kuzhi)',    sqft: 14400,              regions: ['tn','all'] },
     { id: 'veli',    name: 'Veli',          short: 'Veli',   local: 'வேலி (20 Maa)',     sqft: 288000,             regions: ['tn','all'] },
     { id: 'are',     name: 'Are',           short: 'Are',    local: 'ஏர் (Patta / 100 m²)', sqft: 1076.39104167,   regions: ['tn','south','north','east','all'] },
@@ -809,50 +599,47 @@
     { id: 'sqlink',  name: 'Sq. Link',      short: 'sq link',local: 'Survey (1000=1 Ct)',sqft: 0.4356,             regions: ['south','all'] },
     { id: 'marla',   name: 'Marla',         short: 'Marla',  local: 'PB / HR / HP',      sqft: 272.25,             regions: ['north','all'] },
     { id: 'kanal',   name: 'Kanal',         short: 'Kanal',  local: '20 Marla (North)',  sqft: 5445,               regions: ['north','all'],                     highlight: true },
-    { id: 'bigha_up',name: 'Bigha (Pucca)', short: 'Bigha',  local: 'UP / RJ (5/8 Acre)',sqft: 27225,              regions: ['north','all'],                     highlight: true },
-    { id: 'biswa_up',name: 'Biswa (Pucca)', short: 'Biswa',  local: '1/20 Pucca Bigha',  sqft: 1361.25,            regions: ['north','all'] },
+    { id: 'bigha',   name: 'Bigha',         short: 'Bigha',  local: 'State-selected',    sqft: 27225,              regions: ['north','east','all'],              highlight: true },
+    { id: 'biswa',   name: 'Biswa',         short: 'Biswa',  local: '1/20 Bigha',        sqft: 1361.25,            regions: ['north','all'] },
     { id: 'decimal', name: 'Decimal',       short: 'Decimal',local: 'WB / Bihar / OD',   sqft: 435.6,              regions: ['east','all'],                      highlight: true },
     { id: 'katha_wb',name: 'Katha (WB)',    short: 'Katha',  local: 'West Bengal (720)', sqft: 720,                regions: ['east','all'],                      highlight: true },
-    { id: 'bigha_wb',name: 'Bigha (WB)',    short: 'Bigha',  local: 'WB (20 Katha)',     sqft: 14400,              regions: ['east','all'] },
     { id: 'chatak',  name: 'Chatak (WB)',   short: 'Chatak', local: 'WB (45 sq ft)',     sqft: 45,                 regions: ['east','all'] }
   ];
 
-  const REGION_NAMES = {
-    tn: 'Tamil Nadu',
-    south: 'South India',
-    north: 'North India',
-    east: 'East India',
-    all: 'All Indian & Metric Units'
-  };
+  function getUnits() {
+    return BASE_UNITS.map(u => {
+      if (u.id === 'kuzhi') return { ...u, sqft: kuzhiSqft, local: `குழி (${kuzhiSqft} sq ft)` };
+      if (u.id === 'maa')   return { ...u, sqft: kuzhiSqft * 100, local: `மா (100 Kuzhi)` };
+      if (u.id === 'veli')  return { ...u, sqft: kuzhiSqft * 2000, local: `வேலி (20 Maa)` };
+      if (u.id === 'bigha') return { ...u, sqft: bighaSqft, local: `Bigha (${bighaSqft.toLocaleString('en-IN')} sq ft)` };
+      if (u.id === 'biswa') return { ...u, sqft: bighaSqft / 20, local: `1/20 Bigha` };
+      return u;
+    });
+  }
+  const unitById = id => getUnits().find(u => u.id === id);
 
-  let activeRegion = 'tn';
-  let plotShape = 'rect';
-
-  const unitById = id => UNITS.find(u => u.id === id);
+  // Safe non-negative numeric parser (fixes negative input bug!)
+  function parsePos(val) {
+    const n = parseFloat(val);
+    if (!isFinite(n) || isNaN(n) || n < 0) return 0;
+    return n;
+  }
 
   function fmtNum(n) {
-    if (!isFinite(n) || isNaN(n)) return '0';
-    if (n === 0) return '0';
-    const abs = Math.abs(n);
+    if (!isFinite(n) || isNaN(n) || n <= 0) return '0';
     let decimals = 4;
-    if (abs >= 1000) decimals = 2;
-    else if (abs >= 100) decimals = 3;
-    else if (abs < 0.001) decimals = 6;
+    if (n >= 1000) decimals = 2;
+    else if (n >= 100) decimals = 3;
+    else if (n < 0.001) decimals = 6;
     const rounded = Number(n.toFixed(decimals));
-    try {
-      return rounded.toLocaleString('en-IN', { maximumFractionDigits: decimals });
-    } catch (e) {
-      return String(rounded);
-    }
+    try { return rounded.toLocaleString('en-IN', { maximumFractionDigits: decimals }); }
+    catch (e) { return String(rounded); }
   }
 
   function fmtINR(amount) {
-    if (!isFinite(amount) || isNaN(amount)) return '₹0';
-    try {
-      return '₹' + Math.round(amount).toLocaleString('en-IN');
-    } catch (e) {
-      return '₹' + Math.round(amount);
-    }
+    if (!isFinite(amount) || isNaN(amount) || amount <= 0) return '₹0';
+    try { return '₹' + Math.round(amount).toLocaleString('en-IN'); }
+    catch (e) { return '₹' + Math.round(amount); }
   }
 
   function fmtINRShort(amount) {
@@ -863,13 +650,39 @@
     return fmtINR(amount);
   }
 
+  // Heron's formula for triangle area
+  function heronArea(a, b, c) {
+    if (a <= 0 || b <= 0 || c <= 0) return null;
+    if (a + b <= c || a + c <= b || b + c <= a) return null;
+    const s = (a + b + c) / 2;
+    return Math.sqrt(s * (s - a) * (s - b) * (s - c));
+  }
+
+  // Geodesic polygon area in sq meters (for Map measurer)
+  function geodesicAreaSqm(latlngs) {
+    if (!latlngs || latlngs.length < 3) return 0;
+    const R = 6378137;
+    let total = 0;
+    for (let i = 0; i < latlngs.length; i++) {
+      const p1 = latlngs[i];
+      const p2 = latlngs[(i + 1) % latlngs.length];
+      const lon1 = p1.lng * Math.PI / 180;
+      const lon2 = p2.lng * Math.PI / 180;
+      const lat1 = p1.lat * Math.PI / 180;
+      const lat2 = p2.lat * Math.PI / 180;
+      total += (lon2 - lon1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+    }
+    return Math.abs(total * R * R / 2);
+  }
+
   let toastTimer = null;
   function showToast(msg) {
     const el = document.getElementById('toast');
+    if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
   }
 
   function copyValue(text) {
@@ -884,18 +697,35 @@
     }
   }
 
-  // Populate unit dropdowns
+  function shareWhatsApp(text) {
+    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+    if (typeof window.open === 'function') {
+      window.open(url, '_blank');
+    }
+    copyValue(text);
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang;
+    const dict = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    const btn = document.getElementById('langToggle');
+    if (btn) btn.textContent = lang === 'en' ? 'தமிழ்' : 'EN';
+    try { localStorage.setItem('nilam_lang', lang); } catch (e) {}
+  }
+
   function populateConverterDropdown() {
     const sel = document.getElementById('convUnit');
     const prev = sel.value;
-    const list = UNITS.filter(u => u.regions.includes(activeRegion));
+    const list = getUnits().filter(u => u.regions.includes(activeRegion));
     sel.innerHTML = list.map(u => `<option value="${u.id}">${u.name} (${u.local})</option>`).join('');
-    if (list.some(u => u.id === prev)) {
-      sel.value = prev;
-    } else {
-      sel.value = activeRegion === 'tn' ? 'ground' : list[0].id;
-    }
-    document.getElementById('activeRegionBadge').textContent = REGION_NAMES[activeRegion];
+    if (list.some(u => u.id === prev)) sel.value = prev;
+    else sel.value = activeRegion === 'tn' ? 'ground' : list[0].id;
+    const names = { tn: 'Tamil Nadu', south: 'South India', north: 'North India', east: 'East India', all: 'All Units' };
+    document.getElementById('activeRegionBadge').textContent = names[activeRegion];
     document.getElementById('pattaCard').style.display = (activeRegion === 'tn' || activeRegion === 'all') ? 'block' : 'none';
     renderConversions();
   }
@@ -903,7 +733,7 @@
   function populateRateDropdowns() {
     const areaSel = document.getElementById('rateAreaUnit');
     const priceSel = document.getElementById('ratePriceUnit');
-    const html = UNITS.map(u => `<option value="${u.id}">${u.name} (${u.short})</option>`).join('');
+    const html = getUnits().map(u => `<option value="${u.id}">${u.name} (${u.short})</option>`).join('');
     areaSel.innerHTML = html;
     priceSel.innerHTML = html;
     areaSel.value = 'ground';
@@ -911,15 +741,14 @@
   }
 
   function renderConversions() {
-    const val = parseFloat(document.getElementById('convValue').value) || 0;
-    const fromUnit = unitById(document.getElementById('convUnit').value) || UNITS[0];
+    const val = parsePos(document.getElementById('convValue').value);
+    const fromUnit = unitById(document.getElementById('convUnit').value) || getUnits()[0];
     const totalSqft = val * fromUnit.sqft;
-    const list = UNITS.filter(u => u.regions.includes(activeRegion));
+    const list = getUnits().filter(u => u.regions.includes(activeRegion));
     const container = document.getElementById('resultsContainer');
 
     container.innerHTML = list.map(u => {
-      const converted = totalSqft / u.sqft;
-      const formatted = fmtNum(converted);
+      const formatted = fmtNum(totalSqft / u.sqft);
       const copyStr = `${formatted} ${u.short}`;
       return `
         <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${copyStr}">
@@ -933,53 +762,72 @@
           </div>
         </div>`;
     }).join('');
-
-    container.querySelectorAll('.result-row').forEach(row => {
-      row.addEventListener('click', () => copyValue(row.dataset.copy));
-    });
+    container.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
 
-  // Patta / Chitta decoder
   function renderPatta() {
-    const ha = parseFloat(document.getElementById('pattaHa').value) || 0;
-    const are = parseFloat(document.getElementById('pattaAre').value) || 0;
+    const ha = parsePos(document.getElementById('pattaHa').value);
+    const are = parsePos(document.getElementById('pattaAre').value);
     const totalSqft = ha * 107639.104167 + are * 1076.39104167;
     document.getElementById('pattaCent').textContent = fmtNum(totalSqft / 435.6);
     document.getElementById('pattaGround').textContent = fmtNum(totalSqft / 2400);
     document.getElementById('pattaSqft').textContent = fmtNum(totalSqft);
   }
 
-  // Plot Calculator
   function renderPlot() {
     const unit = document.getElementById('dimUnit').value;
     const toFt = { ft: 1, m: 3.280839895, yd: 3, link: 0.66 }[unit] || 1;
     const unitLbl = { ft: 'ft', m: 'm', yd: 'yd', link: 'lk' }[unit];
+    const warnEl = document.getElementById('plotWarn');
+    warnEl.style.display = 'none';
+    warnEl.textContent = '';
 
     let areaSqft = 0;
+    let modeNote = '';
     let svgHtml = '';
 
     if (plotShape === 'rect') {
-      const l = parseFloat(document.getElementById('dimL').value) || 0;
-      const w = parseFloat(document.getElementById('dimW').value) || 0;
+      const l = parsePos(document.getElementById('dimL').value);
+      const w = parsePos(document.getElementById('dimW').value);
       areaSqft = (l * toFt) * (w * toFt);
       svgHtml = `
-        <rect x="40" y="24" width="160" height="82" rx="4" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
-        <text x="120" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1B4332">${l} ${unitLbl}</text>
-        <text x="208" y="69" text-anchor="start" font-size="12" font-weight="700" fill="#1B4332">${w} ${unitLbl}</text>
-        <text x="120" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#2D6A4F">${fmtNum(areaSqft)} sq ft</text>`;
+        <rect x="44" y="24" width="160" height="82" rx="4" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
+        <text x="124" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1B4332">${l} ${unitLbl}</text>
+        <text x="210" y="69" text-anchor="start" font-size="11.5" font-weight="700" fill="#1B4332">${w} ${unitLbl}</text>
+        <text x="124" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#2D6A4F">${fmtNum(areaSqft)} sq ft</text>`;
     } else {
-      const n = parseFloat(document.getElementById('dimN').value) || 0;
-      const s = parseFloat(document.getElementById('dimS').value) || 0;
-      const e = parseFloat(document.getElementById('dimE').value) || 0;
-      const w = parseFloat(document.getElementById('dimW2').value) || 0;
-      areaSqft = (((n + s) / 2) * toFt) * (((e + w) / 2) * toFt);
+      const n = parsePos(document.getElementById('dimN').value);
+      const s = parsePos(document.getElementById('dimS').value);
+      const e = parsePos(document.getElementById('dimE').value);
+      const w = parsePos(document.getElementById('dimW2').value);
+      const diagRaw = document.getElementById('dimDiag').value.trim();
+      const diag = diagRaw !== '' ? parsePos(diagRaw) : 0;
+
+      if (diag > 0) {
+        const t1 = heronArea(n * toFt, e * toFt, diag * toFt);
+        const t2 = heronArea(s * toFt, w * toFt, diag * toFt);
+        if (t1 === null || t2 === null) {
+          warnEl.textContent = 'Diagonal is geometrically impossible for those side lengths (triangle inequality failed). Showing 0.';
+          warnEl.style.display = 'block';
+          areaSqft = 0;
+        } else {
+          areaSqft = t1 + t2;
+          modeNote = 'Exact (Heron)';
+        }
+      } else {
+        areaSqft = (((n + s) / 2) * toFt) * (((e + w) / 2) * toFt);
+        modeNote = 'Surveyor Avg';
+      }
+
       svgHtml = `
-        <polygon points="48,26 196,22 188,104 42,100" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
-        <text x="120" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">N: ${n} ${unitLbl}</text>
-        <text x="116" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">S: ${s} ${unitLbl}</text>
-        <text x="201" y="66" text-anchor="start" font-size="11" font-weight="700" fill="#1B4332">E:${e}</text>
-        <text x="36" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#1B4332">W:${w}</text>
-        <text x="118" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2D6A4F">${fmtNum(areaSqft)} sq ft</text>`;
+        <polygon points="50,26 198,22 190,104 44,100" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
+        ${diag > 0 ? `<line x1="50" y1="26" x2="190" y2="104" stroke="#D4A338" stroke-width="2" stroke-dasharray="5,4"/>` : ''}
+        <text x="124" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">N: ${n} ${unitLbl}</text>
+        <text x="118" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">S: ${s} ${unitLbl}</text>
+        <text x="203" y="66" text-anchor="start" font-size="11" font-weight="700" fill="#1B4332">E:${e}</text>
+        <text x="38" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#1B4332">W:${w}</text>
+        <text x="120" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">${fmtNum(areaSqft)} sq ft</text>
+        <text x="120" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6F65">${modeNote}</text>`;
     }
     document.getElementById('plotSvg').innerHTML = svgHtml;
 
@@ -991,32 +839,35 @@
       const copyStr = `${val} ${u.short}`;
       return `
         <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${copyStr}">
-          <div class="unit-meta">
-            <div class="unit-name">${u.name}</div>
-            <div class="unit-local">${u.local}</div>
-          </div>
-          <div class="unit-val-box">
-            <div class="unit-val">${val}</div>
-            <div class="copy-hint">${u.short}</div>
-          </div>
+          <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
         </div>`;
     }).join('');
     out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
 
-  // Rate & Cost Calculator
   function renderRate() {
-    const areaVal = parseFloat(document.getElementById('rateArea').value) || 0;
+    const areaVal = parsePos(document.getElementById('rateArea').value);
     const areaUnit = unitById(document.getElementById('rateAreaUnit').value) || unitById('ground');
-    const priceVal = parseFloat(document.getElementById('ratePrice').value) || 0;
+    const priceVal = parsePos(document.getElementById('ratePrice').value);
     const priceUnit = unitById(document.getElementById('ratePriceUnit').value) || unitById('sqft');
+    const stampPct = parsePos(document.getElementById('stampPct').value);
+    const regPct = parsePos(document.getElementById('regPct').value);
 
     const totalSqft = areaVal * areaUnit.sqft;
     const pricePerSqft = priceVal / priceUnit.sqft;
-    const totalCost = totalSqft * pricePerSqft;
+    const landCost = totalSqft * pricePerSqft;
+    const stampCost = landCost * (stampPct / 100);
+    const regCost = landCost * (regPct / 100);
+    const grandTotal = landCost + stampCost + regCost;
 
-    document.getElementById('totalCostShort').textContent = fmtINRShort(totalCost);
-    document.getElementById('totalCostExact').textContent = fmtINR(totalCost);
+    document.getElementById('grandTotalShort').textContent = fmtINRShort(grandTotal);
+    document.getElementById('grandTotalExact').textContent = fmtINR(grandTotal);
+    document.getElementById('landOnlyExact').textContent = fmtINR(landCost);
+    document.getElementById('stampAmt').textContent = fmtINR(stampCost);
+    document.getElementById('regAmt').textContent = fmtINR(regCost);
+    document.getElementById('stampLbl').textContent = `Stamp (${stampPct}%)`;
+    document.getElementById('regLbl').textContent = `Reg (${regPct}%)`;
 
     const rateIds = ['sqft', 'cent', 'ground', 'sqm', 'sqyd', 'acre'];
     const out = document.getElementById('rateBreakdown');
@@ -1026,39 +877,55 @@
       const formatted = fmtINR(rateForUnit);
       return `
         <div class="result-row" data-copy="${formatted} per ${u.short}">
-          <div class="unit-meta">
-            <div class="unit-name">Per ${u.name}</div>
-            <div class="unit-local">${fmtINRShort(rateForUnit)}</div>
-          </div>
-          <div class="unit-val-box">
-            <div class="unit-val">${formatted}</div>
-            <div class="copy-hint">/${u.short}</div>
-          </div>
+          <div class="unit-meta"><div class="unit-name">Per ${u.name}</div><div class="unit-local">${fmtINRShort(rateForUnit)}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${formatted}</div><div class="copy-hint">/${u.short}</div></div>
         </div>`;
     }).join('');
     out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
 
-  // History persistence
+  // History persistence (with Reload & Individual Delete)
   const HIST_KEY = 'nilam_land_history_v1';
   function getHistory() {
     try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch (e) { return []; }
   }
   function saveCurrentConversion() {
-    const val = parseFloat(document.getElementById('convValue').value) || 0;
+    const val = parsePos(document.getElementById('convValue').value);
     if (val <= 0) return showToast('Enter a positive value first');
     const from = unitById(document.getElementById('convUnit').value);
     const sqft = val * from.sqft;
     const item = {
+      id: Date.now(),
+      val, unitId: from.id, region: activeRegion,
       title: `${fmtNum(val)} ${from.name}`,
       summary: `${fmtNum(sqft)} sq ft · ${fmtNum(sqft / 435.6)} Cents · ${fmtNum(sqft / 2400)} Grounds`,
       ts: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
     };
     const hist = getHistory();
     hist.unshift(item);
-    localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 20)));
+    localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 25)));
     renderHistory();
     showToast('Saved to Guide / History');
+  }
+  function deleteHistoryItem(idx) {
+    const hist = getHistory();
+    hist.splice(idx, 1);
+    localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+    renderHistory();
+  }
+  function reloadHistoryItem(idx) {
+    const item = getHistory()[idx];
+    if (!item) return;
+    if (item.region) {
+      activeRegion = item.region;
+      document.querySelectorAll('.region-chip').forEach(c => c.classList.toggle('active', c.dataset.region === activeRegion));
+      populateConverterDropdown();
+    }
+    document.getElementById('convValue').value = item.val;
+    if (item.unitId) document.getElementById('convUnit').value = item.unitId;
+    renderConversions();
+    switchTab('convert');
+    showToast('Loaded: ' + item.title);
   }
   function renderHistory() {
     const hist = getHistory();
@@ -1067,25 +934,105 @@
       el.innerHTML = '<div class="empty-msg">No saved conversions yet. Tap <strong>Save</strong> on the Convert tab.</div>';
       return;
     }
-    el.innerHTML = hist.map(h => `
+    el.innerHTML = hist.map((h, idx) => `
       <div class="history-item">
-        <div>
+        <div class="history-click" data-idx="${idx}">
           <div class="history-main">${h.title}</div>
-          <div class="history-sub">${h.summary}</div>
+          <div class="history-sub">${h.summary} · ${h.ts}</div>
         </div>
-        <span style="font-size:11.5px;color:var(--muted);white-space:nowrap;">${h.ts}</span>
+        <button class="del-btn" data-del="${idx}" title="Delete">✕</button>
       </div>`).join('');
+    el.querySelectorAll('.history-click').forEach(d => d.addEventListener('click', () => reloadHistoryItem(Number(d.dataset.idx))));
+    el.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => deleteHistoryItem(Number(b.dataset.del))));
+  }
+
+  // Map Polygon Measurer (lazy-loads Leaflet when online)
+  let leafletLoaded = false, mapObj = null, mapPoints = [], mapMarkers = [], mapPoly = null;
+  function renderMapResults() {
+    const sqm = geodesicAreaSqm(mapPoints);
+    const sqft = sqm * 10.7639104167;
+    document.getElementById('mapPointCount').textContent = `${mapPoints.length} points`;
+    const out = document.getElementById('mapResults');
+    if (mapPoints.length < 3) {
+      out.innerHTML = '<div class="empty-msg">Tap at least 3 corners on the map to calculate area.</div>';
+      return;
+    }
+    const ids = ['sqft', 'cent', 'ground', 'are', 'acre', 'sqm'];
+    out.innerHTML = ids.map(id => {
+      const u = unitById(id);
+      const val = fmtNum(sqft / u.sqft);
+      return `
+        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${val} ${u.short}">
+          <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
+        </div>`;
+    }).join('');
+    out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
+  }
+
+  function redrawMapPolygon() {
+    if (!mapObj || !window.L) return;
+    if (mapPoly) { mapObj.removeLayer(mapPoly); mapPoly = null; }
+    if (mapPoints.length >= 2) {
+      mapPoly = window.L.polygon(mapPoints, { color: '#1B4332', fillColor: '#52B788', fillOpacity: 0.35 }).addTo(mapObj);
+    }
+    renderMapResults();
+  }
+
+  function initMapTab() {
+    if (mapObj) { setTimeout(() => mapObj.invalidateSize(), 150); return; }
+    const status = document.getElementById('mapStatus');
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      if (status) status.textContent = 'Offline mode: Connect to the internet to load map tiles. All other tabs work 100% offline.';
+      return;
+    }
+    if (!leafletLoaded) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
+      const sc = document.createElement('script');
+      sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      sc.onload = () => { leafletLoaded = true; buildLeafletMap(); };
+      sc.onerror = () => { if (status) status.textContent = 'Could not load map tiles (offline or blocked). Convert, Plot, Rate & Guide work 100% offline.'; };
+      document.head.appendChild(sc);
+    } else {
+      buildLeafletMap();
+    }
+  }
+
+  function buildLeafletMap() {
+    if (!window.L || mapObj) return;
+    document.getElementById('mapCanvas').innerHTML = '';
+    // Default centered on Chennai, Tamil Nadu
+    mapObj = window.L.map('mapCanvas').setView([13.0827, 80.2707], 16);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 20, attribution: '© OpenStreetMap'
+    }).addTo(mapObj);
+    mapObj.on('click', e => {
+      mapPoints.push(e.latlng);
+      const m = window.L.circleMarker(e.latlng, { radius: 6, color: '#1B4332', fillColor: '#E9C46A', fillOpacity: 1 }).addTo(mapObj);
+      mapMarkers.push(m);
+      redrawMapPolygon();
+    });
+    renderMapResults();
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    if (tabId === 'map') initMapTab();
+    if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   // Event wiring
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    });
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+  document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ta' : 'en'));
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const isDark = document.body.classList.toggle('dark');
+    document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+    try { localStorage.setItem('nilam_theme', isDark ? 'dark' : 'light'); } catch (e) {}
   });
 
   document.querySelectorAll('.region-chip').forEach(chip => {
@@ -1099,17 +1046,20 @@
 
   document.getElementById('convValue').addEventListener('input', renderConversions);
   document.getElementById('convUnit').addEventListener('change', renderConversions);
-  document.querySelectorAll('.preset-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      document.getElementById('convValue').value = b.dataset.val;
-      renderConversions();
-    });
+  document.getElementById('kuzhiStd').addEventListener('change', e => { kuzhiSqft = parseFloat(e.target.value) || 144; populateConverterDropdown(); renderPlot(); });
+  document.getElementById('bighaStd').addEventListener('change', e => { bighaSqft = parseFloat(e.target.value) || 27225; populateConverterDropdown(); });
+
+  document.querySelectorAll('.preset-btn:not(.duty-preset)').forEach(b => {
+    b.addEventListener('click', () => { document.getElementById('convValue').value = b.dataset.val; renderConversions(); });
   });
-  document.getElementById('clearConv').addEventListener('click', () => {
-    document.getElementById('convValue').value = '';
-    renderConversions();
-  });
+  document.getElementById('clearConv').addEventListener('click', () => { document.getElementById('convValue').value = ''; renderConversions(); });
   document.getElementById('saveConv').addEventListener('click', saveCurrentConversion);
+  document.getElementById('shareConv').addEventListener('click', () => {
+    const val = parsePos(document.getElementById('convValue').value);
+    const u = unitById(document.getElementById('convUnit').value);
+    const sqft = val * u.sqft;
+    shareWhatsApp(`Nilam Land Conversion:\n${fmtNum(val)} ${u.name} = ${fmtNum(sqft)} sq ft | ${fmtNum(sqft/435.6)} Cents | ${fmtNum(sqft/2400)} Grounds | ${fmtNum(sqft/1076.39104167)} Ares`);
+  });
 
   document.getElementById('pattaHa').addEventListener('input', renderPatta);
   document.getElementById('pattaAre').addEventListener('input', renderPatta);
@@ -1124,14 +1074,50 @@
       renderPlot();
     });
   });
-  ['dimUnit', 'dimL', 'dimW', 'dimN', 'dimS', 'dimE', 'dimW2'].forEach(id => {
+  ['dimUnit', 'dimL', 'dimW', 'dimN', 'dimS', 'dimE', 'dimW2', 'dimDiag'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderPlot);
     document.getElementById(id).addEventListener('change', renderPlot);
   });
+  document.getElementById('sharePlot').addEventListener('click', () => {
+    const firstVal = document.querySelector('#plotResults .unit-val');
+    const txt = firstVal ? firstVal.textContent : '0';
+    shareWhatsApp(`Nilam Plot Area Estimate: ${txt} sq ft (${(parseFloat(txt.replace(/,/g,''))/435.6).toFixed(2)} Cents / ${(parseFloat(txt.replace(/,/g,''))/2400).toFixed(3)} Grounds)`);
+  });
 
-  ['rateArea', 'rateAreaUnit', 'ratePrice', 'ratePriceUnit'].forEach(id => {
+  ['rateArea', 'rateAreaUnit', 'ratePrice', 'ratePriceUnit', 'stampPct', 'regPct'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderRate);
     document.getElementById(id).addEventListener('change', renderRate);
+  });
+  document.querySelectorAll('.duty-preset').forEach(b => {
+    b.addEventListener('click', () => {
+      document.getElementById('stampPct').value = b.dataset.s;
+      document.getElementById('regPct').value = b.dataset.r;
+      renderRate();
+    });
+  });
+  document.getElementById('shareRate').addEventListener('click', () => {
+    shareWhatsApp(`Nilam Land Cost Estimate:\nLand Value: ${document.getElementById('landOnlyExact').textContent}\nStamp Duty: ${document.getElementById('stampAmt').textContent}\nRegistration: ${document.getElementById('regAmt').textContent}\nGrand Total: ${document.getElementById('grandTotalExact').textContent} (${document.getElementById('grandTotalShort').textContent})`);
+  });
+
+  document.getElementById('mapUndo').addEventListener('click', () => {
+    if (!mapPoints.length) return;
+    mapPoints.pop();
+    const m = mapMarkers.pop();
+    if (m && mapObj) mapObj.removeLayer(m);
+    redrawMapPolygon();
+  });
+  document.getElementById('mapClear').addEventListener('click', () => {
+    mapPoints = [];
+    mapMarkers.forEach(m => mapObj && mapObj.removeLayer(m));
+    mapMarkers = [];
+    redrawMapPolygon();
+  });
+  document.getElementById('mapLocate').addEventListener('click', () => {
+    if (!mapObj || !navigator.geolocation) return showToast('Geolocation unavailable');
+    navigator.geolocation.getCurrentPosition(
+      pos => mapObj.setView([pos.coords.latitude, pos.coords.longitude], 18),
+      () => showToast('Location permission denied')
+    );
   });
 
   document.getElementById('clearHistory').addEventListener('click', () => {
@@ -1140,7 +1126,16 @@
     showToast('History cleared');
   });
 
-  // Initial render
+  // Restore theme & language
+  try {
+    if (localStorage.getItem('nilam_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeToggle').textContent = '☀️';
+    }
+    const savedLang = localStorage.getItem('nilam_lang');
+    if (savedLang === 'ta') applyLanguage('ta');
+  } catch (e) {}
+
   populateRateDropdowns();
   populateConverterDropdown();
   renderPatta();
