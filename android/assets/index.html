@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nilam — Land Area Converter</title>
+  <title>Nilam — Land Area Converter v2.0</title>
   <style>
     :root {
       --primary: #1B4332;
@@ -19,7 +19,7 @@
       --border: #DCE5DF;
       --highlight-bg: #FFFDF7;
       --nav-bg: #FFFFFF;
-      --radius: 16px;
+      --radius: 15px;
       --shadow: 0 2px 10px rgba(27, 67, 50, 0.06);
     }
     body.dark {
@@ -40,203 +40,184 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
     html, body {
-      height: 100%;
-      background: var(--bg);
-      color: var(--text);
+      height: 100%; background: var(--bg); color: var(--text);
       font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 15px;
-      line-height: 1.4;
-      overflow-x: hidden;
+      font-size: 15px; line-height: 1.4; overflow-x: hidden;
     }
     .app-shell { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 76px; }
-    /* Header */
     .topbar {
-      background: #1B4332;
-      color: #fff;
-      padding: 14px 14px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
+      background: #1B4332; color: #fff; padding: 13px 14px 11px;
+      position: sticky; top: 0; z-index: 30; box-shadow: 0 2px 8px rgba(0,0,0,0.16);
     }
     .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .brand-icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: rgba(255,255,255,0.12);
-      border: 1.5px solid rgba(233,196,106,0.7);
-      display: grid; place-items: center; flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 8px; background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(233,196,106,0.7); display: grid; place-items: center; flex-shrink: 0;
     }
-    .brand h1 { font-size: 16.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand p { font-size: 11px; color: #C7DFD1; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 10.5px; color: #C7DFD1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .pill-btn {
       font-size: 11.5px; font-weight: 700; color: #E9C46A;
-      background: rgba(233,196,106,0.14);
-      border: 1px solid rgba(233,196,106,0.38);
-      padding: 5px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      background: rgba(233,196,106,0.14); border: 1px solid rgba(233,196,106,0.38);
+      padding: 5px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap;
     }
-    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.listening { background: #DC2626; color: #fff; border-color: #FCA5A5; }
 
-    /* Main */
-    main { padding: 14px 14px 24px; max-width: 620px; width: 100%; margin: 0 auto; }
+    main { padding: 13px 13px 24px; max-width: 640px; width: 100%; margin: 0 auto; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Chips */
-    .chip-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 4px; scrollbar-width: none; }
+    .chip-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 9px; margin-bottom: 4px; scrollbar-width: none; }
     .chip-scroll::-webkit-scrollbar { display: none; }
     .region-chip {
       border: 1.5px solid var(--border); background: var(--card); color: var(--muted);
-      font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 999px;
-      white-space: nowrap; cursor: pointer;
+      font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap; cursor: pointer;
     }
     .region-chip.active { background: #1B4332; border-color: #1B4332; color: #fff; }
     body.dark .region-chip.active { background: #2D6A4F; border-color: #52B788; }
 
-    /* Cards */
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 15px;
-      box-shadow: var(--shadow); margin-bottom: 13px;
+      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px;
     }
     .card-title {
-      font-size: 12.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.55px; color: var(--primary-light);
-      margin-bottom: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--primary-light); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    /* Inputs */
-    .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 9px; }
+    .input-group.three { grid-template-columns: 1fr 1fr 1fr; }
     .input-group.single { grid-template-columns: 1fr; }
-    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input[type="number"], select {
-      width: 100%; padding: 11px 12px; font-size: 15.5px; font-weight: 600;
+    .field label { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; padding: 10px 11px; font-size: 15px; font-weight: 600;
       color: var(--text); background: var(--input-bg);
-      border: 1.5px solid var(--border); border-radius: 12px; outline: none;
+      border: 1.5px solid var(--border); border-radius: 11px; outline: none;
       appearance: none; -webkit-appearance: none;
     }
-    input[type="number"]:focus, select:focus {
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(45,106,79,0.16);
-    }
-    .big-input { font-size: 23px !important; font-weight: 700 !important; }
+    input:focus, select:focus { border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(45,106,79,0.16); }
+    .big-input { font-size: 22px !important; font-weight: 700 !important; }
     .select-wrap { position: relative; }
-    .select-wrap::after {
-      content: "▾"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      color: var(--muted); pointer-events: none; font-size: 13px;
-    }
-    .select-wrap select { padding-right: 30px; }
+    .select-wrap::after { content: "▾"; position: absolute; right: 11px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 13px; }
+    .select-wrap select { padding-right: 28px; }
 
-    /* Presets & Actions */
     .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
     .preset-btn {
       background: var(--primary-tint); color: var(--primary-light);
-      border: none; border-radius: 8px; padding: 6px 10px;
-      font-size: 12px; font-weight: 700; cursor: pointer;
+      border: none; border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .action-btn {
       background: var(--accent-soft); color: #9A6E0A; border: 1px solid #E2C574;
-      border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      border-radius: 8px; padding: 6px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
     body.dark .action-btn { color: #E9C46A; border-color: #6B5825; }
     .action-btn.clear { background: var(--input-bg); color: var(--muted); border-color: var(--border); }
     .action-btn.wa { background: #1D8F4E; color: #fff; border-color: #1D8F4E; }
+    .action-btn.primary { background: #1B4332; color: #fff; border-color: #1B4332; }
     .ml-auto { margin-left: auto; }
 
-    /* Settings strip */
-    .variant-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
-    }
-    .variant-row select { font-size: 12.5px; padding: 8px 26px 8px 10px; }
+    .variant-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .variant-row select { font-size: 12px; padding: 8px 24px 8px 9px; }
 
-    /* Results */
+    .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--primary-tint); padding: 4px; border-radius: 12px; margin-bottom: 11px; gap: 4px; }
+    .segmented.three { grid-template-columns: 1fr 1fr 1fr; }
+    .seg-btn { border: none; background: transparent; padding: 7px 6px; font-size: 12px; font-weight: 700; color: var(--muted); border-radius: 9px; cursor: pointer; }
+    .seg-btn.active { background: var(--card); color: var(--primary-light); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
     .results-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .result-row {
-      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
-      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
     }
-    .result-row:active { background: var(--primary-tint); border-color: var(--primary-light); }
     .result-row.highlight { border-left: 4px solid var(--accent); background: var(--highlight-bg); }
     .unit-meta { min-width: 0; }
-    .unit-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .unit-name { font-size: 14px; font-weight: 700; color: var(--text); }
     .unit-local { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
     .unit-val-box { text-align: right; flex-shrink: 0; }
-    .unit-val { font-size: 17px; font-weight: 800; color: var(--primary-light); font-variant-numeric: tabular-nums; }
-    .copy-hint { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .unit-val { font-size: 16.5px; font-weight: 800; color: var(--primary-light); font-variant-numeric: tabular-nums; }
+    .copy-hint { font-size: 10px; color: var(--muted); }
 
-    /* Patta Card */
-    .patta-card { background: linear-gradient(135deg, #1B4332 0%, #265C45 100%); color: #fff; border: none; }
+    /* Multi-unit adder rows */
+    .adder-row { display: grid; grid-template-columns: 44px 1fr 1.2fr 30px; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .sign-btn { height: 40px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--primary-tint); color: var(--primary-light); font-size: 18px; font-weight: 800; cursor: pointer; }
+    .sign-btn.neg { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    body.dark .sign-btn.neg { background: #3A1616; color: #FCA5A5; border-color: #7F1D1D; }
+    .del-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
+
+    /* Patta & Hero cards */
+    .patta-card, .cost-hero {
+      background: linear-gradient(135deg, #1B4332 0%, #265C45 100%); color: #fff; border: none; border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+    }
     .patta-card .card-title { color: #E9C46A; }
     .patta-card label { color: #CFE3D8; }
     .patta-card input { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.25); color: #fff; }
-    .patta-out {
+    .patta-out, .duty-grid {
       margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18);
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
     }
-    .patta-stat strong { display: block; font-size: 15px; color: #E9C46A; }
-    .patta-stat span { font-size: 11px; color: #D7EAE0; }
-
-    /* Segmented */
-    .segmented { display: grid; grid-template-columns: 1fr 1fr; background: var(--primary-tint); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
-    .seg-btn { border: none; background: transparent; padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); border-radius: 9px; cursor: pointer; }
-    .seg-btn.active { background: var(--card); color: var(--primary-light); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .patta-stat strong, .duty-cell strong { display: block; font-size: 14.5px; color: #E9C46A; }
+    .patta-stat span, .duty-cell span { font-size: 10.5px; color: #D7EAE0; }
+    .cost-hero { text-align: center; }
+    .cost-hero .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; color: #C7DFD1; }
+    .cost-hero .big-amt { font-size: 26px; font-weight: 800; color: #E9C46A; margin: 4px 0 2px; }
+    .cost-hero .sub-amt { font-size: 13px; color: #E8F3EC; }
+    .gov-badge { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(233,196,106,0.2); color: #E9C46A; }
 
     /* Plot preview & warning */
-    .plot-preview { background: var(--input-bg); border: 1px dashed var(--border); border-radius: 12px; padding: 10px; margin: 10px 0 12px; display: flex; justify-content: center; }
-    .warn-box { font-size: 12px; color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 8px 10px; margin-bottom: 10px; display: none; }
+    .plot-preview { background: var(--input-bg); border: 1px dashed var(--border); border-radius: 12px; padding: 10px; margin: 9px 0 11px; display: flex; justify-content: center; }
+    .warn-box { font-size: 12px; color: #B91C1C; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 9px; padding: 8px 10px; margin-bottom: 9px; display: none; }
     body.dark .warn-box { background: #3A1616; color: #FCA5A5; border-color: #7F1D1D; }
 
-    /* Cost Hero */
-    .cost-hero {
-      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%);
-      color: #fff; border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 13px;
-    }
-    .cost-hero .label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.7px; color: #C7DFD1; }
-    .cost-hero .big-amt { font-size: 27px; font-weight: 800; color: #E9C46A; margin: 4px 0 2px; }
-    .cost-hero .sub-amt { font-size: 13px; color: #E8F3EC; }
-    .duty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); }
-    .duty-cell strong { display: block; font-size: 13.5px; color: #fff; }
-    .duty-cell span { font-size: 10.5px; color: #CBE2D5; }
+    /* Compare cards */
+    .cmp-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 10px; }
+    .cmp-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 12px; background: var(--input-bg); position: relative; }
+    .cmp-card.best { border-color: #1D8F4E; background: var(--primary-tint); }
+    .best-tag { display: inline-block; font-size: 10.5px; font-weight: 800; background: #1D8F4E; color: #fff; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
 
-    /* Map container */
-    #mapCanvas { width: 100%; height: 290px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); position: relative; z-index: 1; }
-    .map-offline { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    /* Portal links */
+    .portal-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px;
+      text-decoration: none; color: var(--text); background: var(--input-bg); margin-bottom: 8px;
+    }
+    .portal-link:last-child { margin-bottom: 0; }
+    .portal-link strong { display: block; font-size: 13.5px; color: var(--primary-light); }
+    .portal-link span { font-size: 11.5px; color: var(--muted); }
+
+    /* Map */
+    #mapCanvas { width: 100%; height: 280px; border-radius: 12px; border: 1px solid var(--border); background: var(--input-bg); position: relative; z-index: 1; }
+    .map-offline { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
 
     /* Table & History */
-    table.ref-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    table.ref-table th { text-align: left; padding: 8px 6px; color: var(--primary-light); border-bottom: 2px solid var(--border); font-size: 11.5px; text-transform: uppercase; }
-    table.ref-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.ref-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.ref-table th { text-align: left; padding: 7px 5px; color: var(--primary-light); border-bottom: 2px solid var(--border); font-size: 11px; text-transform: uppercase; }
+    table.ref-table td { padding: 7px 5px; border-bottom: 1px solid var(--border); }
     table.ref-table td:last-child { text-align: right; font-weight: 700; color: var(--primary-light); }
-    .note-box { font-size: 12px; color: var(--muted); background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; margin-top: 12px; }
-    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); gap: 8px; }
     .history-item:last-child { border-bottom: none; }
     .history-click { flex: 1; cursor: pointer; min-width: 0; }
-    .history-main { font-weight: 700; font-size: 14px; }
+    .history-main { font-weight: 700; font-size: 13.5px; }
     .history-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .del-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 8px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
-    .empty-msg { text-align: center; color: var(--muted); font-size: 13px; padding: 14px 0; }
+    .empty-msg { text-align: center; color: var(--muted); font-size: 13px; padding: 12px 0; }
 
-    /* Bottom Nav (5 tabs) */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: var(--nav-bg); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-btn {
       border: none; background: transparent; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 3px;
-      color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
+      align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
     }
     .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .nav-btn.active { color: var(--primary-light); font-weight: 800; }
     .nav-pill { padding: 3px 10px; border-radius: 999px; display: grid; place-items: center; }
     .nav-btn.active .nav-pill { background: var(--primary-tint); }
 
-    /* Toast */
     .toast {
       position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #16231C; color: #fff; padding: 9px 16px; border-radius: 999px;
@@ -252,18 +233,17 @@
     <div class="topbar-row">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2"/>
-            <line x1="13" y1="3" x2="13" y2="21"/>
-            <line x1="3" y1="11" x2="21" y2="11"/>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#E9C46A" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="13" y1="3" x2="13" y2="21"/><line x1="3" y1="11" x2="21" y2="11"/>
           </svg>
         </div>
         <div>
           <h1 data-i18n="appTitle">Nilam Land Converter</h1>
-          <p data-i18n="appSub">Tamil Nadu &amp; Indian Land Units · v1.1</p>
+          <p data-i18n="appSub">Tamil Nadu &amp; Indian Real Estate Suite · v2.0</p>
         </div>
       </div>
       <div class="top-actions">
+        <button class="pill-btn" id="voiceBtn" title="Voice Input (EN/TA)">🎤</button>
         <button class="pill-btn" id="langToggle" title="Switch Tamil / English">தமிழ்</button>
         <button class="pill-btn" id="themeToggle" title="Toggle Dark Mode">🌙</button>
       </div>
@@ -271,105 +251,121 @@
   </header>
 
   <main>
-    <!-- TAB 1: CONVERTER -->
+    <!-- TAB 1: CONVERTER + MULTI-UNIT ADDER -->
     <section id="tab-convert" class="tab-panel active">
-      <div class="chip-scroll" id="regionChips">
-        <button class="region-chip active" data-region="tn" data-i18n="regTN">Tamil Nadu</button>
-        <button class="region-chip" data-region="south" data-i18n="regSouth">South India</button>
-        <button class="region-chip" data-region="north" data-i18n="regNorth">North India</button>
-        <button class="region-chip" data-region="east" data-i18n="regEast">East India</button>
-        <button class="region-chip" data-region="all" data-i18n="regAll">All Units</button>
+      <div class="segmented">
+        <button class="seg-btn active" data-cmode="single" data-i18n="singleMode">Single Converter</button>
+        <button class="seg-btn" data-cmode="multi" data-i18n="multiMode">Multi-Unit / Survey (+/−)</button>
       </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span data-i18n="enterMeas">Enter Measurement</span>
-          <span id="activeRegionBadge" style="font-size:11px;color:var(--muted);text-transform:none;">Tamil Nadu</span>
-        </div>
-        <div class="input-group single">
-          <div class="field">
-            <label for="convValue" data-i18n="areaValue">Area Value</label>
-            <input type="number" id="convValue" class="big-input" inputmode="decimal" value="1" min="0" step="any" placeholder="Enter value" />
-          </div>
-          <div class="field">
-            <label for="convUnit" data-i18n="fromUnit">From Unit</label>
-            <div class="select-wrap"><select id="convUnit"></select></div>
-          </div>
-        </div>
-        <div class="preset-row">
-          <button class="preset-btn" data-val="0.5">0.5</button>
-          <button class="preset-btn" data-val="1">1</button>
-          <button class="preset-btn" data-val="2.5">2.5</button>
-          <button class="preset-btn" data-val="5">5</button>
-          <button class="preset-btn" data-val="10">10</button>
-          <button class="preset-btn" data-val="2400">2400</button>
-          <button class="action-btn clear ml-auto" id="clearConv" data-i18n="clear">Clear</button>
-          <button class="action-btn" id="saveConv" data-i18n="save">Save</button>
-          <button class="action-btn wa" id="shareConv">WhatsApp</button>
+      <!-- SINGLE MODE -->
+      <div id="convSinglePanel">
+        <div class="chip-scroll" id="regionChips">
+          <button class="region-chip active" data-region="tn" data-i18n="regTN">Tamil Nadu</button>
+          <button class="region-chip" data-region="south" data-i18n="regSouth">South India</button>
+          <button class="region-chip" data-region="north" data-i18n="regNorth">North India</button>
+          <button class="region-chip" data-region="east" data-i18n="regEast">East India</button>
+          <button class="region-chip" data-region="all" data-i18n="regAll">All Units</button>
         </div>
 
-        <!-- District Kuzhi & State Bigha selectors -->
-        <div class="variant-row">
-          <div class="field">
-            <label for="kuzhiStd" data-i18n="kuzhiStd">Kuzhi Standard</label>
-            <div class="select-wrap">
-              <select id="kuzhiStd">
-                <option value="144">144 sq ft (TN Revenue)</option>
-                <option value="145.2">145.2 sq ft (1/3 Cent)</option>
-              </select>
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="enterMeas">Enter Measurement</span>
+            <span id="activeRegionBadge" style="font-size:11px;color:var(--muted);text-transform:none;">Tamil Nadu</span>
+          </div>
+          <div class="input-group single">
+            <div class="field">
+              <label for="convValue" data-i18n="areaValue">Area Value</label>
+              <input type="number" id="convValue" class="big-input" inputmode="decimal" value="1" min="0" step="any" placeholder="Enter value" />
+            </div>
+            <div class="field">
+              <label for="convUnit" data-i18n="fromUnit">From Unit</label>
+              <div class="select-wrap"><select id="convUnit"></select></div>
             </div>
           </div>
-          <div class="field">
-            <label for="bighaStd" data-i18n="bighaStd">Bigha State</label>
-            <div class="select-wrap">
-              <select id="bighaStd">
-                <option value="27225">UP / RJ Pucca (27,225)</option>
-                <option value="14400">WB / Assam (14,400)</option>
-                <option value="27220">Bihar (27,220)</option>
-                <option value="17424">Gujarat (17,424)</option>
-                <option value="12000">Madhya Pradesh (12,000)</option>
-              </select>
+          <div class="preset-row">
+            <button class="preset-btn conv-preset" data-val="0.5">0.5</button>
+            <button class="preset-btn conv-preset" data-val="1">1</button>
+            <button class="preset-btn conv-preset" data-val="2.5">2.5</button>
+            <button class="preset-btn conv-preset" data-val="5">5</button>
+            <button class="preset-btn conv-preset" data-val="2400">2400</button>
+            <button class="action-btn clear ml-auto" id="clearConv" data-i18n="clear">Clear</button>
+            <button class="action-btn" id="saveConv" data-i18n="save">Save</button>
+          </div>
+          <div class="preset-row" style="margin-top:7px;">
+            <button class="action-btn wa" id="shareConv">WhatsApp</button>
+            <button class="action-btn primary" id="pngConv">PNG Quote Card</button>
+            <button class="action-btn clear" id="linkConv">Copy Share Link</button>
+          </div>
+          <div class="variant-row">
+            <div class="field">
+              <label for="kuzhiStd" data-i18n="kuzhiStd">Kuzhi Standard</label>
+              <div class="select-wrap">
+                <select id="kuzhiStd">
+                  <option value="144">144 sq ft (TN Revenue)</option>
+                  <option value="145.2">145.2 sq ft (1/3 Cent)</option>
+                </select>
+              </div>
             </div>
+            <div class="field">
+              <label for="bighaStd" data-i18n="bighaStd">Bigha State</label>
+              <div class="select-wrap">
+                <select id="bighaStd">
+                  <option value="27225">UP / RJ Pucca (27,225)</option>
+                  <option value="14400">WB / Assam (14,400)</option>
+                  <option value="27220">Bihar (27,220)</option>
+                  <option value="17424">Gujarat (17,424)</option>
+                  <option value="12000">Madhya Pradesh (12,000)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultsContainer" class="results-grid"></div>
+
+        <div class="card patta-card" id="pattaCard" style="margin-top:12px;">
+          <div class="card-title"><span data-i18n="pattaTitle">Patta / Chitta Decoder (Hectare · Are)</span></div>
+          <div class="input-group">
+            <div class="field"><label for="pattaHa">Hectare (ஹெக்)</label><input type="number" id="pattaHa" inputmode="decimal" value="0" min="0" step="any" /></div>
+            <div class="field"><label for="pattaAre">Are (ஏர்)</label><input type="number" id="pattaAre" inputmode="decimal" value="10" min="0" step="any" /></div>
+          </div>
+          <div class="patta-out">
+            <div class="patta-stat"><strong id="pattaCent">24.71</strong><span>Cents (சென்ட்)</span></div>
+            <div class="patta-stat"><strong id="pattaGround">4.485</strong><span>Grounds</span></div>
+            <div class="patta-stat"><strong id="pattaSqft">10,764</strong><span>Sq. Feet</span></div>
           </div>
         </div>
       </div>
 
-      <div id="resultsContainer" class="results-grid"></div>
-
-      <!-- Patta / Chitta Quick Decoder -->
-      <div class="card patta-card" id="pattaCard" style="margin-top:13px;">
-        <div class="card-title"><span data-i18n="pattaTitle">Patta / Chitta Decoder (Hectare · Are)</span></div>
-        <div class="input-group">
-          <div class="field">
-            <label for="pattaHa">Hectare (ஹெக்)</label>
-            <input type="number" id="pattaHa" inputmode="decimal" value="0" min="0" step="any" />
+      <!-- MULTI-UNIT / SURVEY ADDER -->
+      <div id="convMultiPanel" style="display:none;">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="adderTitle">Combine Mixed Units / Survey Nos.</span>
+            <button class="action-btn primary" id="addRowBtn" style="font-size:11px;padding:4px 9px;">+ Add Row</button>
           </div>
-          <div class="field">
-            <label for="pattaAre">Are (ஏர்)</label>
-            <input type="number" id="pattaAre" inputmode="decimal" value="10" min="0" step="any" />
-          </div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Example: 1 Acre + 35 Cents + 400 sq ft, or add multiple Patta subdivisions (tap +/− to toggle).</p>
+          <div id="adderRows"></div>
         </div>
-        <div class="patta-out">
-          <div class="patta-stat"><strong id="pattaCent">24.71</strong><span>Cents (சென்ட்)</span></div>
-          <div class="patta-stat"><strong id="pattaGround">4.485</strong><span>Grounds</span></div>
-          <div class="patta-stat"><strong id="pattaSqft">10,764</strong><span>Sq. Feet</span></div>
-        </div>
+        <div id="adderResults" class="results-grid"></div>
       </div>
     </section>
 
-    <!-- TAB 2: PLOT CALCULATOR -->
+    <!-- TAB 2: PLOT + FMB + FENCING / COMPOUND WALL -->
     <section id="tab-plot" class="tab-panel">
       <div class="card">
         <div class="card-title">
-          <span data-i18n="plotCalcTitle">Plot Dimensions Calculator</span>
+          <span data-i18n="plotCalcTitle">Plot &amp; FMB Area Calculator</span>
           <button class="action-btn wa" id="sharePlot" style="font-size:11px;padding:4px 9px;">WhatsApp</button>
         </div>
-        <div class="segmented">
-          <button class="seg-btn active" data-shape="rect" data-i18n="rectPlot">Rectangle (L × W)</button>
-          <button class="seg-btn" data-shape="quad" data-i18n="quadPlot">4-Sided / Diagonal</button>
+        <div class="segmented three">
+          <button class="seg-btn active" data-shape="rect" data-i18n="rectPlot">Rectangle</button>
+          <button class="seg-btn" data-shape="quad" data-i18n="quadPlot">4-Sided</button>
+          <button class="seg-btn" data-shape="fmb" data-i18n="fmbPlot">FMB Offset</button>
         </div>
 
-        <div class="field" style="margin-bottom:10px;">
+        <div class="field" style="margin-bottom:9px;">
           <label for="dimUnit" data-i18n="dimUnit">Dimension Unit</label>
           <div class="select-wrap">
             <select id="dimUnit">
@@ -401,53 +397,164 @@
           </div>
         </div>
 
+        <div id="fmbInputs" style="display:none;">
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Tamil Nadu FMB Chain &amp; Offset: enter G-Line (baseline) length and left/right perpendicular offsets at the midpoint.</p>
+          <div class="input-group three">
+            <div class="field"><label for="fmbBase">G-Line Base</label><input type="number" id="fmbBase" inputmode="decimal" value="100" min="0" step="any" /></div>
+            <div class="field"><label for="fmbLeft">Left Offset</label><input type="number" id="fmbLeft" inputmode="decimal" value="30" min="0" step="any" /></div>
+            <div class="field"><label for="fmbRight">Right Offset</label><input type="number" id="fmbRight" inputmode="decimal" value="25" min="0" step="any" /></div>
+          </div>
+        </div>
+
         <div id="plotWarn" class="warn-box"></div>
         <div class="plot-preview"><svg id="plotSvg" width="248" height="134" viewBox="0 0 248 134"></svg></div>
         <div id="plotResults" class="results-grid"></div>
       </div>
-    </section>
 
-    <!-- TAB 3: RATE & STAMP DUTY -->
-    <section id="tab-rate" class="tab-panel">
+      <!-- COMPOUND WALL & FENCING ESTIMATOR -->
       <div class="card">
         <div class="card-title">
-          <span data-i18n="rateTitle">Land Price &amp; Registration Estimator</span>
-          <button class="action-btn wa" id="shareRate" style="font-size:11px;padding:4px 9px;">WhatsApp</button>
+          <span data-i18n="fenceTitle">Compound Wall &amp; Fencing Estimator</span>
+          <span id="perimBadge" style="font-size:11px;color:var(--muted);text-transform:none;">Perimeter: 200 ft</span>
         </div>
-        <div class="input-group">
-          <div class="field"><label for="rateArea" data-i18n="totalArea">Total Area</label><input type="number" id="rateArea" inputmode="decimal" value="1" min="0" step="any" /></div>
-          <div class="field"><label for="rateAreaUnit" data-i18n="areaUnit">Area Unit</label><div class="select-wrap"><select id="rateAreaUnit"></select></div></div>
+        <div class="segmented">
+          <button class="seg-btn active" data-ftype="wall">Compound Wall</button>
+          <button class="seg-btn" data-ftype="fence">Barbed-Wire Fence</button>
         </div>
-        <div class="input-group">
-          <div class="field"><label for="ratePrice" data-i18n="priceLabel">Price (₹)</label><input type="number" id="ratePrice" inputmode="decimal" value="4500" min="0" step="any" /></div>
-          <div class="field"><label for="ratePriceUnit" data-i18n="perUnit">Per Unit</label><div class="select-wrap"><select id="ratePriceUnit"></select></div></div>
+        <div id="wallInputs" class="input-group three">
+          <div class="field"><label for="wallH">Height (ft)</label><input type="number" id="wallH" value="6" min="0" step="0.5" /></div>
+          <div class="field"><label for="gateW">Gate (ft)</label><input type="number" id="gateW" value="12" min="0" step="1" /></div>
+          <div class="field"><label for="wallRate">₹ / sq ft</label><input type="number" id="wallRate" value="220" min="0" step="10" /></div>
         </div>
-        <div class="input-group" style="margin-bottom:4px;">
-          <div class="field"><label for="stampPct" data-i18n="stampDuty">Stamp Duty (%)</label><input type="number" id="stampPct" inputmode="decimal" value="7" min="0" step="0.1" /></div>
-          <div class="field"><label for="regPct" data-i18n="regFee">Registration Fee (%)</label><input type="number" id="regPct" inputmode="decimal" value="2" min="0" step="0.1" /></div>
+        <div id="fenceInputs" class="input-group three" style="display:none;">
+          <div class="field"><label for="postGap">Post Gap (ft)</label><input type="number" id="postGap" value="8" min="1" step="1" /></div>
+          <div class="field"><label for="postRate">₹ / Post</label><input type="number" id="postRate" value="450" min="0" step="10" /></div>
+          <div class="field"><label for="wireRate">Wire ₹ / ft</label><input type="number" id="wireRate" value="45" min="0" step="5" /></div>
         </div>
-        <div class="preset-row">
-          <button class="preset-btn duty-preset" data-s="7" data-r="2">TN (7%+2%)</button>
-          <button class="preset-btn duty-preset" data-s="5" data-r="1">KA / MH (5%+1%)</button>
-          <button class="preset-btn duty-preset" data-s="8" data-r="2">KL (8%+2%)</button>
-          <button class="preset-btn duty-preset" data-s="0" data-r="0">No Duty (0%)</button>
+        <div id="fenceOut" class="result-row highlight" style="cursor:default;">
+          <div class="unit-meta">
+            <div class="unit-name" id="fenceSummary">Net Wall: 1,128 sq ft</div>
+            <div class="unit-local" id="fenceSub">Perimeter 200 ft − 12 ft gate × 6 ft height</div>
+          </div>
+          <div class="unit-val-box">
+            <div class="unit-val" id="fenceCost">₹2,48,160</div>
+            <div class="copy-hint">Est. Cost</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RATE + COMPARE + UDS -->
+    <section id="tab-rate" class="tab-panel">
+      <div class="segmented three">
+        <button class="seg-btn active" data-rmode="calc" data-i18n="rateCalcTab">Cost &amp; EMI</button>
+        <button class="seg-btn" data-rmode="compare" data-i18n="compareTab">Compare Plots</button>
+        <button class="seg-btn" data-rmode="uds" data-i18n="udsTab">UDS / Flat</button>
+      </div>
+
+      <!-- RATE + GUIDELINE DUTY + EMI -->
+      <div id="rateCalcPanel">
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="rateTitle">Land Price, Guideline Duty &amp; EMI</span>
+            <button class="action-btn primary" id="pngRate" style="font-size:11px;padding:4px 8px;">PNG Card</button>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="rateArea" data-i18n="totalArea">Total Area</label><input type="number" id="rateArea" inputmode="decimal" value="1" min="0" step="any" /></div>
+            <div class="field"><label for="rateAreaUnit" data-i18n="areaUnit">Area Unit</label><div class="select-wrap"><select id="rateAreaUnit"></select></div></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="ratePrice" data-i18n="priceLabel">Sale Rate (₹)</label><input type="number" id="ratePrice" inputmode="decimal" value="4500" min="0" step="any" /></div>
+            <div class="field"><label for="ratePriceUnit" data-i18n="perUnit">Per Unit</label><div class="select-wrap"><select id="ratePriceUnit"></select></div></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="guideRate">Guideline Rate (₹, optional)</label><input type="number" id="guideRate" inputmode="decimal" value="" min="0" step="any" placeholder="Same as sale rate" /></div>
+            <div class="field"><label for="stampPct" data-i18n="stampDuty">Stamp Duty (%)</label><input type="number" id="stampPct" inputmode="decimal" value="7" min="0" step="0.1" /></div>
+          </div>
+          <div class="input-group" style="margin-bottom:4px;">
+            <div class="field"><label for="regPct" data-i18n="regFee">Registration Fee (%)</label><input type="number" id="regPct" inputmode="decimal" value="2" min="0" step="0.1" /></div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:6px;">
+              <button class="action-btn wa" id="shareRate" style="width:100%;height:41px;">WhatsApp</button>
+            </div>
+          </div>
+          <div class="preset-row">
+            <button class="preset-btn duty-preset" data-s="7" data-r="2">TN (7%+2%)</button>
+            <button class="preset-btn duty-preset" data-s="5" data-r="1">KA/MH (5%+1%)</button>
+            <button class="preset-btn duty-preset" data-s="8" data-r="2">KL (8%+2%)</button>
+            <button class="preset-btn duty-preset" data-s="0" data-r="0">No Duty</button>
+          </div>
+        </div>
+
+        <div class="cost-hero">
+          <div class="label" data-i18n="estTotal">Estimated Grand Total (Land + Registration)</div>
+          <div class="big-amt" id="grandTotalShort">₹1.18 Crore</div>
+          <div class="sub-amt" id="grandTotalExact">₹1,17,72,000</div>
+          <div class="gov-badge" id="dutyBasisBadge">Duty calculated on Sale Value</div>
+          <div class="duty-grid">
+            <div class="duty-cell"><strong id="landOnlyExact">₹1,08,00,000</strong><span data-i18n="landVal">Land Value</span></div>
+            <div class="duty-cell"><strong id="stampAmt">₹7,56,000</strong><span id="stampLbl">Stamp (7%)</span></div>
+            <div class="duty-cell"><strong id="regAmt">₹2,16,000</strong><span id="regLbl">Reg (2%)</span></div>
+          </div>
+        </div>
+
+        <!-- HOME LOAN EMI -->
+        <div class="card">
+          <div class="card-title"><span data-i18n="emiTitle">Home / Plot Loan EMI Estimator</span></div>
+          <div class="input-group three">
+            <div class="field"><label for="downPct">Down Pay (%)</label><input type="number" id="downPct" value="20" min="0" max="100" step="5" /></div>
+            <div class="field"><label for="loanRate">Interest (%)</label><input type="number" id="loanRate" value="8.5" min="0" step="0.1" /></div>
+            <div class="field"><label for="loanYrs">Tenure (Yrs)</label><input type="number" id="loanYrs" value="15" min="1" max="30" step="1" /></div>
+          </div>
+          <div class="result-row highlight" style="cursor:default;">
+            <div class="unit-meta">
+              <div class="unit-name">Monthly EMI</div>
+              <div class="unit-local" id="emiLoanMeta">Loan: ₹86,40,000 · Total Interest: ₹66,74,974</div>
+            </div>
+            <div class="unit-val-box">
+              <div class="unit-val" id="emiMonthly">₹85,083</div>
+              <div class="copy-hint">/month</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span data-i18n="rateBreak">Equivalent Rate Breakdown</span></div>
+          <div id="rateBreakdown" class="results-grid"></div>
         </div>
       </div>
 
-      <div class="cost-hero">
-        <div class="label" data-i18n="estTotal">Estimated Grand Total (Land + Registration)</div>
-        <div class="big-amt" id="grandTotalShort">₹1.18 Crore</div>
-        <div class="sub-amt" id="grandTotalExact">₹1,17,72,000</div>
-        <div class="duty-grid">
-          <div class="duty-cell"><strong id="landOnlyExact">₹1,08,00,000</strong><span data-i18n="landVal">Land Value</span></div>
-          <div class="duty-cell"><strong id="stampAmt">₹7,56,000</strong><span id="stampLbl">Stamp (7%)</span></div>
-          <div class="duty-cell"><strong id="regAmt">₹2,16,000</strong><span id="regLbl">Reg (2%)</span></div>
+      <!-- PLOT COMPARATOR -->
+      <div id="rateComparePanel" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span data-i18n="cmpTitle">Plot A vs. Plot B Comparator</span></div>
+          <div class="input-group">
+            <div class="field"><label for="cmpName">Plot Name / Area</label><input type="text" id="cmpName" placeholder="e.g. OMR Plot A" /></div>
+            <div class="field"><label for="cmpFacing">Facing &amp; Road</label><input type="text" id="cmpFacing" placeholder="North · 30 ft" /></div>
+          </div>
+          <div class="input-group three">
+            <div class="field"><label for="cmpArea">Area</label><input type="number" id="cmpArea" value="1200" min="0" step="any" /></div>
+            <div class="field"><label for="cmpUnit">Unit</label><div class="select-wrap"><select id="cmpUnit"></select></div></div>
+            <div class="field"><label for="cmpPrice">₹ / sq ft</label><input type="number" id="cmpPrice" value="4200" min="0" step="any" /></div>
+          </div>
+          <button class="action-btn primary" id="addCmpBtn" style="width:100%;padding:10px;">+ Add Plot to Compare</button>
+          <div id="cmpList" class="cmp-grid"></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span data-i18n="rateBreak">Equivalent Rate Breakdown</span></div>
-        <div id="rateBreakdown" class="results-grid"></div>
+      <!-- UDS & CARPET AREA CHECKER -->
+      <div id="rateUdsPanel" style="display:none;">
+        <div class="card">
+          <div class="card-title"><span data-i18n="udsTitle">Apartment UDS &amp; Carpet Area Checker</span></div>
+          <div class="input-group">
+            <div class="field"><label for="udsSba">Super Built-up (sq ft)</label><input type="number" id="udsSba" value="1200" min="0" step="any" /></div>
+            <div class="field"><label for="udsCarpet">Carpet Area (sq ft)</label><input type="number" id="udsCarpet" value="880" min="0" step="any" /></div>
+          </div>
+          <div class="input-group">
+            <div class="field"><label for="udsLand">UDS Land Share (sq ft)</label><input type="number" id="udsLand" value="450" min="0" step="any" /></div>
+            <div class="field"><label for="udsTotal">Total Flat Price (₹)</label><input type="number" id="udsTotal" value="8400000" min="0" step="any" /></div>
+          </div>
+          <div id="udsResults" class="results-grid"></div>
+        </div>
       </div>
     </section>
 
@@ -458,11 +565,9 @@
           <span data-i18n="mapTitle">Map Plot Measurer (Online)</span>
           <span style="font-size:11px;color:var(--muted);text-transform:none;" id="mapPointCount">0 points</span>
         </div>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" data-i18n="mapHint">Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds &amp; Ares.</p>
-        <div id="mapCanvas">
-          <div class="map-offline" id="mapStatus">Loading OpenStreetMap... (Requires internet; all other tabs work 100% offline)</div>
-        </div>
-        <div class="preset-row" style="margin-top:10px;">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:9px;" data-i18n="mapHint">Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds &amp; Ares.</p>
+        <div id="mapCanvas"><div class="map-offline" id="mapStatus">Loading OpenStreetMap... (Requires internet; all other tabs work 100% offline)</div></div>
+        <div class="preset-row" style="margin-top:9px;">
           <button class="action-btn clear" id="mapUndo" data-i18n="undo">Undo Point</button>
           <button class="action-btn clear" id="mapClear" data-i18n="clear">Clear</button>
           <button class="action-btn ml-auto" id="mapLocate" data-i18n="myLoc">My Location</button>
@@ -471,8 +576,24 @@
       <div id="mapResults" class="results-grid"></div>
     </section>
 
-    <!-- TAB 5: GUIDE & HISTORY -->
+    <!-- TAB 5: GUIDE, OFFICIAL TN PORTALS & HISTORY -->
     <section id="tab-guide" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span data-i18n="portalsTitle">Official Tamil Nadu Land Portals</span></div>
+        <a class="portal-link" href="https://eservices.tn.gov.in/" target="_blank" rel="noopener">
+          <div><strong>TN e-Services (Patta · Chitta · FMB · TSLR)</strong><span>eservices.tn.gov.in — Free revenue &amp; FMB lookup</span></div>
+          <span>↗</span>
+        </a>
+        <a class="portal-link" href="https://tnreginet.gov.in/" target="_blank" rel="noopener">
+          <div><strong>TNREGINET (Guideline Value &amp; EC Search)</strong><span>tnreginet.gov.in — Official registration &amp; EC portal</span></div>
+          <span>↗</span>
+        </a>
+        <a class="portal-link" href="https://tamilnilam.tn.gov.in/citizen" target="_blank" rel="noopener">
+          <div><strong>Tamil Nilam Citizen Portal (Patta Transfer)</strong><span>tamilnilam.tn.gov.in — Online patta mutation</span></div>
+          <span>↗</span>
+        </a>
+      </div>
+
       <div class="card">
         <div class="card-title">
           <span data-i18n="savedConv">Saved Conversions (Tap to Reload)</span>
@@ -500,9 +621,6 @@
             <tr><td><strong>1 Katha</strong> (WB)</td><td>720 sq ft · 16 Chatak</td></tr>
           </tbody>
         </table>
-        <div class="note-box">
-          <strong>Note:</strong> Switch Kuzhi (144 vs 145.2 sq ft) and Bigha state variants directly inside the <strong>Convert</strong> tab. Stamp duty defaults to Tamil Nadu (7% + 2%) and can be adjusted for any Indian state.
-        </div>
       </div>
     </section>
   </main>
@@ -536,46 +654,53 @@
 <script>
   const I18N = {
     en: {
-      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Land Units · v1.1',
+      appTitle: 'Nilam Land Converter', appSub: 'Tamil Nadu & Indian Real Estate Suite · v2.0',
+      singleMode: 'Single Converter', multiMode: 'Multi-Unit / Survey (+/−)',
       regTN: 'Tamil Nadu', regSouth: 'South India', regNorth: 'North India', regEast: 'East India', regAll: 'All Units',
       enterMeas: 'Enter Measurement', areaValue: 'Area Value', fromUnit: 'From Unit',
       clear: 'Clear', save: 'Save', kuzhiStd: 'Kuzhi Standard', bighaStd: 'Bigha State',
-      pattaTitle: 'Patta / Chitta Decoder (Hectare · Are)',
-      plotCalcTitle: 'Plot Dimensions Calculator', rectPlot: 'Rectangle (L × W)', quadPlot: '4-Sided / Diagonal',
+      pattaTitle: 'Patta / Chitta Decoder (Hectare · Are)', adderTitle: 'Combine Mixed Units / Survey Nos.',
+      plotCalcTitle: 'Plot & FMB Area Calculator', rectPlot: 'Rectangle', quadPlot: '4-Sided', fmbPlot: 'FMB Offset',
       dimUnit: 'Dimension Unit', length: 'Length', width: 'Width',
-      diagLabel: "Optional Diagonal (NW → SE) for Exact Heron's Formula",
-      rateTitle: 'Land Price & Registration Estimator', totalArea: 'Total Area', areaUnit: 'Area Unit',
-      priceLabel: 'Price (₹)', perUnit: 'Per Unit', stampDuty: 'Stamp Duty (%)', regFee: 'Registration Fee (%)',
-      estTotal: 'Estimated Grand Total (Land + Registration)', landVal: 'Land Value', rateBreak: 'Equivalent Rate Breakdown',
+      diagLabel: "Optional Diagonal (NW → SE) for Exact Heron's Formula", fenceTitle: 'Compound Wall & Fencing Estimator',
+      rateCalcTab: 'Cost & EMI', compareTab: 'Compare Plots', udsTab: 'UDS / Flat',
+      rateTitle: 'Land Price, Guideline Duty & EMI', totalArea: 'Total Area', areaUnit: 'Area Unit',
+      priceLabel: 'Sale Rate (₹)', perUnit: 'Per Unit', stampDuty: 'Stamp Duty (%)', regFee: 'Registration Fee (%)',
+      estTotal: 'Estimated Grand Total (Land + Registration)', landVal: 'Land Value', emiTitle: 'Home / Plot Loan EMI Estimator',
+      rateBreak: 'Equivalent Rate Breakdown', cmpTitle: 'Plot A vs. Plot B Comparator', udsTitle: 'Apartment UDS & Carpet Area Checker',
       mapTitle: 'Map Plot Measurer (Online)', mapHint: 'Tap plot corners on the map to measure boundary area in Sq Ft, Cents, Grounds & Ares.',
-      undo: 'Undo Point', myLoc: 'My Location',
+      undo: 'Undo Point', myLoc: 'My Location', portalsTitle: 'Official Tamil Nadu Land Portals',
       savedConv: 'Saved Conversions (Tap to Reload)', clearAll: 'Clear All', refTitle: 'Tamil Nadu & Indian Quick Reference',
       navConvert: 'Convert', navPlot: 'Plot', navRate: 'Rate ₹', navMap: 'Map', navGuide: 'Guide'
     },
     ta: {
-      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v1.1',
+      appTitle: 'நிலம் அளவை மாற்றி', appSub: 'தமிழ்நாடு & இந்திய நில அளவுகள் · v2.0',
+      singleMode: 'ஒற்றை அளவு', multiMode: 'பல அளவு கூட்டல் (+/−)',
       regTN: 'தமிழ்நாடு', regSouth: 'தென்னிந்தியா', regNorth: 'வட இந்தியா', regEast: 'கிழக்கு இந்தியா', regAll: 'அனைத்தும்',
       enterMeas: 'நில அளவை உள்ளிடவும்', areaValue: 'பரப்பளவு மதிப்பு', fromUnit: 'அலகு தேர்வு',
       clear: 'அழி', save: 'சேமி', kuzhiStd: 'குழி அளவு', bighaStd: 'பிகா மாநிலம்',
-      pattaTitle: 'பட்டா / சிட்டா மாற்றி (ஹெக்டேர் · ஏர்)',
-      plotCalcTitle: 'மனை அளவு கணக்கிடுதல்', rectPlot: 'செவ்வகம் (நீ × அ)', quadPlot: '4-பக்கம் / மூலைவிட்டம்',
+      pattaTitle: 'பட்டா / சிட்டா மாற்றி (ஹெக்டேர் · ஏர்)', adderTitle: 'பல அலகு / சர்வே எண் கூட்டல்',
+      plotCalcTitle: 'மனை & FMB அளவு கணக்கிடுதல்', rectPlot: 'செவ்வகம்', quadPlot: '4-பக்கம்', fmbPlot: 'FMB அளவு',
       dimUnit: 'நீள அலகு', length: 'நீளம்', width: 'அகலம்',
-      diagLabel: 'மூலைவிட்டம் (விருப்பம் — துல்லிய பரப்பளவுக்கு)',
-      rateTitle: 'நில மதிப்பு & பத்திரப்பதிவு கட்டணம்', totalArea: 'மொத்த பரப்பு', areaUnit: 'பரப்பு அலகு',
-      priceLabel: 'விலை (₹)', perUnit: 'ஒரு அலகுக்கு', stampDuty: 'முத்திரைத்தாள் (%)', regFee: 'பதிவு கட்டணம் (%)',
-      estTotal: 'மொத்த மதிப்பு (நிலம் + பத்திரப்பதிவு)', landVal: 'நில மதிப்பு', rateBreak: 'அலகு வாரியான விலை',
+      diagLabel: 'மூலைவிட்டம் (விருப்பம் — துல்லிய பரப்பளவுக்கு)', fenceTitle: 'காம்பவுண்ட் சுவர் & வேலி மதிப்பீடு',
+      rateCalcTab: 'விலை & EMI', compareTab: 'மனை ஒப்பீடு', udsTab: 'UDS / பிளாட்',
+      rateTitle: 'நில மதிப்பு, வழிகாட்டி & EMI', totalArea: 'மொத்த பரப்பு', areaUnit: 'பரப்பு அலகு',
+      priceLabel: 'விற்பனை விலை (₹)', perUnit: 'ஒரு அலகுக்கு', stampDuty: 'முத்திரைத்தாள் (%)', regFee: 'பதிவு கட்டணம் (%)',
+      estTotal: 'மொத்த மதிப்பு (நிலம் + பத்திரப்பதிவு)', landVal: 'நில மதிப்பு', emiTitle: 'வீட்டு / நில கடன் EMI கணக்கீடு',
+      rateBreak: 'அலகு வாரியான விலை', cmpTitle: 'மனை A மற்றும் மனை B ஒப்பீடு', udsTitle: 'அபார்ட்மெண்ட் UDS & கார்பெட் அளவு',
       mapTitle: 'வரைபட நில அளவி (இணையம்)', mapHint: 'மனை மூலைகளை வரைபடத்தில் தொட்டு பரப்பளவை கணக்கிடவும்.',
-      undo: 'பின்செல்', myLoc: 'என் இடம்',
+      undo: 'பின்செல்', myLoc: 'என் இடம்', portalsTitle: 'தமிழ்நாடு அரசு நில இணையதளங்கள்',
       savedConv: 'சேமித்தவை (மீண்டும் திறக்க தொடவும்)', clearAll: 'அனைத்தும் அழி', refTitle: 'தமிழ்நாடு நில அளவு அட்டவணை',
       navConvert: 'மாற்று', navPlot: 'மனை', navRate: 'விலை ₹', navMap: 'வரைபடம்', navGuide: 'வழிகாட்டி'
     }
   };
 
-  let currentLang = 'en';
-  let activeRegion = 'tn';
-  let plotShape = 'rect';
-  let kuzhiSqft = 144;
-  let bighaSqft = 27225;
+  let currentLang = 'en', activeRegion = 'tn', plotShape = 'rect', fenceType = 'wall';
+  let kuzhiSqft = 144, bighaSqft = 27225, lastPlotPerimeterFt = 200;
+  let adderItems = [
+    { sign: 1, val: 1, unit: 'acre' },
+    { sign: 1, val: 25, unit: 'cent' }
+  ];
 
   const BASE_UNITS = [
     { id: 'sqft',    name: 'Square Feet',   short: 'sq ft',  local: 'சதுர அடி',          sqft: 1,                  regions: ['tn','south','north','east','all'], highlight: true },
@@ -613,39 +738,32 @@
   }
   const unitById = id => getUnits().find(u => u.id === id);
 
-  // Safe non-negative numeric parser (fixes negative input bug!)
   function parsePos(val) {
     const n = parseFloat(val);
-    if (!isFinite(n) || isNaN(n) || n < 0) return 0;
-    return n;
+    return (!isFinite(n) || isNaN(n) || n < 0) ? 0 : n;
   }
 
   function fmtNum(n) {
     if (!isFinite(n) || isNaN(n) || n <= 0) return '0';
-    let decimals = 4;
-    if (n >= 1000) decimals = 2;
-    else if (n >= 100) decimals = 3;
-    else if (n < 0.001) decimals = 6;
-    const rounded = Number(n.toFixed(decimals));
-    try { return rounded.toLocaleString('en-IN', { maximumFractionDigits: decimals }); }
-    catch (e) { return String(rounded); }
+    let d = 4;
+    if (n >= 1000) d = 2; else if (n >= 100) d = 3; else if (n < 0.001) d = 6;
+    const r = Number(n.toFixed(d));
+    try { return r.toLocaleString('en-IN', { maximumFractionDigits: d }); } catch (e) { return String(r); }
   }
 
-  function fmtINR(amount) {
-    if (!isFinite(amount) || isNaN(amount) || amount <= 0) return '₹0';
-    try { return '₹' + Math.round(amount).toLocaleString('en-IN'); }
-    catch (e) { return '₹' + Math.round(amount); }
+  function fmtINR(a) {
+    if (!isFinite(a) || isNaN(a) || a <= 0) return '₹0';
+    try { return '₹' + Math.round(a).toLocaleString('en-IN'); } catch (e) { return '₹' + Math.round(a); }
   }
 
-  function fmtINRShort(amount) {
-    if (!isFinite(amount) || isNaN(amount) || amount <= 0) return '₹0';
-    if (amount >= 1e7) return '₹' + (amount / 1e7).toFixed(2) + ' Crore';
-    if (amount >= 1e5) return '₹' + (amount / 1e5).toFixed(2) + ' Lakh';
-    if (amount >= 1e3) return '₹' + (amount / 1e3).toFixed(2) + ' Thousand';
-    return fmtINR(amount);
+  function fmtINRShort(a) {
+    if (!isFinite(a) || isNaN(a) || a <= 0) return '₹0';
+    if (a >= 1e7) return '₹' + (a / 1e7).toFixed(2) + ' Crore';
+    if (a >= 1e5) return '₹' + (a / 1e5).toFixed(2) + ' Lakh';
+    if (a >= 1e3) return '₹' + (a / 1e3).toFixed(2) + ' Thousand';
+    return fmtINR(a);
   }
 
-  // Heron's formula for triangle area
   function heronArea(a, b, c) {
     if (a <= 0 || b <= 0 || c <= 0) return null;
     if (a + b <= c || a + c <= b || b + c <= a) return null;
@@ -653,21 +771,59 @@
     return Math.sqrt(s * (s - a) * (s - b) * (s - c));
   }
 
-  // Geodesic polygon area in sq meters (for Map measurer)
+  // FMB Chain & Offset area: two triangles sharing G-Line baseline B with altitudes hLeft & hRight
+  function fmbOffsetArea(base, leftOff, rightOff) {
+    if (base <= 0) return 0;
+    return 0.5 * base * (leftOff + rightOff);
+  }
+
+  // EMI calculation: P * r * (1+r)^n / ((1+r)^n - 1)
+  function calcEMI(principal, annualRatePct, years) {
+    if (principal <= 0 || years <= 0) return { emi: 0, totalInt: 0, totalPay: 0 };
+    const n = Math.round(years * 12);
+    if (annualRatePct <= 0) return { emi: principal / n, totalInt: 0, totalPay: principal };
+    const r = (annualRatePct / 12) / 100;
+    const pow = Math.pow(1 + r, n);
+    const emi = principal * r * pow / (pow - 1);
+    const totalPay = emi * n;
+    return { emi, totalInt: Math.max(0, totalPay - principal), totalPay };
+  }
+
   function geodesicAreaSqm(latlngs) {
     if (!latlngs || latlngs.length < 3) return 0;
     const R = 6378137;
     let total = 0;
     for (let i = 0; i < latlngs.length; i++) {
-      const p1 = latlngs[i];
-      const p2 = latlngs[(i + 1) % latlngs.length];
-      const lon1 = p1.lng * Math.PI / 180;
-      const lon2 = p2.lng * Math.PI / 180;
-      const lat1 = p1.lat * Math.PI / 180;
-      const lat2 = p2.lat * Math.PI / 180;
-      total += (lon2 - lon1) * (2 + Math.sin(lat1) + Math.sin(lat2));
+      const p1 = latlngs[i], p2 = latlngs[(i + 1) % latlngs.length];
+      total += ((p2.lng - p1.lng) * Math.PI / 180) * (2 + Math.sin(p1.lat * Math.PI / 180) + Math.sin(p2.lat * Math.PI / 180));
     }
     return Math.abs(total * R * R / 2);
+  }
+
+  // Voice parser: extracts number + unit from spoken English or Tamil
+  function parseVoiceCommand(transcript) {
+    const t = String(transcript || '').toLowerCase();
+    const numMatch = t.match(/(\d+(?:\.\d+)?)/);
+    if (!numMatch) return null;
+    const val = parseFloat(numMatch[1]);
+    const map = [
+      ['ground', ['ground', 'கிரவுண்ட்']],
+      ['cent',   ['cent', 'சென்ட்']],
+      ['acre',   ['acre', 'ஏக்கர்']],
+      ['hectare',['hectare', 'ஹெக்டேர்']],
+      ['are',    ['are', 'ஏர்']],
+      ['kuzhi',  ['kuzhi', 'குழி']],
+      ['maa',    ['maa', 'மா']],
+      ['veli',   ['veli', 'வேலி']],
+      ['sqft',   ['sq ft', 'square feet', 'feet', 'சதுர அடி']],
+      ['sqm',    ['sq m', 'square meter', 'meter', 'சதுர மீட்டர்']],
+      ['guntha', ['guntha', 'gunta']],
+      ['bigha',  ['bigha']]
+    ];
+    for (const [id, keys] of map) {
+      if (keys.some(k => t.includes(k))) return { val, unit: id };
+    }
+    return { val, unit: null };
   }
 
   let toastTimer = null;
@@ -677,35 +833,87 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
   }
 
   function copyValue(text) {
     if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
-      window.AndroidBridge.copyText(text);
-      return;
+      window.AndroidBridge.copyText(text); return;
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast('Copied: ' + text)).catch(() => showToast(text));
-    } else {
-      showToast(text);
-    }
+    } else showToast(text);
   }
 
   function shareWhatsApp(text) {
-    const url = 'https://wa.me/?text=' + encodeURIComponent(text);
-    if (typeof window.open === 'function') {
-      window.open(url, '_blank');
-    }
+    if (typeof window.open === 'function') window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
     copyValue(text);
+  }
+
+  // Branded PNG Quote Card Generator (Client-Side HTML5 Canvas)
+  function exportQuotePNG(title, subtitle, rows) {
+    const c = document.createElement('canvas');
+    c.width = 800; c.height = 500;
+    const ctx = c.getContext('2d');
+    if (!ctx) return showToast('Canvas unavailable');
+
+    // Emerald background
+    ctx.fillStyle = '#1B4332';
+    ctx.fillRect(0, 0, 800, 500);
+    // Inner card
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(28, 108, 744, 336);
+
+    // Header text
+    ctx.fillStyle = '#E9C46A';
+    ctx.font = 'bold 28px sans-serif';
+    ctx.fillText('NILAM LAND CONVERTER', 32, 52);
+    ctx.fillStyle = '#D7EAE0';
+    ctx.font = '18px sans-serif';
+    ctx.fillText(subtitle, 32, 84);
+
+    // Title
+    ctx.fillStyle = '#1B4332';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(title, 52, 152);
+
+    // Divider
+    ctx.strokeStyle = '#DCE5DF';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(52, 170); ctx.lineTo(748, 170); ctx.stroke();
+
+    // Rows
+    let y = 212;
+    rows.slice(0, 6).forEach(([k, v]) => {
+      ctx.fillStyle = '#5C6F65';
+      ctx.font = '600 20px sans-serif';
+      ctx.fillText(k, 52, y);
+      ctx.fillStyle = '#16231C';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(v, 748, y);
+      ctx.textAlign = 'left';
+      y += 40;
+    });
+
+    // Footer
+    ctx.fillStyle = '#C7DFD1';
+    ctx.font = '14px sans-serif';
+    ctx.fillText('Generated offline via Nilam Land Converter · tamilvanank.github.io/nilam-land-converter', 32, 476);
+
+    const a = document.createElement('a');
+    a.download = 'nilam-land-quote.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    showToast('Saved PNG Quote Card');
   }
 
   function applyLanguage(lang) {
     currentLang = lang;
     const dict = I18N[lang] || I18N.en;
     document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
     });
     const btn = document.getElementById('langToggle');
     if (btn) btn.textContent = lang === 'en' ? 'தமிழ்' : 'EN';
@@ -726,13 +934,14 @@
   }
 
   function populateRateDropdowns() {
-    const areaSel = document.getElementById('rateAreaUnit');
-    const priceSel = document.getElementById('ratePriceUnit');
     const html = getUnits().map(u => `<option value="${u.id}">${u.name} (${u.short})</option>`).join('');
-    areaSel.innerHTML = html;
-    priceSel.innerHTML = html;
-    areaSel.value = 'ground';
-    priceSel.value = 'sqft';
+    ['rateAreaUnit', 'ratePriceUnit', 'cmpUnit'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    });
+    document.getElementById('rateAreaUnit').value = 'ground';
+    document.getElementById('ratePriceUnit').value = 'sqft';
+    document.getElementById('cmpUnit').value = 'sqft';
   }
 
   function renderConversions() {
@@ -741,23 +950,66 @@
     const totalSqft = val * fromUnit.sqft;
     const list = getUnits().filter(u => u.regions.includes(activeRegion));
     const container = document.getElementById('resultsContainer');
-
     container.innerHTML = list.map(u => {
       const formatted = fmtNum(totalSqft / u.sqft);
-      const copyStr = `${formatted} ${u.short}`;
       return `
-        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${copyStr}">
-          <div class="unit-meta">
-            <div class="unit-name">${u.name}</div>
-            <div class="unit-local">${u.local}</div>
-          </div>
-          <div class="unit-val-box">
-            <div class="unit-val">${formatted}</div>
-            <div class="copy-hint">${u.short} · tap to copy</div>
-          </div>
+        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${formatted} ${u.short}">
+          <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${formatted}</div><div class="copy-hint">${u.short} · copy</div></div>
         </div>`;
     }).join('');
     container.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
+  }
+
+  // Multi-Unit / Survey Adder
+  function renderAdder() {
+    const units = getUnits();
+    const wrap = document.getElementById('adderRows');
+    wrap.innerHTML = adderItems.map((it, idx) => `
+      <div class="adder-row">
+        <button class="sign-btn ${it.sign < 0 ? 'neg' : ''}" data-sign="${idx}">${it.sign < 0 ? '−' : '+'}</button>
+        <input type="number" class="adder-val" data-idx="${idx}" value="${it.val}" min="0" step="any" />
+        <div class="select-wrap">
+          <select class="adder-unit" data-idx="${idx}">
+            ${units.map(u => `<option value="${u.id}" ${u.id === it.unit ? 'selected' : ''}>${u.name}</option>`).join('')}
+          </select>
+        </div>
+        <button class="del-btn" data-adel="${idx}">✕</button>
+      </div>`).join('');
+
+    wrap.querySelectorAll('.sign-btn').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.sign); adderItems[i].sign *= -1; renderAdder();
+    }));
+    wrap.querySelectorAll('.adder-val').forEach(inp => inp.addEventListener('input', () => {
+      adderItems[Number(inp.dataset.idx)].val = parsePos(inp.value); renderAdderTotals();
+    }));
+    wrap.querySelectorAll('.adder-unit').forEach(sel => sel.addEventListener('change', () => {
+      adderItems[Number(sel.dataset.idx)].unit = sel.value; renderAdderTotals();
+    }));
+    wrap.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => {
+      if (adderItems.length > 1) { adderItems.splice(Number(b.dataset.adel), 1); renderAdder(); }
+    }));
+    renderAdderTotals();
+  }
+
+  function renderAdderTotals() {
+    const rawSqft = adderItems.reduce((acc, it) => {
+      const u = unitById(it.unit) || getUnits()[0];
+      return acc + it.sign * parsePos(it.val) * u.sqft;
+    }, 0);
+    const totalSqft = Math.max(0, rawSqft);
+    const ids = ['sqft', 'cent', 'ground', 'kuzhi', 'are', 'acre', 'hectare'];
+    const out = document.getElementById('adderResults');
+    out.innerHTML = ids.map(id => {
+      const u = unitById(id);
+      const val = fmtNum(totalSqft / u.sqft);
+      return `
+        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${val} ${u.short}">
+          <div class="unit-meta"><div class="unit-name">Total ${u.name}</div><div class="unit-local">${u.local}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
+        </div>`;
+    }).join('');
+    out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
 
   function renderPatta() {
@@ -774,29 +1026,27 @@
     const toFt = { ft: 1, m: 3.280839895, yd: 3, link: 0.66 }[unit] || 1;
     const unitLbl = { ft: 'ft', m: 'm', yd: 'yd', link: 'lk' }[unit];
     const warnEl = document.getElementById('plotWarn');
-    warnEl.style.display = 'none';
-    warnEl.textContent = '';
+    warnEl.style.display = 'none'; warnEl.textContent = '';
 
-    let areaSqft = 0;
-    let modeNote = '';
-    let svgHtml = '';
+    let areaSqft = 0, perimFt = 0, svgHtml = '';
 
     if (plotShape === 'rect') {
       const l = parsePos(document.getElementById('dimL').value);
       const w = parsePos(document.getElementById('dimW').value);
       areaSqft = (l * toFt) * (w * toFt);
+      perimFt = 2 * ((l + w) * toFt);
       svgHtml = `
         <rect x="44" y="24" width="160" height="82" rx="4" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
         <text x="124" y="17" text-anchor="middle" font-size="12" font-weight="700" fill="#1B4332">${l} ${unitLbl}</text>
         <text x="210" y="69" text-anchor="start" font-size="11.5" font-weight="700" fill="#1B4332">${w} ${unitLbl}</text>
         <text x="124" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#2D6A4F">${fmtNum(areaSqft)} sq ft</text>`;
-    } else {
-      const n = parsePos(document.getElementById('dimN').value);
-      const s = parsePos(document.getElementById('dimS').value);
-      const e = parsePos(document.getElementById('dimE').value);
-      const w = parsePos(document.getElementById('dimW2').value);
+    } else if (plotShape === 'quad') {
+      const n = parsePos(document.getElementById('dimN').value), s = parsePos(document.getElementById('dimS').value);
+      const e = parsePos(document.getElementById('dimE').value), w = parsePos(document.getElementById('dimW2').value);
       const diagRaw = document.getElementById('dimDiag').value.trim();
       const diag = diagRaw !== '' ? parsePos(diagRaw) : 0;
+      perimFt = (n + s + e + w) * toFt;
+      let modeNote = 'Surveyor Avg';
 
       if (diag > 0) {
         const t1 = heronArea(n * toFt, e * toFt, diag * toFt);
@@ -804,14 +1054,10 @@
         if (t1 === null || t2 === null) {
           warnEl.textContent = 'Diagonal is geometrically impossible for those side lengths (triangle inequality failed). Showing 0.';
           warnEl.style.display = 'block';
-          areaSqft = 0;
-        } else {
-          areaSqft = t1 + t2;
-          modeNote = 'Exact (Heron)';
-        }
+          areaSqft = 0; modeNote = 'Invalid Diag';
+        } else { areaSqft = t1 + t2; modeNote = 'Exact (Heron)'; }
       } else {
         areaSqft = (((n + s) / 2) * toFt) * (((e + w) / 2) * toFt);
-        modeNote = 'Surveyor Avg';
       }
 
       svgHtml = `
@@ -823,37 +1069,86 @@
         <text x="38" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#1B4332">W:${w}</text>
         <text x="120" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">${fmtNum(areaSqft)} sq ft</text>
         <text x="120" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#5C6F65">${modeNote}</text>`;
+    } else {
+      // FMB Chain & Offset
+      const b = parsePos(document.getElementById('fmbBase').value) * toFt;
+      const lOff = parsePos(document.getElementById('fmbLeft').value) * toFt;
+      const rOff = parsePos(document.getElementById('fmbRight').value) * toFt;
+      areaSqft = fmbOffsetArea(b, lOff, rOff);
+      const halfB = b / 2;
+      perimFt = 2 * Math.hypot(halfB, lOff) + 2 * Math.hypot(halfB, rOff);
+      svgHtml = `
+        <polygon points="36,68 124,20 212,68 124,114" fill="#E8F3EC" stroke="#1B4332" stroke-width="2.5"/>
+        <line x1="36" y1="68" x2="212" y2="68" stroke="#D4A338" stroke-width="2" stroke-dasharray="5,4"/>
+        <line x1="124" y1="20" x2="124" y2="114" stroke="#52B788" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <text x="124" y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#1B4332">L-Off: ${fmtNum(lOff/toFt)} ${unitLbl}</text>
+        <text x="124" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#1B4332">R-Off: ${fmtNum(rOff/toFt)} ${unitLbl}</text>
+        <text x="124" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B4332">${fmtNum(areaSqft)} sq ft (FMB)</text>`;
     }
+
+    lastPlotPerimeterFt = perimFt;
     document.getElementById('plotSvg').innerHTML = svgHtml;
+    document.getElementById('perimBadge').textContent = `Perimeter: ${fmtNum(perimFt)} ft`;
 
     const showIds = ['sqft', 'cent', 'ground', 'kuzhi', 'are', 'acre', 'sqm'];
     const out = document.getElementById('plotResults');
     out.innerHTML = showIds.map(id => {
       const u = unitById(id);
       const val = fmtNum(areaSqft / u.sqft);
-      const copyStr = `${val} ${u.short}`;
       return `
-        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${copyStr}">
+        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${val} ${u.short}">
           <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
           <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
         </div>`;
     }).join('');
     out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
+    renderFence();
+  }
+
+  function renderFence() {
+    const p = lastPlotPerimeterFt;
+    if (fenceType === 'wall') {
+      const h = parsePos(document.getElementById('wallH').value);
+      const g = parsePos(document.getElementById('gateW').value);
+      const r = parsePos(document.getElementById('wallRate').value);
+      const netLen = Math.max(0, p - g);
+      const wallSqft = netLen * h;
+      const cost = wallSqft * r;
+      document.getElementById('fenceSummary').textContent = `Net Wall: ${fmtNum(wallSqft)} sq ft`;
+      document.getElementById('fenceSub').textContent = `${fmtNum(netLen)} ft net length × ${h} ft height`;
+      document.getElementById('fenceCost').textContent = fmtINR(cost);
+    } else {
+      const gap = Math.max(1, parsePos(document.getElementById('postGap').value) || 8);
+      const pr = parsePos(document.getElementById('postRate').value);
+      const wr = parsePos(document.getElementById('wireRate').value);
+      const posts = p > 0 ? Math.ceil(p / gap) : 0;
+      const cost = posts * pr + p * wr;
+      document.getElementById('fenceSummary').textContent = `${posts} Fence Posts + ${fmtNum(p)} ft Wire`;
+      document.getElementById('fenceSub').textContent = `Posts @ ${gap} ft spacing (${fmtINR(posts * pr)}) + Wire (${fmtINR(p * wr)})`;
+      document.getElementById('fenceCost').textContent = fmtINR(cost);
+    }
   }
 
   function renderRate() {
     const areaVal = parsePos(document.getElementById('rateArea').value);
     const areaUnit = unitById(document.getElementById('rateAreaUnit').value) || unitById('ground');
-    const priceVal = parsePos(document.getElementById('ratePrice').value);
+    const salePriceVal = parsePos(document.getElementById('ratePrice').value);
     const priceUnit = unitById(document.getElementById('ratePriceUnit').value) || unitById('sqft');
+    const guideRaw = document.getElementById('guideRate').value.trim();
+    const guidePriceVal = guideRaw !== '' ? parsePos(guideRaw) : 0;
     const stampPct = parsePos(document.getElementById('stampPct').value);
     const regPct = parsePos(document.getElementById('regPct').value);
 
     const totalSqft = areaVal * areaUnit.sqft;
-    const pricePerSqft = priceVal / priceUnit.sqft;
-    const landCost = totalSqft * pricePerSqft;
-    const stampCost = landCost * (stampPct / 100);
-    const regCost = landCost * (regPct / 100);
+    const salePerSqft = salePriceVal / priceUnit.sqft;
+    const landCost = totalSqft * salePerSqft;
+    const guideCost = guidePriceVal > 0 ? totalSqft * (guidePriceVal / priceUnit.sqft) : 0;
+
+    // TN Legal Rule: Duty applies on higher of Sale Value or Guideline Value
+    const taxableBase = Math.max(landCost, guideCost);
+    const govByGuide = guideCost > landCost;
+    const stampCost = taxableBase * (stampPct / 100);
+    const regCost = taxableBase * (regPct / 100);
     const grandTotal = landCost + stampCost + regCost;
 
     document.getElementById('grandTotalShort').textContent = fmtINRShort(grandTotal);
@@ -863,54 +1158,119 @@
     document.getElementById('regAmt').textContent = fmtINR(regCost);
     document.getElementById('stampLbl').textContent = `Stamp (${stampPct}%)`;
     document.getElementById('regLbl').textContent = `Reg (${regPct}%)`;
+    document.getElementById('dutyBasisBadge').textContent = govByGuide
+      ? `Duty on Guideline Value (${fmtINR(guideCost)})`
+      : `Duty on Sale Value (${fmtINR(landCost)})`;
+
+    // EMI Calculation on Land Cost
+    const downPct = Math.min(100, parsePos(document.getElementById('downPct').value));
+    const loanRate = parsePos(document.getElementById('loanRate').value);
+    const loanYrs = Math.max(1, parsePos(document.getElementById('loanYrs').value) || 15);
+    const principal = landCost * (1 - downPct / 100);
+    const emiRes = calcEMI(principal, loanRate, loanYrs);
+    document.getElementById('emiMonthly').textContent = fmtINR(emiRes.emi);
+    document.getElementById('emiLoanMeta').textContent = `Loan: ${fmtINR(principal)} · Interest: ${fmtINR(emiRes.totalInt)}`;
 
     const rateIds = ['sqft', 'cent', 'ground', 'sqm', 'sqyd', 'acre'];
     const out = document.getElementById('rateBreakdown');
     out.innerHTML = rateIds.map(id => {
       const u = unitById(id);
-      const rateForUnit = pricePerSqft * u.sqft;
-      const formatted = fmtINR(rateForUnit);
+      const rVal = salePerSqft * u.sqft;
       return `
-        <div class="result-row" data-copy="${formatted} per ${u.short}">
-          <div class="unit-meta"><div class="unit-name">Per ${u.name}</div><div class="unit-local">${fmtINRShort(rateForUnit)}</div></div>
-          <div class="unit-val-box"><div class="unit-val">${formatted}</div><div class="copy-hint">/${u.short}</div></div>
+        <div class="result-row" data-copy="${fmtINR(rVal)} per ${u.short}">
+          <div class="unit-meta"><div class="unit-name">Per ${u.name}</div><div class="unit-local">${fmtINRShort(rVal)}</div></div>
+          <div class="unit-val-box"><div class="unit-val">${fmtINR(rVal)}</div><div class="copy-hint">/${u.short}</div></div>
         </div>`;
     }).join('');
     out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
 
-  // History persistence (with Reload & Individual Delete)
-  const HIST_KEY = 'nilam_land_history_v1';
-  function getHistory() {
-    try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch (e) { return []; }
+  // Plot Comparator
+  const CMP_KEY = 'nilam_compare_plots_v2';
+  function getCmpPlots() {
+    try { return JSON.parse(localStorage.getItem(CMP_KEY) || '[]'); } catch (e) { return []; }
   }
+  function renderCompare() {
+    const list = getCmpPlots();
+    const wrap = document.getElementById('cmpList');
+    if (!list.length) {
+      wrap.innerHTML = '<div class="empty-msg">Add 2 or more plots above to compare true all-in ₹/sq ft side by side.</div>';
+      return;
+    }
+    const minRate = Math.min(...list.map(p => p.rateSqft));
+    wrap.innerHTML = list.map((p, i) => {
+      const isBest = list.length > 1 && p.rateSqft === minRate;
+      const total = p.sqft * p.rateSqft;
+      const withDuty = total * 1.09;
+      return `
+        <div class="cmp-card ${isBest ? 'best' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><strong>${p.name}</strong>${isBest ? '<span class="best-tag">Best Value</span>' : ''}</div>
+            <button class="del-btn" data-cdel="${i}">✕</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:3px 0 6px;">${fmtNum(p.sqft)} sq ft (${fmtNum(p.sqft/435.6)} Cents) · ${p.facing || '—'}</div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;">
+            <span>Rate: <strong>${fmtINR(p.rateSqft)}/sq ft</strong></span>
+            <span>All-in (+9%): <strong>${fmtINRShort(withDuty)}</strong></span>
+          </div>
+        </div>`;
+    }).join('');
+    wrap.querySelectorAll('[data-cdel]').forEach(b => b.addEventListener('click', () => {
+      const arr = getCmpPlots(); arr.splice(Number(b.dataset.cdel), 1);
+      localStorage.setItem(CMP_KEY, JSON.stringify(arr)); renderCompare();
+    }));
+  }
+
+  // UDS & Carpet Area Checker
+  function renderUDS() {
+    const sba = parsePos(document.getElementById('udsSba').value);
+    const carpet = parsePos(document.getElementById('udsCarpet').value);
+    const uds = parsePos(document.getElementById('udsLand').value);
+    const total = parsePos(document.getElementById('udsTotal').value);
+
+    const loadingPct = carpet > 0 && sba >= carpet ? ((sba - carpet) / carpet) * 100 : 0;
+    const carpetRatio = sba > 0 ? (carpet / sba) * 100 : 0;
+    const udsPct = sba > 0 ? (uds / sba) * 100 : 0;
+    const rateSba = sba > 0 ? total / sba : 0;
+    const rateCarpet = carpet > 0 ? total / carpet : 0;
+
+    const rows = [
+      ['True Carpet Rate', 'Actual cost per usable sq ft', fmtINR(rateCarpet) + '/sq ft', true],
+      ['Quoted SBA Rate', 'Cost per super built-up sq ft', fmtINR(rateSba) + '/sq ft', false],
+      ['Loading Factor', `${fmtNum(carpetRatio)}% usable carpet ratio`, fmtNum(loadingPct) + '%', true],
+      ['UDS Land Share', `${fmtNum(uds / 435.6)} Cents · ${fmtNum(uds / 2400)} Grounds`, fmtNum(udsPct) + '% of SBA', false]
+    ];
+    document.getElementById('udsResults').innerHTML = rows.map(([t, s, v, hi]) => `
+      <div class="result-row ${hi ? 'highlight' : ''}" style="cursor:default;">
+        <div class="unit-meta"><div class="unit-name">${t}</div><div class="unit-local">${s}</div></div>
+        <div class="unit-val-box"><div class="unit-val">${v}</div></div>
+      </div>`).join('');
+  }
+
+  // History
+  const HIST_KEY = 'nilam_land_history_v1';
+  function getHistory() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); } catch (e) { return []; } }
   function saveCurrentConversion() {
     const val = parsePos(document.getElementById('convValue').value);
     if (val <= 0) return showToast('Enter a positive value first');
     const from = unitById(document.getElementById('convUnit').value);
     const sqft = val * from.sqft;
     const item = {
-      id: Date.now(),
-      val, unitId: from.id, region: activeRegion,
+      id: Date.now(), val, unitId: from.id, region: activeRegion,
       title: `${fmtNum(val)} ${from.name}`,
       summary: `${fmtNum(sqft)} sq ft · ${fmtNum(sqft / 435.6)} Cents · ${fmtNum(sqft / 2400)} Grounds`,
       ts: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
     };
-    const hist = getHistory();
-    hist.unshift(item);
+    const hist = getHistory(); hist.unshift(item);
     localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 25)));
-    renderHistory();
-    showToast('Saved to Guide / History');
+    renderHistory(); showToast('Saved to Guide / History');
   }
   function deleteHistoryItem(idx) {
-    const hist = getHistory();
-    hist.splice(idx, 1);
-    localStorage.setItem(HIST_KEY, JSON.stringify(hist));
-    renderHistory();
+    const hist = getHistory(); hist.splice(idx, 1);
+    localStorage.setItem(HIST_KEY, JSON.stringify(hist)); renderHistory();
   }
   function reloadHistoryItem(idx) {
-    const item = getHistory()[idx];
-    if (!item) return;
+    const item = getHistory()[idx]; if (!item) return;
     if (item.region) {
       activeRegion = item.region;
       document.querySelectorAll('.region-chip').forEach(c => c.classList.toggle('active', c.dataset.region === activeRegion));
@@ -918,96 +1278,65 @@
     }
     document.getElementById('convValue').value = item.val;
     if (item.unitId) document.getElementById('convUnit').value = item.unitId;
-    renderConversions();
-    switchTab('convert');
-    showToast('Loaded: ' + item.title);
+    renderConversions(); switchTab('convert'); showToast('Loaded: ' + item.title);
   }
   function renderHistory() {
     const hist = getHistory();
     const el = document.getElementById('historyList');
-    if (!hist.length) {
-      el.innerHTML = '<div class="empty-msg">No saved conversions yet. Tap <strong>Save</strong> on the Convert tab.</div>';
-      return;
-    }
+    if (!hist.length) { el.innerHTML = '<div class="empty-msg">No saved conversions yet. Tap <strong>Save</strong> on the Convert tab.</div>'; return; }
     el.innerHTML = hist.map((h, idx) => `
       <div class="history-item">
-        <div class="history-click" data-idx="${idx}">
-          <div class="history-main">${h.title}</div>
-          <div class="history-sub">${h.summary} · ${h.ts}</div>
-        </div>
+        <div class="history-click" data-idx="${idx}"><div class="history-main">${h.title}</div><div class="history-sub">${h.summary} · ${h.ts}</div></div>
         <button class="del-btn" data-del="${idx}" title="Delete">✕</button>
       </div>`).join('');
     el.querySelectorAll('.history-click').forEach(d => d.addEventListener('click', () => reloadHistoryItem(Number(d.dataset.idx))));
     el.querySelectorAll('.del-btn').forEach(b => b.addEventListener('click', () => deleteHistoryItem(Number(b.dataset.del))));
   }
 
-  // Map Polygon Measurer (lazy-loads Leaflet when online)
+  // Map tab
   let leafletLoaded = false, mapObj = null, mapPoints = [], mapMarkers = [], mapPoly = null;
   function renderMapResults() {
-    const sqm = geodesicAreaSqm(mapPoints);
-    const sqft = sqm * 10.7639104167;
+    const sqm = geodesicAreaSqm(mapPoints), sqft = sqm * 10.7639104167;
     document.getElementById('mapPointCount').textContent = `${mapPoints.length} points`;
     const out = document.getElementById('mapResults');
-    if (mapPoints.length < 3) {
-      out.innerHTML = '<div class="empty-msg">Tap at least 3 corners on the map to calculate area.</div>';
-      return;
-    }
-    const ids = ['sqft', 'cent', 'ground', 'are', 'acre', 'sqm'];
-    out.innerHTML = ids.map(id => {
-      const u = unitById(id);
-      const val = fmtNum(sqft / u.sqft);
-      return `
-        <div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${val} ${u.short}">
-          <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
-          <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
-        </div>`;
+    if (mapPoints.length < 3) { out.innerHTML = '<div class="empty-msg">Tap at least 3 corners on the map to calculate area.</div>'; return; }
+    out.innerHTML = ['sqft', 'cent', 'ground', 'are', 'acre', 'sqm'].map(id => {
+      const u = unitById(id), val = fmtNum(sqft / u.sqft);
+      return `<div class="result-row ${u.highlight ? 'highlight' : ''}" data-copy="${val} ${u.short}">
+        <div class="unit-meta"><div class="unit-name">${u.name}</div><div class="unit-local">${u.local}</div></div>
+        <div class="unit-val-box"><div class="unit-val">${val}</div><div class="copy-hint">${u.short}</div></div>
+      </div>`;
     }).join('');
     out.querySelectorAll('.result-row').forEach(r => r.addEventListener('click', () => copyValue(r.dataset.copy)));
   }
-
   function redrawMapPolygon() {
     if (!mapObj || !window.L) return;
     if (mapPoly) { mapObj.removeLayer(mapPoly); mapPoly = null; }
-    if (mapPoints.length >= 2) {
-      mapPoly = window.L.polygon(mapPoints, { color: '#1B4332', fillColor: '#52B788', fillOpacity: 0.35 }).addTo(mapObj);
-    }
+    if (mapPoints.length >= 2) mapPoly = window.L.polygon(mapPoints, { color: '#1B4332', fillColor: '#52B788', fillOpacity: 0.35 }).addTo(mapObj);
     renderMapResults();
   }
-
   function initMapTab() {
     if (mapObj) { setTimeout(() => mapObj.invalidateSize(), 150); return; }
     const status = document.getElementById('mapStatus');
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      if (status) status.textContent = 'Offline mode: Connect to the internet to load map tiles. All other tabs work 100% offline.';
-      return;
+      if (status) status.textContent = 'Offline mode: Connect to the internet to load map tiles. All other tabs work 100% offline.'; return;
     }
     if (!leafletLoaded) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-      document.head.appendChild(link);
-      const sc = document.createElement('script');
-      sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(link);
+      const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
       sc.onload = () => { leafletLoaded = true; buildLeafletMap(); };
-      sc.onerror = () => { if (status) status.textContent = 'Could not load map tiles (offline or blocked). Convert, Plot, Rate & Guide work 100% offline.'; };
+      sc.onerror = () => { if (status) status.textContent = 'Could not load map tiles (offline). All other tabs work 100% offline.'; };
       document.head.appendChild(sc);
-    } else {
-      buildLeafletMap();
-    }
+    } else buildLeafletMap();
   }
-
   function buildLeafletMap() {
     if (!window.L || mapObj) return;
     document.getElementById('mapCanvas').innerHTML = '';
-    // Default centered on Chennai, Tamil Nadu
     mapObj = window.L.map('mapCanvas').setView([13.0827, 80.2707], 16);
-    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 20, attribution: '© OpenStreetMap'
-    }).addTo(mapObj);
+    window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, attribution: '© OpenStreetMap' }).addTo(mapObj);
     mapObj.on('click', e => {
       mapPoints.push(e.latlng);
-      const m = window.L.circleMarker(e.latlng, { radius: 6, color: '#1B4332', fillColor: '#E9C46A', fillOpacity: 1 }).addTo(mapObj);
-      mapMarkers.push(m);
+      mapMarkers.push(window.L.circleMarker(e.latlng, { radius: 6, color: '#1B4332', fillColor: '#E9C46A', fillOpacity: 1 }).addTo(mapObj));
       redrawMapPolygon();
     });
     renderMapResults();
@@ -1022,7 +1351,6 @@
 
   // Event wiring
   document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
-
   document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ta' : 'en'));
   document.getElementById('themeToggle').addEventListener('click', () => {
     const isDark = document.body.classList.toggle('dark');
@@ -1030,113 +1358,191 @@
     try { localStorage.setItem('nilam_theme', isDark ? 'dark' : 'light'); } catch (e) {}
   });
 
-  document.querySelectorAll('.region-chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.region-chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeRegion = chip.dataset.region;
-      populateConverterDropdown();
-    });
+  // Voice input
+  document.getElementById('voiceBtn').addEventListener('click', () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return showToast('Voice input not supported in this browser');
+    const rec = new SR();
+    rec.lang = currentLang === 'ta' ? 'ta-IN' : 'en-IN';
+    const btn = document.getElementById('voiceBtn');
+    btn.classList.add('listening');
+    showToast('Listening... say e.g. "2 grounds"');
+    rec.onresult = e => {
+      btn.classList.remove('listening');
+      const text = e.results[0][0].transcript;
+      const parsed = parseVoiceCommand(text);
+      if (parsed) {
+        document.getElementById('convValue').value = parsed.val;
+        if (parsed.unit && unitById(parsed.unit)) {
+          activeRegion = 'all';
+          document.querySelectorAll('.region-chip').forEach(c => c.classList.toggle('active', c.dataset.region === 'all'));
+          populateConverterDropdown();
+          document.getElementById('convUnit').value = parsed.unit;
+        }
+        renderConversions(); switchTab('convert');
+        showToast(`Voice: "${text}"`);
+      } else showToast(`Could not parse: "${text}"`);
+    };
+    rec.onerror = () => { btn.classList.remove('listening'); showToast('Voice input cancelled'); };
+    rec.onend = () => btn.classList.remove('listening');
+    rec.start();
   });
 
+  // Convert sub-modes
+  document.querySelectorAll('[data-cmode]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cmode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const isSingle = btn.dataset.cmode === 'single';
+    document.getElementById('convSinglePanel').style.display = isSingle ? 'block' : 'none';
+    document.getElementById('convMultiPanel').style.display = isSingle ? 'none' : 'block';
+    if (!isSingle) renderAdder();
+  }));
+  document.getElementById('addRowBtn').addEventListener('click', () => { adderItems.push({ sign: 1, val: 1, unit: 'cent' }); renderAdder(); });
+
+  document.querySelectorAll('.region-chip').forEach(chip => chip.addEventListener('click', () => {
+    document.querySelectorAll('.region-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active'); activeRegion = chip.dataset.region; populateConverterDropdown();
+  }));
   document.getElementById('convValue').addEventListener('input', renderConversions);
   document.getElementById('convUnit').addEventListener('change', renderConversions);
   document.getElementById('kuzhiStd').addEventListener('change', e => { kuzhiSqft = parseFloat(e.target.value) || 144; populateConverterDropdown(); renderPlot(); });
   document.getElementById('bighaStd').addEventListener('change', e => { bighaSqft = parseFloat(e.target.value) || 27225; populateConverterDropdown(); });
-
-  document.querySelectorAll('.preset-btn:not(.duty-preset)').forEach(b => {
-    b.addEventListener('click', () => { document.getElementById('convValue').value = b.dataset.val; renderConversions(); });
-  });
+  document.querySelectorAll('.conv-preset').forEach(b => b.addEventListener('click', () => { document.getElementById('convValue').value = b.dataset.val; renderConversions(); }));
   document.getElementById('clearConv').addEventListener('click', () => { document.getElementById('convValue').value = ''; renderConversions(); });
   document.getElementById('saveConv').addEventListener('click', saveCurrentConversion);
   document.getElementById('shareConv').addEventListener('click', () => {
-    const val = parsePos(document.getElementById('convValue').value);
-    const u = unitById(document.getElementById('convUnit').value);
-    const sqft = val * u.sqft;
+    const val = parsePos(document.getElementById('convValue').value), u = unitById(document.getElementById('convUnit').value), sqft = val * u.sqft;
     shareWhatsApp(`Nilam Land Conversion:\n${fmtNum(val)} ${u.name} = ${fmtNum(sqft)} sq ft | ${fmtNum(sqft/435.6)} Cents | ${fmtNum(sqft/2400)} Grounds | ${fmtNum(sqft/1076.39104167)} Ares`);
+  });
+  document.getElementById('pngConv').addEventListener('click', () => {
+    const val = parsePos(document.getElementById('convValue').value), u = unitById(document.getElementById('convUnit').value), sqft = val * u.sqft;
+    exportQuotePNG(`${fmtNum(val)} ${u.name}`, 'Tamil Nadu & Indian Land Area Summary', [
+      ['Square Feet (ச.அடி)', fmtNum(sqft) + ' sq ft'],
+      ['Cent (சென்ட்)', fmtNum(sqft / 435.6) + ' Cents'],
+      ['Ground (கிரவுண்ட்)', fmtNum(sqft / 2400) + ' Grounds'],
+      ['Are (Patta / ஏர்)', fmtNum(sqft / 1076.39104167) + ' Ares'],
+      ['Acre (ஏக்கர்)', fmtNum(sqft / 43560) + ' Acres'],
+      ['Square Meter', fmtNum(sqft / 10.7639104167) + ' sq m']
+    ]);
+  });
+  document.getElementById('linkConv').addEventListener('click', () => {
+    const base = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin + window.location.pathname
+      : 'https://tamilvanank.github.io/nilam-land-converter/';
+    const q = `?val=${encodeURIComponent(document.getElementById('convValue').value)}&unit=${encodeURIComponent(document.getElementById('convUnit').value)}&region=${encodeURIComponent(activeRegion)}`;
+    copyValue(base + q);
   });
 
   document.getElementById('pattaHa').addEventListener('input', renderPatta);
   document.getElementById('pattaAre').addEventListener('input', renderPatta);
 
-  document.querySelectorAll('.seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      plotShape = btn.dataset.shape;
-      document.getElementById('rectInputs').style.display = plotShape === 'rect' ? 'grid' : 'none';
-      document.getElementById('quadInputs').style.display = plotShape === 'quad' ? 'block' : 'none';
-      renderPlot();
-    });
-  });
-  ['dimUnit', 'dimL', 'dimW', 'dimN', 'dimS', 'dimE', 'dimW2', 'dimDiag'].forEach(id => {
+  // Plot modes & Fencing
+  document.querySelectorAll('[data-shape]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-shape]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); plotShape = btn.dataset.shape;
+    document.getElementById('rectInputs').style.display = plotShape === 'rect' ? 'grid' : 'none';
+    document.getElementById('quadInputs').style.display = plotShape === 'quad' ? 'block' : 'none';
+    document.getElementById('fmbInputs').style.display = plotShape === 'fmb' ? 'block' : 'none';
+    renderPlot();
+  }));
+  ['dimUnit','dimL','dimW','dimN','dimS','dimE','dimW2','dimDiag','fmbBase','fmbLeft','fmbRight'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderPlot);
     document.getElementById(id).addEventListener('change', renderPlot);
   });
+  document.querySelectorAll('[data-ftype]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-ftype]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); fenceType = btn.dataset.ftype;
+    document.getElementById('wallInputs').style.display = fenceType === 'wall' ? 'grid' : 'none';
+    document.getElementById('fenceInputs').style.display = fenceType === 'fence' ? 'grid' : 'none';
+    renderFence();
+  }));
+  ['wallH','gateW','wallRate','postGap','postRate','wireRate'].forEach(id => document.getElementById(id).addEventListener('input', renderFence));
   document.getElementById('sharePlot').addEventListener('click', () => {
     const firstVal = document.querySelector('#plotResults .unit-val');
     const txt = firstVal ? firstVal.textContent : '0';
-    shareWhatsApp(`Nilam Plot Area Estimate: ${txt} sq ft (${(parseFloat(txt.replace(/,/g,''))/435.6).toFixed(2)} Cents / ${(parseFloat(txt.replace(/,/g,''))/2400).toFixed(3)} Grounds)`);
+    shareWhatsApp(`Nilam Plot Estimate: ${txt} sq ft · Perimeter: ${fmtNum(lastPlotPerimeterFt)} ft · ${document.getElementById('fenceSummary').textContent} (${document.getElementById('fenceCost').textContent})`);
   });
 
-  ['rateArea', 'rateAreaUnit', 'ratePrice', 'ratePriceUnit', 'stampPct', 'regPct'].forEach(id => {
+  // Rate sub-modes, Compare, UDS
+  document.querySelectorAll('[data-rmode]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-rmode]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); const m = btn.dataset.rmode;
+    document.getElementById('rateCalcPanel').style.display = m === 'calc' ? 'block' : 'none';
+    document.getElementById('rateComparePanel').style.display = m === 'compare' ? 'block' : 'none';
+    document.getElementById('rateUdsPanel').style.display = m === 'uds' ? 'block' : 'none';
+    if (m === 'compare') renderCompare();
+    if (m === 'uds') renderUDS();
+  }));
+  ['rateArea','rateAreaUnit','ratePrice','ratePriceUnit','guideRate','stampPct','regPct','downPct','loanRate','loanYrs'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderRate);
     document.getElementById(id).addEventListener('change', renderRate);
   });
-  document.querySelectorAll('.duty-preset').forEach(b => {
-    b.addEventListener('click', () => {
-      document.getElementById('stampPct').value = b.dataset.s;
-      document.getElementById('regPct').value = b.dataset.r;
-      renderRate();
-    });
-  });
+  document.querySelectorAll('.duty-preset').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('stampPct').value = b.dataset.s; document.getElementById('regPct').value = b.dataset.r; renderRate();
+  }));
   document.getElementById('shareRate').addEventListener('click', () => {
-    shareWhatsApp(`Nilam Land Cost Estimate:\nLand Value: ${document.getElementById('landOnlyExact').textContent}\nStamp Duty: ${document.getElementById('stampAmt').textContent}\nRegistration: ${document.getElementById('regAmt').textContent}\nGrand Total: ${document.getElementById('grandTotalExact').textContent} (${document.getElementById('grandTotalShort').textContent})`);
+    shareWhatsApp(`Nilam Land Cost Quote:\nLand: ${document.getElementById('landOnlyExact').textContent}\nStamp: ${document.getElementById('stampAmt').textContent} | Reg: ${document.getElementById('regAmt').textContent}\nGrand Total: ${document.getElementById('grandTotalExact').textContent} (${document.getElementById('grandTotalShort').textContent})\nEst. EMI: ${document.getElementById('emiMonthly').textContent}/mo`);
+  });
+  document.getElementById('pngRate').addEventListener('click', () => {
+    exportQuotePNG('Land Cost & Registration Quote', document.getElementById('dutyBasisBadge').textContent, [
+      ['Land Value', document.getElementById('landOnlyExact').textContent],
+      [document.getElementById('stampLbl').textContent, document.getElementById('stampAmt').textContent],
+      [document.getElementById('regLbl').textContent, document.getElementById('regAmt').textContent],
+      ['Grand Total', document.getElementById('grandTotalExact').textContent + ' (' + document.getElementById('grandTotalShort').textContent + ')'],
+      ['Est. Monthly EMI', document.getElementById('emiMonthly').textContent + '/mo']
+    ]);
   });
 
+  document.getElementById('addCmpBtn').addEventListener('click', () => {
+    const name = document.getElementById('cmpName').value.trim() || `Plot ${getCmpPlots().length + 1}`;
+    const facing = document.getElementById('cmpFacing').value.trim();
+    const area = parsePos(document.getElementById('cmpArea').value);
+    const u = unitById(document.getElementById('cmpUnit').value) || getUnits()[0];
+    const rateSqft = parsePos(document.getElementById('cmpPrice').value);
+    if (area <= 0 || rateSqft <= 0) return showToast('Enter valid area & ₹/sq ft');
+    const arr = getCmpPlots();
+    arr.push({ name, facing, sqft: area * u.sqft, rateSqft });
+    localStorage.setItem(CMP_KEY, JSON.stringify(arr.slice(-4)));
+    document.getElementById('cmpName').value = '';
+    renderCompare(); showToast('Plot added to comparison');
+  });
+  ['udsSba','udsCarpet','udsLand','udsTotal'].forEach(id => document.getElementById(id).addEventListener('input', renderUDS));
+
+  // Map controls
   document.getElementById('mapUndo').addEventListener('click', () => {
-    if (!mapPoints.length) return;
-    mapPoints.pop();
-    const m = mapMarkers.pop();
-    if (m && mapObj) mapObj.removeLayer(m);
-    redrawMapPolygon();
+    if (!mapPoints.length) return; mapPoints.pop();
+    const m = mapMarkers.pop(); if (m && mapObj) mapObj.removeLayer(m); redrawMapPolygon();
   });
   document.getElementById('mapClear').addEventListener('click', () => {
-    mapPoints = [];
-    mapMarkers.forEach(m => mapObj && mapObj.removeLayer(m));
-    mapMarkers = [];
-    redrawMapPolygon();
+    mapPoints = []; mapMarkers.forEach(m => mapObj && mapObj.removeLayer(m)); mapMarkers = []; redrawMapPolygon();
   });
   document.getElementById('mapLocate').addEventListener('click', () => {
     if (!mapObj || !navigator.geolocation) return showToast('Geolocation unavailable');
-    navigator.geolocation.getCurrentPosition(
-      pos => mapObj.setView([pos.coords.latitude, pos.coords.longitude], 18),
-      () => showToast('Location permission denied')
-    );
+    navigator.geolocation.getCurrentPosition(pos => mapObj.setView([pos.coords.latitude, pos.coords.longitude], 18), () => showToast('Location permission denied'));
   });
+  document.getElementById('clearHistory').addEventListener('click', () => { localStorage.removeItem(HIST_KEY); renderHistory(); showToast('History cleared'); });
 
-  document.getElementById('clearHistory').addEventListener('click', () => {
-    localStorage.removeItem(HIST_KEY);
-    renderHistory();
-    showToast('History cleared');
-  });
-
-  // Restore theme & language
+  // Restore saved preferences & URL share params
   try {
-    if (localStorage.getItem('nilam_theme') === 'dark') {
-      document.body.classList.add('dark');
-      document.getElementById('themeToggle').textContent = '☀️';
-    }
-    const savedLang = localStorage.getItem('nilam_lang');
-    if (savedLang === 'ta') applyLanguage('ta');
+    if (localStorage.getItem('nilam_theme') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeToggle').textContent = '☀️'; }
+    if (localStorage.getItem('nilam_lang') === 'ta') applyLanguage('ta');
   } catch (e) {}
 
   populateRateDropdowns();
-  populateConverterDropdown();
-  renderPatta();
-  renderPlot();
-  renderRate();
-  renderHistory();
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('region') && ['tn','south','north','east','all'].includes(params.get('region'))) {
+      activeRegion = params.get('region');
+      document.querySelectorAll('.region-chip').forEach(c => c.classList.toggle('active', c.dataset.region === activeRegion));
+    }
+    populateConverterDropdown();
+    if (params.get('val')) document.getElementById('convValue').value = parsePos(params.get('val'));
+    if (params.get('unit') && unitById(params.get('unit'))) document.getElementById('convUnit').value = params.get('unit');
+    renderConversions();
+  } catch (e) {
+    populateConverterDropdown();
+  }
+  renderPatta(); renderPlot(); renderRate(); renderUDS(); renderHistory();
 </script>
 </body>
 </html>

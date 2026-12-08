@@ -1,21 +1,21 @@
-# Nilam Land Converter (v1.1.0)
+# Nilam Land Converter (v2.0.0)
 
-An offline-first Android app & Progressive Web App (PWA) for converting **Tamil Nadu** and **Indian regional land measurements** — built for quick real-estate, Patta/Chitta, plot-area, and registration cost calculations with zero ads and zero tracking.
+An open-source, offline-first Android app & Progressive Web App (PWA) for **Tamil Nadu & Indian land measurement, FMB plot calculation, registration cost estimation, and real-estate comparison**.
 
 - **Live Web App (PWA):** https://tamilvanank.github.io/nilam-land-converter/
-- **Android APK:** `releases/NilamLandConverter-v1.1.0.apk` (Android 7.0+)
+- **Android APK:** `releases/NilamLandConverter-v2.0.0.apk` (Android 7.0+)
 
-## What's New in v1.1.0
+## What's New in v2.0.0
 
-- **Tamil / English UI Toggle (`தமிழ் / EN`)** + **Dark Mode (`🌙 / ☀️`)**
-- **District Kuzhi (144 vs 145.2 sq ft)** & **State Bigha** selector (UP/RJ, WB/Assam, Bihar, Gujarat, MP)
-- **Exact Irregular Plot Mode:** Optional Diagonal input using **Heron's formula** (with impossible-diagonal guard) alongside the surveyor average-sides approximation
-- **TN Stamp Duty & Registration Estimator:** Defaults to Tamil Nadu (`7%` Stamp Duty + `2%` Registration) with presets for KA/MH, KL, or custom `%`
-- **1-Tap WhatsApp Share** on Convert, Plot Area, and Rate tabs
-- **Map Plot Measurer Tab:** Tap plot corners on OpenStreetMap (online mode; all other tabs remain 100% offline)
-- **Interactive History:** Tap any saved conversion to reload it or delete individual items
-- **Bug Fixes:** Safe non-negative input clamping (`Math.max(0, ...)`) and adaptive `"any maskable"` PWA icons
+- **Multi-Unit / Survey Adder (`+ / −`):** Combine mixed units (`1 Acre + 35 Cents − 400 sq ft`) or multiple Patta subdivisions.
+- **FMB Chain & Offset Calculator:** Compute Tamil Nadu FMB sketch areas from G-Line baseline + left/right perpendicular offsets.
+- **Compound Wall & Barbed-Wire Fencing Estimator:** Auto-calculates net wall area or fence posts + wire cost from plot perimeter.
+- **Guideline vs. Sale Value Duty + Home Loan EMI:** Automatically calculates Stamp Duty & Registration on the higher of Guideline or Sale Value, plus monthly EMI breakdown.
+- **Plot A vs. Plot B Comparator:** Compare up to 4 shortlisted plots side by side with automatic *Best Value* highlight.
+- **Apartment UDS & Carpet Area Checker:** Reveals loading %, true ₹/sq ft carpet rate, and UDS land share %.
+- **Branded PNG Quote Card Export & Shareable URL Links:** Export a clean PNG summary card for WhatsApp or copy a pre-filled calculation link.
+- **Tamil & English Voice Input (`🎤`)** + **Official TN Land Portals** (`eservices.tn.gov.in`, `tnreginet.gov.in`, `tamilnilam.tn.gov.in`).
 
 ## License
 
-Released under the [MIT License](LICENSE) — Copyright (c) 2026 Tamilvanan K (`Tamilvanank`).
+MIT License — Copyright (c) 2026 Tamilvanan K (`Tamilvanank`).
