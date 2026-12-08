@@ -1,0 +1,53 @@
+name: Import Nilam source archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import supplied archive
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, stat
+          root = pathlib.Path.cwd()
+          archive = root / "nilam-land-converter-github-repo.zip"
+          if not archive.is_file():
+              raise SystemExit("Upload nilam-land-converter-github-repo.zip to the repository root first.")
+          with zipfile.ZipFile(archive) as z:
+              if z.testzip() is not None:
+                  raise SystemExit("Corrupt archive")
+              prefix = "nilam-land-converter/"
+              files = {}
+              for entry in z.infolist():
+                  if entry.is_dir():
+                      continue
+                  if not entry.filename.startswith(prefix):
+                      raise SystemExit("Unexpected archive path")
+                  name = entry.filename[len(prefix):]
+                  p = pathlib.PurePosixPath(name)
+                  if not p.parts or p.is_absolute() or ".." in p.parts or name in files:
+                      raise SystemExit("Unsafe archive path")
+                  if stat.S_ISLNK(entry.external_attr >> 16):
+                      raise SystemExit("Unexpected symbolic link")
+                  if name not in {"README.md", "LICENSE", ".gitignore"} and p.parts[0] not in {"android", "docs", "releases"}:
+                      raise SystemExit("Unexpected archive file")
+                  files[name] = entry
+              required = {"README.md", "LICENSE", ".gitignore", "docs/index.html", "android/build_apk.sh", "releases/NilamLandConverter-v1.0.0.apk"}
+              if not required <= files.keys():
+                  raise SystemExit("Incomplete archive")
+              for name, entry in files.items():
+                  target = root / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(z.read(entry))
+                  if name == "android/build_apk.sh":
+                      target.chmod(0o755)
+          archive.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Nilam Land Converter v1.0.0 (Android source, PWA, APK)"
+          git push origin HEAD:main
