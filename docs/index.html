@@ -970,6 +970,10 @@
         </table>
       </div>
       </div>
+        <div class="card" id="nilamWebsiteInfo" hidden>
+        <p><a id="nilamApkDownload" href="https://github.com/TamilvananK/nilam-land-converter/raw/main/releases/NilamLandConverter-v2.3.0.apk" referrerpolicy="no-referrer">Download Android APK (v2.3.0)</a></p>
+        <p>This website uses <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a> to count visits and APK link clicks without cookies. Analytics do not include your property details, photos, or shared-link parameters.</p>
+      </div>
     </section>
   </main>
 
@@ -2555,6 +2559,24 @@ Checklist: ${done}/${CHECKLIST_ITEMS.length} verified`);
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   }
+</script>
+<script>
+(() => {
+  if (location.origin !== 'https://tamilvanank.github.io' ||
+      !['/nilam-land-converter/', '/nilam-land-converter/index.html'].includes(location.pathname)) return;
+  document.getElementById('nilamWebsiteInfo').hidden = false;
+  const count = (path, event) => {
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || navigator.onLine === false) return;
+    const query = new URLSearchParams({ p: path });
+    if (event) query.set('e', '1');
+    fetch('https://nilam-land-converter.goatcounter.com/count?' + query, {
+      mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer',
+      cache: 'no-store', keepalive: true
+    }).catch(() => {});
+  };
+  document.getElementById('nilamApkDownload').addEventListener('click', () => count('apk_download_click', true));
+  count('/nilam-land-converter/', false);
+})();
 </script>
 </body>
 </html>
